@@ -56,11 +56,6 @@
     <PackageReference Include="System.Memory" Version="4.6.0" />
     <PackageReference Include="System.Numerics.Vectors" Version="4.6.0" />
     <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.0" />
-    <PackageReference Include="System.Runtime.InteropServices.RuntimeInformation" Version="4.3.0" />
-    <PackageReference Include="System.Security.AccessControl" Version="6.0.1" />
-    <PackageReference Include="System.Security.Principal.Windows" Version="5.0.0" />
-    <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.6.0" />
-    <PackageReference Include="System.ValueTuple" Version="4.5.0" />
     <PackageReference Include="WindowsAPICodePack-Core" Version="1.1.2" />
     <PackageReference Include="WindowsAPICodePack-Shell" Version="1.1.1" />
     <PackageReference Include="Zstandard.Net" Version="1.1.7" />
@@ -73,6 +68,16 @@
     <Reference Include="WiiUDownloaderLibrary">
       <HintPath>WiiUDownloaderLibrary.dll</HintPath>
     </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Dead - Kopieren duplicates (M0 reachability): empty RowDefinitions break the strict .NET 10 XAML compiler. -->
+    <Page Remove="UI\Windows\IMG_Message - Kopieren.xaml" />
+    <Page Remove="UI\Windows\IMG_Message - Kopieren - Kopieren.xaml" />
+    <Page Remove="UI\Windows\IMG_Message - Kopieren - Kopieren - Kopieren.xaml" />
+    <Compile Remove="UI\Windows\IMG_Message - Kopieren.xaml.cs" />
+    <Compile Remove="UI\Windows\IMG_Message - Kopieren - Kopieren.xaml.cs" />
+    <Compile Remove="UI\Windows\IMG_Message - Kopieren - Kopieren - Kopieren.xaml.cs" />
   </ItemGroup>
 
 </Project>
