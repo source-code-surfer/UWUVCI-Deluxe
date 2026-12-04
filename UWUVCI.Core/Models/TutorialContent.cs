@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace UWUVCI_AIO_WPF.Models
 {
-    internal static class TutorialContent
+    public static class TutorialContent
     {
         public const string GuideUrl = "https://uwuvci-prime.github.io/UWUVCI-Resources/";
         public const string HomebrewGuideUrl = "https://wiiu.hacks.guide/";
@@ -165,7 +165,7 @@ namespace UWUVCI_AIO_WPF.Models
         };
     }
 
-    internal sealed class TutorialPage
+    public sealed class TutorialPage
     {
         public string Title { get; }
         public IReadOnlyList<string> Paragraphs { get; }
@@ -181,7 +181,7 @@ namespace UWUVCI_AIO_WPF.Models
         }
     }
 
-    internal sealed class TutorialLink
+    public sealed class TutorialLink
     {
         public string Label { get; }
         public string Target { get; }
@@ -193,7 +193,7 @@ namespace UWUVCI_AIO_WPF.Models
         }
     }
 
-    internal sealed class TutorialQuestion
+    public sealed class TutorialQuestion
     {
         public string Prompt { get; }
         public string CorrectAnswer { get; }

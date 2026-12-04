@@ -32,7 +32,7 @@ namespace UWUVCI_AIO_WPF
             return CoreUtilities.ToHex(input);
         }
     }
-    internal class InjectionService
+    public class InjectionService
     {
         internal UWUVCI.Application.InjectionContext Context;
 
@@ -81,7 +81,7 @@ namespace UWUVCI_AIO_WPF
          * iniPath = Only used for N64. Path to the INI configuration. If "blank", a blank ini will be used.
          * darkRemoval = Only used for N64. Indicates whether the dark filter should be removed.
          */
-        static List<int> fiind(this byte[] buffer, byte[] pattern, int startIndex)
+        static List<int> fiind(byte[] buffer, byte[] pattern, int startIndex)
         {
             return CoreUtilities.Find(buffer, pattern, startIndex);
         }

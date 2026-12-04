@@ -4,14 +4,14 @@ using System.Linq;
 
 namespace UWUVCI_AIO_WPF.Models
 {
-    internal enum QuizResult
+    public enum QuizResult
     {
         Incomplete,
         Failed,
         Passed
     }
 
-    internal sealed class TutorialSession
+    public sealed class TutorialSession
     {
         private readonly Random random;
 
@@ -85,7 +85,7 @@ namespace UWUVCI_AIO_WPF.Models
         }
     }
 
-    internal sealed class QuizQuestion
+    public sealed class QuizQuestion
     {
         public int Number { get; set; }
         public string Topic { get; }
@@ -101,12 +101,12 @@ namespace UWUVCI_AIO_WPF.Models
         }
     }
 
-    internal sealed class QuizAnswer
+    public sealed class QuizAnswer
     {
         public string Text { get; }
         public string GroupName { get; }
         public bool IsSelected { get; set; }
-        internal bool IsCorrect { get; }
+        public bool IsCorrect { get; }
 
         public QuizAnswer(string text, bool isCorrect, string groupName)
         {
