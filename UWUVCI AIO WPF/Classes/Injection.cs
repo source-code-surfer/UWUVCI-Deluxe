@@ -1376,38 +1376,21 @@ namespace UWUVCI_AIO_WPF
         }
         public  void Clean()
         {
-            if (Directory.Exists(tempPath))
-                DeleteDirectory(tempPath);
+            UWUVCI.Application.InjectionOperations.Clean(Context, tempPath);
         }
         [STAThread]
         public  void Loadiine(string gameName, string gameConsole)
         {
-            if (gameName == null || gameName == string.Empty) gameName = "NoName";
-            gameName = gameName.Replace("|", " ");
-            Regex reg = new Regex("[^a-zA-Z0-9 é -]");
-            //string outputPath = Path.Combine(JsonSettingsManager.Settings.InjectionPath, gameName);
-            string outputPath = Path.Combine(JsonSettingsManager.Settings.OutPath, $"[LOADIINE][{gameConsole}] {reg.Replace(gameName,"")} [{mvvm.prodcode}]");
-            mvvm.foldername = $"[LOADIINE][{gameConsole}] {reg.Replace(gameName, "")} [{mvvm.prodcode}]";
-            int i = 0;
-            while (Directory.Exists(outputPath))
-            {
-                outputPath = Path.Combine(JsonSettingsManager.Settings.OutPath, $"[LOADIINE][{gameConsole}] {reg.Replace(gameName, "")} [{mvvm.prodcode}]_{i}");
-                mvvm.foldername = $"[LOADIINE][{gameConsole}] {reg.Replace(gameName, "")} [{mvvm.prodcode}]_{i}";
-                i++;
-            }
-            
-            DirectoryCopy(baseRomPath,outputPath, true);
+            string outputPath = UWUVCI.Application.InjectionOperations.Loadiine(Context, gameName, gameConsole, mvvm.prodcode, baseRomPath);
+            mvvm.foldername = outputPath;
 
-            Custom_Message cm = new Custom_Message("Injection Complete", $"To Open the Location of the Inject press Open Folder.\nIf you want the inject to be put on your SD now, press Copy to SD.", JsonSettingsManager.Settings.OutPath);
+            Custom_Message cm = new Custom_Message("Injection Complete", $"To Open the Location of the Inject press Open Folder.\nIf you want the inject to be put on your SD now, press Copy to SD.", Context.Settings.OutPath);
             try
             {
                 cm.Owner = mvvm.mw;
-            }catch(Exception )
-            {
-
             }
+            catch (Exception) { }
             cm.ShowDialog();
-            Clean();
         }
         [STAThread]
         public  void Packing(string gameName, string gameConsole, MainViewModel mvm)

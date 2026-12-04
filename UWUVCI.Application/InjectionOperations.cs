@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Text.RegularExpressions;
 
 namespace UWUVCI.Application
 {
@@ -19,6 +20,31 @@ namespace UWUVCI.Application
                 i++;
             }
             ctx.DecryptRunner.Decrypt(ctx.Settings.Ckey, inputPath, outputPath);
+            return outputPath;
+        }
+
+        public static void Clean(InjectionContext ctx, string tempPath)
+        {
+            if (ctx.FileSystem.DirectoryExists(tempPath))
+                FileSystemOperations.DeleteDirectory(ctx.FileSystem, tempPath);
+        }
+
+        public static string Loadiine(InjectionContext ctx, string gameName, string gameConsole, string prodcode, string baseRomPath)
+        {
+            if (gameName == null || gameName == string.Empty) gameName = "NoName";
+            gameName = gameName.Replace("|", " ");
+            string clean = Regex.Replace(gameName, "[^a-zA-Z0-9 é -]", "");
+
+            string outputPath = Path.Combine(ctx.Settings.OutPath, $"[LOADIINE][{gameConsole}] {clean} [{prodcode}]");
+            int i = 0;
+            while (ctx.FileSystem.DirectoryExists(outputPath))
+            {
+                outputPath = Path.Combine(ctx.Settings.OutPath, $"[LOADIINE][{gameConsole}] {clean} [{prodcode}]_{i}");
+                i++;
+            }
+
+            FileSystemOperations.CopyDirectory(ctx.FileSystem, baseRomPath, outputPath, true);
+            Clean(ctx, Path.Combine(ctx.Environment.CurrentDirectory, "bin", "temp"));
             return outputPath;
         }
 
