@@ -1554,19 +1554,7 @@ namespace UWUVCI_AIO_WPF
 
         public  string ExtractBase(string path, GameConsoles console)
         {
-            string customBases = Path.Combine(Context.Settings.BasePath, "CustomBases");
-            if(!Context.FileSystem.DirectoryExists(customBases))
-                Context.FileSystem.CreateDirectory(customBases);
-
-            string outputPath = Path.Combine(customBases, $"[{console}] Custom");
-            int i = 0;
-            while (Context.FileSystem.DirectoryExists(outputPath))
-            {
-                outputPath = Path.Combine(Context.Settings.BasePath, $"[{console}] Custom_{i}");
-                i++;
-            }
-            Context.DecryptRunner.Decrypt(Context.Settings.Ckey, path, outputPath);
-            return outputPath;
+            return UWUVCI.Application.InjectionOperations.ExtractBase(Context, path, console.ToString());
         }
         // This function changes TitleID, ProductCode and GameName in app.xml (ID) and meta.xml (ID, ProductCode, Name)
         private  void EditXML(string gameNameOr, int index, string code)
@@ -1664,13 +1652,7 @@ namespace UWUVCI_AIO_WPF
         //This function copies the custom or normal Base to the working directory
         private  void CopyBase(string baserom, string customPath)
         {
-            if (Context.FileSystem.DirectoryExists(baseRomPath))
-                Context.FileSystem.DeleteDirectory(baseRomPath, true);
-
-            if (baserom == "Custom")
-                DirectoryCopy(customPath, baseRomPath, true);
-            else
-                DirectoryCopy(Path.Combine(Context.Settings.BasePath, baserom), baseRomPath, true);
+            UWUVCI.Application.InjectionOperations.CopyBase(Context, baseRomPath, baserom, customPath);
         }
 
         private  void TG16(string injectRomPath)
