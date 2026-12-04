@@ -66,12 +66,24 @@
 
   <ItemGroup>
     <ProjectReference Include="..\UWUVCI.Core\UWUVCI.Core.csproj" />
+    <ProjectReference Include="..\UWUVCI.Application\UWUVCI.Application.csproj" />
     <Reference Include="GameBaseClassLibrary">
       <HintPath>GameBaseClassLibrary.dll</HintPath>
     </Reference>
     <Reference Include="WiiUDownloaderLibrary">
       <HintPath>WiiUDownloaderLibrary.dll</HintPath>
     </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Classes\Dol.cs" />
+    <Compile Remove="Classes\N64FrameLayoutPatcher.cs" />
+    <Compile Remove="Helpers\Logger.cs" />
+    <Compile Remove="Models\DolSection.cs" />
+    <Compile Remove="Models\GctCode.cs" />
+    <Compile Remove="Models\JsonAppSettings.cs" />
+    <Compile Remove="Models\TutorialContent.cs" />
+    <Compile Remove="Models\TutorialSession.cs" />
   </ItemGroup>
 
 </Project>

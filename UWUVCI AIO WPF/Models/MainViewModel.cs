@@ -596,7 +596,7 @@ namespace UWUVCI_AIO_WPF
             catch (Exception) { }
             cm.ShowDialog();
         }
-        public UWUVCI_AIO_WPF.Classes.InjectionService Injection { get; private set; }
+        public UWUVCI_AIO_WPF.InjectionService Injection { get; private set; }
 
         public MainViewModel()
         {
@@ -607,7 +607,7 @@ namespace UWUVCI_AIO_WPF
                 new UWUVCI_AIO_WPF.Adapters.WindowsDownloader(),
                 new UWUVCI_AIO_WPF.Adapters.SystemClock(),
                 new UWUVCI_AIO_WPF.Adapters.SystemEnvironment());
-            Injection = new UWUVCI_AIO_WPF.Classes.InjectionService(context);
+            Injection = new UWUVCI_AIO_WPF.InjectionService(context);
 
             if (!Environment.Is64BitOperatingSystem)
             {

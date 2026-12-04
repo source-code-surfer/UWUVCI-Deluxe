@@ -25,9 +25,9 @@ using System.Diagnostics.Eventing.Reader;
 
 namespace UWUVCI_AIO_WPF
 {
-    public  class StringExtensions
+    public static class StringExtensions
     {
-        public  string ToHex(this string input)
+        public static string ToHex(this string input)
         {
             return CoreUtilities.ToHex(input);
         }
