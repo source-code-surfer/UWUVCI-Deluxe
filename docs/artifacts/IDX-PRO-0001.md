@@ -93,3 +93,7 @@ When an artifact is replaced, set its status to `Superseded`, identify the repla
 | `AUD-PRO-0001` | Native macOS and Linux Feasibility Assessment | Active | [AUD-PRO-0001.md](AUD-PRO-0001.md) |
 | `AUD-TOO-0001` | External-Tool and Runtime-Download Portability Audit | Active | [AUD-TOO-0001.md](AUD-TOO-0001.md) |
 | `PLN-PRO-0001` | Cross-Platform Development Roadmap | Draft | [PLN-PRO-0001.md](PLN-PRO-0001.md) |
+| `DOC-PRO-0001` | M0 Baseline — .NET 10 Core Extraction | Active | [DOC-PRO-0001.md](DOC-PRO-0001.md) |
+| `DOC-TOO-0001` | M0 Tool Inventory Reconciliation | Active | [DOC-TOO-0001.md](DOC-TOO-0001.md) |
+| `DOC-TOO-0002` | M0 Archive Content Inventory | Active | [DOC-TOO-0002.md](DOC-TOO-0002.md) |
+| `DOC-TOO-0003` | M0 Reachability Cleanup | Active | [DOC-TOO-0003.md](DOC-TOO-0003.md) |

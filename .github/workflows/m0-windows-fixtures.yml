@@ -1,0 +1,72 @@
+name: M0 Windows Fixture Capture
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'UWUVCI AIO WPF/**'
+      - 'Tests/**'
+      - 'UWUVCI AIO WPF.sln'
+
+jobs:
+  capture-fixtures:
+    name: Build and capture x64 fixtures
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore and build solution
+        shell: pwsh
+        run: |
+          msbuild ".\UWUVCI AIO WPF.sln" /restore `
+            /p:RestorePackagesConfig=true `
+            /p:Configuration=Release `
+            /p:Platform="Any CPU"
+
+      - name: Build regression tests
+        shell: pwsh
+        run: |
+          msbuild ".\Tests\UWUVCI.RegressionTests.csproj" `
+            /p:Configuration=Release `
+            /p:Platform="Any CPU"
+
+      - name: Run characterizable regression checks
+        shell: pwsh
+        run: |
+          & ".\Tests\bin\Release\UWUVCI.RegressionTests.exe" "$env:RUNNER_TEMP\fixtures"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Hash captured fixtures
+        shell: pwsh
+        run: |
+          $out = "$env:RUNNER_TEMP\fixtures.sha256"
+          Get-ChildItem -Recurse "$env:RUNNER_TEMP\fixtures" -File |
+            ForEach-Object {
+              $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash
+              "{0}  {1}" -f $hash, $_.FullName.Substring("$env:RUNNER_TEMP\fixtures".Length + 1)
+            } |
+            Set-Content $out
+          Write-Host "Captured fixture hashes:"
+          Get-Content $out
+
+      - name: Upload fixtures and hashes
+        uses: actions/upload-artifact@v4
+        with:
+          name: m0-windows-fixtures
+          path: |
+            ${{ runner.temp }}/fixtures/**
+            ${{ runner.temp }}/fixtures.sha256
+          retention-days: 30
+
+      - name: Upload build output (for traceability)
+        uses: actions/upload-artifact@v4
+        with:
+          name: m0-windows-build-output
+          path: |
+            UWUVCI AIO WPF/bin/Release/**
+          retention-days: 30
