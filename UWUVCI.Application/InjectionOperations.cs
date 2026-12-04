@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 
 namespace UWUVCI.Application
@@ -81,6 +82,31 @@ namespace UWUVCI.Application
                 foreach (string nfs in ctx.FileSystem.EnumerateFiles(Path.Combine(destination, "content"), "*.nfs", SearchOption.TopDirectoryOnly))
                     ctx.FileSystem.DeleteFile(nfs);
             }
+        }
+
+        public static void RunTool(InjectionContext ctx, string toolId, string executable, string[] args, string workingDirectory, int timeoutMs)
+        {
+            ctx.ToolRunner.Run(new Ports.ToolInvocation
+            {
+                ToolId = toolId,
+                Executable = executable,
+                Arguments = args,
+                WorkingDirectory = workingDirectory
+            }, timeoutMs);
+        }
+
+        public static void InjectRom(InjectionContext ctx, string baseRomPath, string injectRomPath, string toolsPath)
+        {
+            string mainRomPath = ctx.FileSystem.EnumerateFiles(Path.Combine(baseRomPath, "content", "rom"), "*", SearchOption.TopDirectoryOnly).First();
+            ctx.ProgressReporter.ReportMessage("Injecting ROM...");
+            RunTool(ctx, "tool-n64-converter", Path.Combine(toolsPath, "N64Converter.exe"), new[] { "\"" + injectRomPath + "\"", "\"" + mainRomPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+            ctx.ProgressReporter.ReportProgress(60);
+        }
+
+        public static void RPXCompOrDecomp(InjectionContext ctx, string rpxpath, bool comp, string toolsPath)
+        {
+            string prefix = comp ? "-c" : "-d";
+            RunTool(ctx, "tool-wiiurpxtool", Path.Combine(toolsPath, "wiiurpxtool.exe"), new[] { prefix, "\"" + rpxpath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
         }
 
         public static void CopyBase(InjectionContext ctx, string baseRomPath, string baserom, string customPath)

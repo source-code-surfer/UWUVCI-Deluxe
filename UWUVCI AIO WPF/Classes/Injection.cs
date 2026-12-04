@@ -1902,17 +1902,7 @@ namespace UWUVCI_AIO_WPF
 
         private  void InjectRom(string injectRomPath)
         {
-            string mainRomPath = Directory.GetFiles(Path.Combine(baseRomPath, "content", "rom"))[0];
-
-            using Process n64convert = new Process();
-            mvvm.msg = "Injecting ROM...";
-            n64convert.StartInfo.UseShellExecute = false;
-            n64convert.StartInfo.CreateNoWindow = true;
-            n64convert.StartInfo.FileName = Path.Combine(toolsPath, "N64Converter.exe");
-            n64convert.StartInfo.Arguments = $"\"{injectRomPath}\" \"{mainRomPath}\"";
-            n64convert.Start();
-            n64convert.WaitForExit();
-            mvvm.Progress = 60;
+            UWUVCI.Application.InjectionOperations.InjectRom(Context, baseRomPath, injectRomPath, toolsPath);
         }
 
         private  void ApplyCustomSettings(N64Conf config)
@@ -1953,15 +1943,7 @@ namespace UWUVCI_AIO_WPF
 
         private  void RPXCompOrDecomp(string rpxpath, bool comp)
         {
-            var prefix = comp ? "-c" : "-d";
-            using Process rpxtool = new Process();
-            rpxtool.StartInfo.UseShellExecute = false;
-            rpxtool.StartInfo.CreateNoWindow = true;
-            rpxtool.StartInfo.FileName = Path.Combine(toolsPath, "wiiurpxtool.exe");
-            rpxtool.StartInfo.Arguments = $"{prefix} \"{rpxpath}\"";
-
-            rpxtool.Start();
-            rpxtool.WaitForExit();
+            UWUVCI.Application.InjectionOperations.RPXCompOrDecomp(Context, rpxpath, comp, toolsPath);
         }
 
         private  void ReadFileFromBin(byte[] bin, string output)
