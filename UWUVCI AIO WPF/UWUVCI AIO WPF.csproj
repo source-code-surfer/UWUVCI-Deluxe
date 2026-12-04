@@ -16,6 +16,7 @@
     <EnableDefaultApplicationDefinition>true</EnableDefaultApplicationDefinition>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <NoWarn>$(NoWarn);SYSLIB0011</NoWarn>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
 
@@ -70,16 +71,6 @@
     <Reference Include="WiiUDownloaderLibrary">
       <HintPath>WiiUDownloaderLibrary.dll</HintPath>
     </Reference>
-  </ItemGroup>
-
-  <ItemGroup>
-    <!-- Dead - Kopieren duplicates (M0 reachability): empty RowDefinitions break the strict .NET 10 XAML compiler. -->
-    <Page Remove="UI\Windows\IMG_Message - Kopieren.xaml" />
-    <Page Remove="UI\Windows\IMG_Message - Kopieren - Kopieren.xaml" />
-    <Page Remove="UI\Windows\IMG_Message - Kopieren - Kopieren - Kopieren.xaml" />
-    <Compile Remove="UI\Windows\IMG_Message - Kopieren.xaml.cs" />
-    <Compile Remove="UI\Windows\IMG_Message - Kopieren - Kopieren.xaml.cs" />
-    <Compile Remove="UI\Windows\IMG_Message - Kopieren - Kopieren - Kopieren.xaml.cs" />
   </ItemGroup>
 
 </Project>
