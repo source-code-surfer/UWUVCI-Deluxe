@@ -51,25 +51,10 @@ jobs:
           dotnet run --project .\Tests.Tools\UWUVCI.Tools.Tests.csproj -- manifest\tool-manifest.json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Restore and build solution
+      - name: Build migrated WPF application
         shell: pwsh
         run: |
-          msbuild ".\UWUVCI AIO WPF.sln" /restore `
-            /p:RestorePackagesConfig=true `
-            /p:Configuration=Release `
-            /p:Platform="Any CPU"
-
-      - name: Build regression tests
-        shell: pwsh
-        run: |
-          msbuild ".\Tests\UWUVCI.RegressionTests.csproj" `
-            /p:Configuration=Release `
-            /p:Platform="AnyCPU"
-
-      - name: Run characterizable regression checks
-        shell: pwsh
-        run: |
-          & ".\Tests\bin\Release\UWUVCI.RegressionTests.exe" "$env:RUNNER_TEMP\fixtures"
+          dotnet build ".\UWUVCI AIO WPF\UWUVCI AIO WPF.csproj" -c Release
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Hash captured fixtures

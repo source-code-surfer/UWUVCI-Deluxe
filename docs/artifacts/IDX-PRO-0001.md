@@ -99,3 +99,4 @@ When an artifact is replaced, set its status to `Superseded`, identify the repla
 | `DOC-TOO-0003` | M0 Reachability Cleanup | Active | [DOC-TOO-0003.md](DOC-TOO-0003.md) |
 | `DOC-TOO-0004` | M0 Machine-Readable Inventory and Invocation Harness | Active | [DOC-TOO-0004.md](DOC-TOO-0004.md) |
 | `DOC-TOO-0005` | M1 Tool Supply Chain — Manifest, Adapter, Integrity, Ledger | Active | [DOC-TOO-0005.md](DOC-TOO-0005.md) |
+| `DOC-UWP-0001` | M2 WPF Migration — net10.0-windows Shell (Prepared) | Active | [DOC-UWP-0001.md](DOC-UWP-0001.md) |

@@ -18,10 +18,9 @@ DefaultGroupName=UWUVCI AIO
 
 [Files]
 Source: "app\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs;
-Source: "dotnetfx481.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall;
+; .NET Framework 4.8.1 bootstrapping removed: the .NET 10 Windows application carries its own runtime.
 
 [Run]
-Filename: "{tmp}\dotnetfx481.exe"; Parameters: "/quiet /norestart"; StatusMsg: "Installing .NET Framework 4.8.1..."; Check: not IsRunningUnderWine and NeedsDotNet481; Flags: runhidden;
 Filename: "{app}\Readme.txt"; Flags: shellexec postinstall nowait;
 Filename: "{app}\UWUVCI AIO.exe"; Description: "Launch UWUVCI AIO"; Flags: postinstall nowait unchecked;
 
