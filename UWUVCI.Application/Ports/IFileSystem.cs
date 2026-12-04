@@ -17,6 +17,7 @@ namespace UWUVCI.Application.Ports
         void WriteAllBytes(string path, byte[] data);
         void Copy(string source, string destination, bool overwrite);
         IEnumerable<string> EnumerateFiles(string path, string searchPattern, SearchOption options);
+        IEnumerable<string> EnumerateDirectories(string path);
         string GetCurrentDirectory();
         long GetFileLength(string path);
         long GetAvailableFreeSpace(string path);

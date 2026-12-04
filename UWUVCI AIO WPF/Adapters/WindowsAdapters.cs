@@ -20,6 +20,7 @@ namespace UWUVCI_AIO_WPF.Adapters
         public void WriteAllBytes(string path, byte[] data) => File.WriteAllBytes(path, data);
         public void Copy(string source, string destination, bool overwrite) => File.Copy(source, destination, overwrite);
         public IEnumerable<string> EnumerateFiles(string path, string searchPattern, SearchOption options) => Directory.EnumerateFiles(path, searchPattern, options);
+        public IEnumerable<string> EnumerateDirectories(string path) => Directory.EnumerateDirectories(path);
         public string GetCurrentDirectory() => Directory.GetCurrentDirectory();
         public long GetFileLength(string path) => new FileInfo(path).Length;
         public long GetAvailableFreeSpace(string path) => new DriveInfo(Path.GetPathRoot(path) ?? path).AvailableFreeSpace;
