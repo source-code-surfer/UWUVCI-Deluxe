@@ -14,9 +14,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v2
-
       - name: Setup .NET 10 SDK
         uses: actions/setup-dotnet@v4
         with:
@@ -57,26 +54,11 @@ jobs:
           dotnet build ".\UWUVCI AIO WPF\UWUVCI AIO WPF.csproj" -c Release
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Hash captured fixtures
-        shell: pwsh
-        run: |
-          $out = "$env:RUNNER_TEMP\fixtures.sha256"
-          Get-ChildItem -Recurse "$env:RUNNER_TEMP\fixtures" -File |
-            ForEach-Object {
-              $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash
-              "{0}  {1}" -f $hash, $_.FullName.Substring("$env:RUNNER_TEMP\fixtures".Length + 1)
-            } |
-            Set-Content $out
-          Write-Host "Captured fixture hashes:"
-          Get-Content $out
-
       - name: Upload fixtures and hashes
         uses: actions/upload-artifact@v4
         with:
-          name: m0-windows-fixtures
+          name: m0-core-fixtures
           path: |
-            ${{ runner.temp }}/fixtures/**
-            ${{ runner.temp }}/fixtures.sha256
             ${{ runner.temp }}/m0-core-fixtures.json
           retention-days: 30
 
