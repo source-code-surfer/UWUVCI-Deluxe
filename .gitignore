@@ -55,6 +55,11 @@ BenchmarkDotNet.Artifacts/
 project.lock.json
 project.fragment.lock.json
 artifacts/
+!docs/artifacts/
+
+# Local research session state; numbered engineering artifacts live in docs/artifacts/.
+.omo/ulw-research/
+.omo/run-continuation/
 
 # StyleCop
 StyleCopReport.xml
