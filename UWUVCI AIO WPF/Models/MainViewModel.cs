@@ -611,7 +611,9 @@ namespace UWUVCI_AIO_WPF
                 new UWUVCI_AIO_WPF.Adapters.CSharpDecryptRunner(),
                 new UWUVCI_AIO_WPF.Adapters.DelegateProgressReporter(
                     m => msg = m,
-                    p => Progress = p));
+                    p => Progress = p),
+                new UWUVCI_AIO_WPF.Adapters.CNUSPACKERPackageRunner(),
+                new UWUVCI_AIO_WPF.Adapters.WiiUDownloaderProvider());
             Injection = new UWUVCI_AIO_WPF.InjectionService(context);
 
             if (!Environment.Is64BitOperatingSystem)

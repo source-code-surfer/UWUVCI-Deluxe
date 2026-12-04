@@ -134,6 +134,27 @@ namespace UWUVCI_AIO_WPF.Adapters
         }
     }
 
+    public sealed class CNUSPACKERPackageRunner : IPackageRunner
+    {
+        public void Pack(string inputDir, string outputPath, string encryptKey)
+        {
+            var cmdLine = $"-in \"{inputDir}\" -out \"{outputPath}\" -encryptKeyWith {encryptKey}";
+            var args = new System.Collections.Generic.List<string>();
+            foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(cmdLine, @"(\"".+?\"")|(\S+)", System.Text.RegularExpressions.RegexOptions.Compiled))
+                args.Add(m.Value.Trim('"'));
+            CNUSPACKER.Program.Main(args.ToArray());
+        }
+    }
+
+    public sealed class WiiUDownloaderProvider : IDownloadProvider
+    {
+        public void DownloadBase(string titleId, string titleKey, string outputDir)
+        {
+            var downloader = new WiiUDownloaderLibrary.Downloader(null, null);
+            downloader.DownloadAsync(new WiiUDownloaderLibrary.Models.TitleData(titleId, titleKey), outputDir).GetAwaiter().GetResult();
+        }
+    }
+
     public sealed class WpfDialogService : IDialogService
     {
         public void ShowError(DialogOptions options) => System.Windows.MessageBox.Show(options.Message, options.Title, System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);

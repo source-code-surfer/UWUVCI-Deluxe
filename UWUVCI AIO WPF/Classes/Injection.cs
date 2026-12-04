@@ -1395,99 +1395,31 @@ namespace UWUVCI_AIO_WPF
         [STAThread]
         public  void Packing(string gameName, string gameConsole, MainViewModel mvm)
         {
-            mvm.msg = "Checking Tools...";
-            mvm.InjcttoolCheck();
-            mvm.Progress = 20;
-            mvm.msg = "Creating Outputfolder...";
-            Regex reg = new Regex("[^a-zA-Z0-9 -]");
-            if (gameName == null || gameName == string.Empty) gameName = "NoName";
-           
-            //string outputPath = Path.Combine(JsonSettingsManager.Settings.InjectionPath, gameName);
-            string outputPath = Path.Combine(JsonSettingsManager.Settings.OutPath, $"[WUP][{gameConsole}] {reg.Replace(gameName,"").Replace("|", " ")}");
-            outputPath = outputPath.Replace("|", " ");
-            mvvm.foldername = $"[WUP][{gameConsole}] {reg.Replace(gameName, "").Replace("|"," ")}";
-            int i = 0;
-            while (Directory.Exists(outputPath))
-            {
-                outputPath = Path.Combine(JsonSettingsManager.Settings.OutPath, $"[WUP][{gameConsole}] {reg.Replace(gameName,"").Replace("|", " ")}_{i}");
-                mvvm.foldername = $"[WUP][{gameConsole}] {reg.Replace(gameName, "").Replace("|", " ")}_{i}";
-                i++;
-            }
-            var oldpath = Directory.GetCurrentDirectory();
-            mvm.Progress = 40;
-            mvm.msg = "Packing...";
-            try
-            {
-                Directory.Delete(Environment.GetEnvironmentVariable("LocalAppData") + @"\temp\.net\CNUSPACKER", true);
-            }
-            catch { }
-            try
-            {
-                var cmdLine = $"-in \"{baseRomPath}\" -out \"{outputPath}\" -encryptKeyWith {JsonSettingsManager.Settings.Ckey}";
-                var regex = new Regex(@"(\"".+?\"")|(\S+)", RegexOptions.Compiled);
-                var args = new List<string>();
+            mvvm = mvm;
+            mvvm.msg = "Checking Tools...";
+            mvvm.InjcttoolCheck();
+            mvvm.Progress = 20;
+            mvvm.msg = "Creating Outputfolder...";
 
-                foreach (Match match in regex.Matches(cmdLine))
-                    args.Add(match.Value.Trim('\"'));
+            string outputPath = UWUVCI.Application.InjectionOperations.Packing(Context, gameName, gameConsole, baseRomPath);
+            mvvm.foldername = outputPath;
 
-                CNUSPACKER.Program.Main(args.ToArray());
-
-                Directory.SetCurrentDirectory(oldpath);
-            } catch(Exception ex )
-            {
-                Logger.Log(ex.Message);
-                throw ex;
-            }
-            mvm.Progress = 90;
-            mvm.msg = "Cleaning...";
+            mvvm.Progress = 90;
+            mvvm.msg = "Cleaning...";
             Clean();
-            mvm.Progress = 100;
-            
-            mvm.msg = "";
+            mvvm.Progress = 100;
+            mvvm.msg = "";
         }
         
         public  void Download(MainViewModel mvm)
         {
-            var curdir = Directory.GetCurrentDirectory();
-            mvm.InjcttoolCheck();
+            mvvm = mvm;
             GameBases b = mvm.getBasefromName(mvm.SelectedBaseAsString);
-
-            //GetKeyOfBase
             TKeys key = mvm.getTkey(b);
-            if (mvm.GameConfiguration.Console == GameConsoles.WII || mvm.GameConfiguration.Console == GameConsoles.GCN)
-            {
-                if (Directory.Exists(tempPath)) 
-                    Directory.Delete(tempPath, true);
+            bool isWiiOrGameCube = mvm.GameConfiguration.Console == GameConsoles.WII || mvm.GameConfiguration.Console == GameConsoles.GCN;
 
-                Directory.CreateDirectory(tempPath);
-
-                // Call the download method with progress reporting
-                var downloader = new Downloader(null, null);
-                downloader.DownloadAsync(new TitleData(b.Tid, key.Tkey), Path.Combine(tempPath, "download")).GetAwaiter().GetResult();
-
-                CSharpDecrypt.CSharpDecrypt.Decrypt(new string[] { JsonSettingsManager.Settings.Ckey, Path.Combine(tempPath, "download", b.Tid), Path.Combine(JsonSettingsManager.Settings.BasePath, $"{b.Name.Replace(":", "")} [{b.Region}]") });
-                mvm.Progress = 99;
-                foreach (string sFile in Directory.GetFiles(Path.Combine(JsonSettingsManager.Settings.BasePath, $"{b.Name.Replace(":", "")} [{b.Region}]", "content"), "*.nfs"))
-                    File.Delete(sFile);
-
-                mvm.Progress = 100;
-            }
-            else
-            {
-                if (Directory.Exists(tempPath))
-                    Directory.Delete(tempPath, true);
-
-                Directory.CreateDirectory(tempPath);
-
-                // Call the download method with progress reporting
-                var downloader = new Downloader(null, null);
-                downloader.DownloadAsync(new TitleData(b.Tid, key.Tkey), Path.Combine(tempPath, "download")).GetAwaiter().GetResult();
-
-                mvm.Progress = 75;
-                CSharpDecrypt.CSharpDecrypt.Decrypt(new string[] { JsonSettingsManager.Settings.Ckey, Path.Combine(tempPath, "download", b.Tid), Path.Combine(JsonSettingsManager.Settings.BasePath, $"{b.Name.Replace(":", "")} [{b.Region}]") });
-                mvm.Progress = 100;
-            }
-            Directory.SetCurrentDirectory(curdir);
+            UWUVCI.Application.InjectionOperations.Download(Context, tempPath, $"{b.Name.Replace(":", "")} [{b.Region}]", b.Tid, key.Tkey, isWiiOrGameCube);
+            mvm.Progress = 100;
         }
 
         public  string ExtractBase(string path, GameConsoles console)

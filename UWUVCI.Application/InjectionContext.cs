@@ -11,7 +11,9 @@ namespace UWUVCI.Application
             Ports.IEnvironment environment,
             Ports.ISettingsProvider settingsProvider,
             Ports.IDecryptRunner decryptRunner,
-            Ports.IProgressReporter progressReporter)
+            Ports.IProgressReporter progressReporter,
+            Ports.IPackageRunner packageRunner,
+            Ports.IDownloadProvider downloadProvider)
         {
             FileSystem = fileSystem;
             ToolRunner = toolRunner;
@@ -22,6 +24,8 @@ namespace UWUVCI.Application
             Settings = settingsProvider;
             DecryptRunner = decryptRunner;
             ProgressReporter = progressReporter;
+            PackageRunner = packageRunner;
+            DownloadProvider = downloadProvider;
         }
 
         public Ports.IFileSystem FileSystem { get; }
@@ -33,5 +37,7 @@ namespace UWUVCI.Application
         public Ports.ISettingsProvider Settings { get; }
         public Ports.IDecryptRunner DecryptRunner { get; }
         public Ports.IProgressReporter ProgressReporter { get; }
+        public Ports.IPackageRunner PackageRunner { get; }
+        public Ports.IDownloadProvider DownloadProvider { get; }
     }
 }

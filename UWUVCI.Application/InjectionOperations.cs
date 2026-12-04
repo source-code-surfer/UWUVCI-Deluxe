@@ -48,6 +48,41 @@ namespace UWUVCI.Application
             return outputPath;
         }
 
+        public static string Packing(InjectionContext ctx, string gameName, string gameConsole, string baseRomPath)
+        {
+            if (gameName == null || gameName == string.Empty) gameName = "NoName";
+            string clean = Regex.Replace(gameName, "[^a-zA-Z0-9 -]", "").Replace("|", " ");
+
+            string outputPath = Path.Combine(ctx.Settings.OutPath, $"[WUP][{gameConsole}] {clean}");
+            int i = 0;
+            while (ctx.FileSystem.DirectoryExists(outputPath))
+            {
+                outputPath = Path.Combine(ctx.Settings.OutPath, $"[WUP][{gameConsole}] {clean}_{i}");
+                i++;
+            }
+
+            ctx.PackageRunner.Pack(baseRomPath, outputPath, ctx.Settings.Ckey);
+            return outputPath;
+        }
+
+        public static void Download(InjectionContext ctx, string tempPath, string baseName, string titleId, string titleKey, bool isWiiOrGameCube)
+        {
+            if (ctx.FileSystem.DirectoryExists(tempPath))
+                ctx.FileSystem.DeleteDirectory(tempPath, true);
+            ctx.FileSystem.CreateDirectory(tempPath);
+
+            ctx.DownloadProvider.DownloadBase(titleId, titleKey, Path.Combine(tempPath, "download"));
+
+            string destination = Path.Combine(ctx.Settings.BasePath, baseName.Replace(":", ""));
+            ctx.DecryptRunner.Decrypt(ctx.Settings.Ckey, Path.Combine(tempPath, "download", titleId), destination);
+
+            if (isWiiOrGameCube)
+            {
+                foreach (string nfs in ctx.FileSystem.EnumerateFiles(Path.Combine(destination, "content"), "*.nfs", SearchOption.TopDirectoryOnly))
+                    ctx.FileSystem.DeleteFile(nfs);
+            }
+        }
+
         public static void CopyBase(InjectionContext ctx, string baseRomPath, string baserom, string customPath)
         {
             if (ctx.FileSystem.DirectoryExists(baseRomPath))
