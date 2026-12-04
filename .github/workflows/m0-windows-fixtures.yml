@@ -23,7 +23,7 @@ jobs:
           msbuild ".\UWUVCI AIO WPF.sln" /restore `
             /p:RestorePackagesConfig=true `
             /p:Configuration=Release `
-            /p:Platform="AnyCPU"
+            /p:Platform="Any CPU"
 
       - name: Build regression tests
         shell: pwsh
