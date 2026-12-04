@@ -103,9 +103,12 @@ namespace UWUVCI_AIO_WPF.Classes
                 var manifest = Newtonsoft.Json.Linq.JObject.Parse(json);
                 foreach (var tool in manifest["tools"])
                 {
-                    bool blocked = tool["blocked"] != null && (bool)tool["blocked"];
-                    string sha = tool["sha256"]?.Value<string>();
-                    string filename = tool["filename"]?.Value<string>();
+                    var blockedToken = tool["blocked"];
+                    var shaToken = tool["sha256"];
+                    var filenameToken = tool["filename"];
+                    bool blocked = blockedToken != null && blockedToken.Type == Newtonsoft.Json.Linq.JTokenType.Boolean && (bool)blockedToken;
+                    string sha = shaToken != null && shaToken.Type == Newtonsoft.Json.Linq.JTokenType.String ? (string)shaToken : null;
+                    string filename = filenameToken != null && filenameToken.Type == Newtonsoft.Json.Linq.JTokenType.String ? (string)filenameToken : null;
                     if (!blocked && !string.IsNullOrWhiteSpace(sha) && !string.IsNullOrWhiteSpace(filename))
                         result[filename] = sha;
                 }
