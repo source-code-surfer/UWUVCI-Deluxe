@@ -607,7 +607,8 @@ namespace UWUVCI_AIO_WPF
                 new UWUVCI_AIO_WPF.Adapters.WindowsDownloader(),
                 new UWUVCI_AIO_WPF.Adapters.SystemClock(),
                 new UWUVCI_AIO_WPF.Adapters.SystemEnvironment(),
-                new UWUVCI_AIO_WPF.Adapters.JsonSettingsProvider());
+                new UWUVCI_AIO_WPF.Adapters.JsonSettingsProvider(),
+                new UWUVCI_AIO_WPF.Adapters.CSharpDecryptRunner());
             Injection = new UWUVCI_AIO_WPF.InjectionService(context);
 
             if (!Environment.Is64BitOperatingSystem)

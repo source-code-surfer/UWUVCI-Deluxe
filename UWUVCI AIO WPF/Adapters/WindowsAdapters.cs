@@ -110,6 +110,14 @@ namespace UWUVCI_AIO_WPF.Adapters
         public bool PathsSet => Helpers.JsonSettingsManager.Settings.PathsSet;
     }
 
+    public sealed class CSharpDecryptRunner : IDecryptRunner
+    {
+        public void Decrypt(string cKey, string inputPath, string outputPath)
+        {
+            CSharpDecrypt.CSharpDecrypt.Decrypt(new string[] { cKey, inputPath, outputPath });
+        }
+    }
+
     public sealed class WpfDialogService : IDialogService
     {
         public void ShowError(DialogOptions options) => System.Windows.MessageBox.Show(options.Message, options.Title, System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);

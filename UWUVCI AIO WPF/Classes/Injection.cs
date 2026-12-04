@@ -1554,17 +1554,18 @@ namespace UWUVCI_AIO_WPF
 
         public  string ExtractBase(string path, GameConsoles console)
         {
-            if(!Directory.Exists(Path.Combine(JsonSettingsManager.Settings.BasePath, "CustomBases")))
-                Directory.CreateDirectory(Path.Combine(JsonSettingsManager.Settings.BasePath, "CustomBases"));
+            string customBases = Path.Combine(Context.Settings.BasePath, "CustomBases");
+            if(!Context.FileSystem.DirectoryExists(customBases))
+                Context.FileSystem.CreateDirectory(customBases);
 
-            string outputPath = Path.Combine(JsonSettingsManager.Settings.BasePath, "CustomBases", $"[{console}] Custom");
+            string outputPath = Path.Combine(customBases, $"[{console}] Custom");
             int i = 0;
-            while (Directory.Exists(outputPath))
+            while (Context.FileSystem.DirectoryExists(outputPath))
             {
-                outputPath = Path.Combine(JsonSettingsManager.Settings.BasePath, $"[{console}] Custom_{i}");
+                outputPath = Path.Combine(Context.Settings.BasePath, $"[{console}] Custom_{i}");
                 i++;
             }
-            CSharpDecrypt.CSharpDecrypt.Decrypt(new string[] { JsonSettingsManager.Settings.Ckey, path, outputPath });
+            Context.DecryptRunner.Decrypt(Context.Settings.Ckey, path, outputPath);
             return outputPath;
         }
         // This function changes TitleID, ProductCode and GameName in app.xml (ID) and meta.xml (ID, ProductCode, Name)
@@ -1663,13 +1664,13 @@ namespace UWUVCI_AIO_WPF
         //This function copies the custom or normal Base to the working directory
         private  void CopyBase(string baserom, string customPath)
         {
-            if (Directory.Exists(baseRomPath)) // sanity check
-                Directory.Delete(baseRomPath, true);
+            if (Context.FileSystem.DirectoryExists(baseRomPath))
+                Context.FileSystem.DeleteDirectory(baseRomPath, true);
 
             if (baserom == "Custom")
                 DirectoryCopy(customPath, baseRomPath, true);
             else
-                DirectoryCopy(Path.Combine(JsonSettingsManager.Settings.BasePath, baserom), baseRomPath, true);
+                DirectoryCopy(Path.Combine(Context.Settings.BasePath, baserom), baseRomPath, true);
         }
 
         private  void TG16(string injectRomPath)

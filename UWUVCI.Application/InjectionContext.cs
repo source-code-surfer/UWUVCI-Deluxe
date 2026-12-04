@@ -9,7 +9,8 @@ namespace UWUVCI.Application
             Ports.IDownloader downloader,
             Ports.IClock clock,
             Ports.IEnvironment environment,
-            Ports.ISettingsProvider settingsProvider)
+            Ports.ISettingsProvider settingsProvider,
+            Ports.IDecryptRunner decryptRunner)
         {
             FileSystem = fileSystem;
             ToolRunner = toolRunner;
@@ -18,6 +19,7 @@ namespace UWUVCI.Application
             Clock = clock;
             Environment = environment;
             Settings = settingsProvider;
+            DecryptRunner = decryptRunner;
         }
 
         public Ports.IFileSystem FileSystem { get; }
@@ -27,5 +29,6 @@ namespace UWUVCI.Application
         public Ports.IClock Clock { get; }
         public Ports.IEnvironment Environment { get; }
         public Ports.ISettingsProvider Settings { get; }
+        public Ports.IDecryptRunner DecryptRunner { get; }
     }
 }
