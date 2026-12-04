@@ -1368,52 +1368,7 @@ namespace UWUVCI_AIO_WPF
        
         public  void MSX(string injectRomPath)
         {
-            mvvm.msg = "Reading Header from Base...";
-            byte[] test = new byte[0x580B3];
-            using (var fs = new FileStream(Path.Combine(baseRomPath, "content" , "msx", "msx.pkg"),
-                                 FileMode.Open,
-                                 FileAccess.ReadWrite))
-            {
-
-
-                fs.Read(test, 0, 0x580B3);
-                fs.Close();
-                File.Delete(Path.Combine(baseRomPath, "content", "msx", "msx.pkg"));
-            }
-            mvvm.Progress = 20;
-            mvvm.msg = "Creating new PKG with read Header...";
-            using (var fs = new FileStream(Path.Combine(baseRomPath, "content", "msx", "msx.pkg"),
-                                 FileMode.OpenOrCreate,
-                                 FileAccess.ReadWrite))
-            {
-
-
-                fs.Write(test, 0, 0x580B3);
-                fs.Close();
-
-            }
-            mvvm.Progress = 30;
-            mvvm.msg = "Reading ROM content...";
-            using (var fs = new FileStream(injectRomPath,
-                                 FileMode.OpenOrCreate,
-                                 FileAccess.ReadWrite))
-            {
-
-
-                test = new byte[fs.Length];
-                fs.Read(test, 0, test.Length - 1);
-
-            }
-            mvvm.Progress = 50;
-            mvvm.msg = "Injecting ROM into new PKG...";
-            using (var fs = new FileStream(Path.Combine(baseRomPath, "content", "msx", "msx.pkg"),
-                                FileMode.Append))
-            {
-
-                fs.Write(test, 0, test.Length);
-
-            }
-            mvvm.Progress = 80;
+            UWUVCI.Application.InjectionOperations.MSX(Context, baseRomPath, injectRomPath);
         }
         public  void DeleteDirectory(string path)
         {

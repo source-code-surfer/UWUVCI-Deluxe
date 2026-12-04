@@ -13,6 +13,7 @@ namespace UWUVCI.Application.Ports
         void DeleteFile(string path);
         Stream OpenRead(string path);
         Stream OpenWrite(string path);
+        Stream OpenAppend(string path);
         byte[] ReadAllBytes(string path);
         void WriteAllBytes(string path, byte[] data);
         void Copy(string source, string destination, bool overwrite);

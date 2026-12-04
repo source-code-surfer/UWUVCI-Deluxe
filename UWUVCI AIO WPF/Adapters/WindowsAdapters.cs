@@ -16,6 +16,7 @@ namespace UWUVCI_AIO_WPF.Adapters
         public void DeleteFile(string path) => File.Delete(path);
         public Stream OpenRead(string path) => File.OpenRead(path);
         public Stream OpenWrite(string path) => new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None);
+        public Stream OpenAppend(string path) => new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.None);
         public byte[] ReadAllBytes(string path) => File.ReadAllBytes(path);
         public void WriteAllBytes(string path, byte[] data) => File.WriteAllBytes(path, data);
         public void Copy(string source, string destination, bool overwrite) => File.Copy(source, destination, overwrite);
@@ -100,6 +101,21 @@ namespace UWUVCI_AIO_WPF.Adapters
                 .Cast<System.Collections.DictionaryEntry>()
                 .ToDictionary(e => (string)e.Key, e => (string)e.Value);
         public string ExpandEnvironmentVariables(string path) => Environment.ExpandEnvironmentVariables(path);
+    }
+
+    public sealed class DelegateProgressReporter : IProgressReporter
+    {
+        private readonly Action<string> onMessage;
+        private readonly Action<int> onProgress;
+
+        public DelegateProgressReporter(Action<string> onMessage, Action<int> onProgress)
+        {
+            this.onMessage = onMessage;
+            this.onProgress = onProgress;
+        }
+
+        public void ReportMessage(string message) => onMessage?.Invoke(message);
+        public void ReportProgress(int percent) => onProgress?.Invoke(percent);
     }
 
     public sealed class JsonSettingsProvider : ISettingsProvider

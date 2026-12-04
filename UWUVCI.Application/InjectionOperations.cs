@@ -32,5 +32,44 @@ namespace UWUVCI.Application
             else
                 FileSystemOperations.CopyDirectory(ctx.FileSystem, Path.Combine(ctx.Settings.BasePath, baserom), baseRomPath, true);
         }
+
+        public static void MSX(InjectionContext ctx, string baseRomPath, string injectRomPath)
+        {
+            string pkg = Path.Combine(baseRomPath, "content", "msx", "msx.pkg");
+            const int HeaderSize = 0x580B3;
+
+            ctx.ProgressReporter.ReportMessage("Reading Header from Base...");
+            byte[] header = new byte[HeaderSize];
+            using (var read = ctx.FileSystem.OpenRead(pkg))
+                ReadFully(read, header);
+            ctx.FileSystem.DeleteFile(pkg);
+
+            ctx.ProgressReporter.ReportProgress(20);
+            ctx.ProgressReporter.ReportMessage("Creating new PKG with read Header...");
+            using (var write = ctx.FileSystem.OpenWrite(pkg))
+                write.Write(header, 0, header.Length);
+
+            ctx.ProgressReporter.ReportProgress(30);
+            ctx.ProgressReporter.ReportMessage("Reading ROM content...");
+            byte[] rom = ctx.FileSystem.ReadAllBytes(injectRomPath);
+
+            ctx.ProgressReporter.ReportProgress(50);
+            ctx.ProgressReporter.ReportMessage("Injecting ROM into new PKG...");
+            using (var append = ctx.FileSystem.OpenAppend(pkg))
+                append.Write(rom, 0, rom.Length);
+
+            ctx.ProgressReporter.ReportProgress(80);
+        }
+
+        private static void ReadFully(Stream stream, byte[] buffer)
+        {
+            int offset = 0;
+            while (offset < buffer.Length)
+            {
+                int read = stream.Read(buffer, offset, buffer.Length - offset);
+                if (read == 0) break;
+                offset += read;
+            }
+        }
     }
 }
