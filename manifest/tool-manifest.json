@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "generated_at": "2026-12-04T21:47:57.065Z",
+  "generated_at": "2026-12-04T21:52:54.790Z",
   "tools": [
     {
       "id": "tool-n64-converter",
@@ -42,7 +42,7 @@
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "upstream identity and redistribution unresolved"
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-psb",
@@ -104,8 +104,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-wiiurpxtool",
@@ -146,8 +146,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "data-blank-ini",
@@ -167,8 +167,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-freeimage",
@@ -188,8 +188,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-buildpcepkg",
@@ -251,8 +251,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-nfs2iso2nfs",
@@ -293,8 +293,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "data-nintendont-force-dol",
@@ -314,8 +314,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-getexttypepatcher",
@@ -336,7 +336,7 @@
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "source and license unresolved"
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-wit",
@@ -356,8 +356,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-wstrt",
@@ -377,8 +377,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "lib-cygwin1",
@@ -398,8 +398,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "lib-cygz",
@@ -419,8 +419,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "lib-cyggcc-s",
@@ -440,8 +440,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-nintendont-config",
@@ -461,8 +461,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "data-base-zip",
@@ -489,8 +489,8 @@
         "BASE/sys/boot.bin"
       ],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-tga2png",
@@ -510,8 +510,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "data-icon-tex-tga",
@@ -531,8 +531,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-wii-vmc",
@@ -553,7 +553,7 @@
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "current source, license, and packaging unresolved"
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "data-boottvtex-png",
@@ -573,8 +573,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-converttoiso",
@@ -594,8 +594,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "lib-nkit",
@@ -615,8 +615,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "lib-sharpcompress",
@@ -636,8 +636,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "lib-nkit-config",
@@ -657,8 +657,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-sox",
@@ -678,8 +678,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-jpg2tga",
@@ -699,8 +699,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-bmp2tga",
@@ -720,8 +720,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-converttonkit",
@@ -741,8 +741,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-wglp",
@@ -783,8 +783,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-changeaspectratio",
@@ -825,8 +825,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "data-forwarder-dol",
@@ -846,8 +846,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "archive-gba1",
@@ -876,8 +876,8 @@
         "McMaster.Extensions.CommandLineUtils.dll"
       ],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "archive-gba2",
@@ -902,8 +902,8 @@
         "System.* framework assemblies"
       ],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-c2w-patcher",
@@ -923,8 +923,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "archive-dslayoutscreens",
@@ -947,8 +947,8 @@
         "All/ content textures + config + strings"
       ],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "lib-cygcrypto",
@@ -968,8 +968,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "lib-cygncursesw",
@@ -989,8 +989,8 @@
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
+      "blocked": true,
+      "blocked_reason": "no pinned immutable source or digest recorded"
     },
     {
       "id": "tool-nuspacker",

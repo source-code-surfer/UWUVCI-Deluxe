@@ -1,6 +1,6 @@
 {
   "ledger_version": 1,
-  "generated_at": "2026-12-04T00:00:00Z",
+  "generated_at": "2026-12-04T21:52:59.191Z",
   "rule": "An artifact is distributable only when license is resolved AND license_evidence_url is present. unresolved / unknown blocks distribution.",
   "entries": [
     {
@@ -8,111 +8,343 @@
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
-      "notes": "source, license, and native release unresolved"
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
       "id": "tool-png2tga",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
-      "notes": "upstream identity and redistribution unresolved"
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
       "id": "tool-psb",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
-      "notes": "exact binary provenance, license, build unresolved"
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
       "id": "tool-retroinject",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
-      "notes": "no authoritative source or license"
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "tool-tga-verify",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
       "id": "tool-wiiurpxtool",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
-      "notes": "no established source or license"
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "tool-ini-creator",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "data-blank-ini",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "tool-freeimage",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
       "id": "tool-buildpcepkg",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
-      "notes": "no established source or license"
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
       "id": "tool-buildturbocdpcepkg",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
-      "notes": "no established source or license"
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "data-goomba-gba",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
       "id": "tool-nfs2iso2nfs",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
-      "notes": "source exists but no supported upstream native release"
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "data-nintendont-dol",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "data-nintendont-force-dol",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
       "id": "tool-getexttypepatcher",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
-      "notes": "source and license unresolved"
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "tool-wit",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "tool-wstrt",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "lib-cygwin1",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "lib-cygz",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "lib-cyggcc-s",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "tool-nintendont-config",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "data-base-zip",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "tool-tga2png",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "data-icon-tex-tga",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
       "id": "tool-wii-vmc",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
-      "notes": "current source, license, packaging unresolved"
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "data-boottvtex-png",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "tool-converttoiso",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "lib-nkit",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "lib-sharpcompress",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "lib-nkit-config",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "tool-sox",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "tool-jpg2tga",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "tool-bmp2tga",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "tool-converttonkit",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
       "id": "tool-wglp",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
-      "notes": "executable-only; no source or license"
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "data-font-otf",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
       "id": "tool-changeaspectratio",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
-      "notes": "no established source or license"
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
-      "id": "tool-marchive-batch",
+      "id": "data-font2-ttf",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
-      "notes": "archived binary not bound to audited source"
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
-      "id": "lib-ucrtbase",
+      "id": "data-forwarder-dol",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
-      "notes": "exact source/version/redistribution unresolved"
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "archive-gba1",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "archive-gba2",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "tool-c2w-patcher",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "archive-dslayoutscreens",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "lib-cygcrypto",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "lib-cygncursesw",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
       "id": "tool-nuspacker",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
-      "notes": "integration and license unresolved"
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "tool-marchive-batch",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
+    },
+    {
+      "id": "lib-ucrtbase",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no pinned immutable source, digest, or license evidence recorded"
     }
-  ],
-  "all_others": {
-    "license": "unresolved",
-    "redistribution": "blocked",
-    "evidence_url": null,
-    "notes": "not yet audited; treated as blocking distribution until evidence is recorded"
-  }
+  ]
 }
