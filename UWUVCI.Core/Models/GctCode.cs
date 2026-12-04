@@ -38,10 +38,9 @@ namespace UWUVCI_AIO_WPF.Models
 
             for (int i = 0; i < gctData.Length - 8; i += 8)
             {
-                uint address = BitConverter.ToUInt32(gctData, i);
-                uint value = BitConverter.ToUInt32(gctData, i + 4);
+                uint address = (uint)(gctData[i] << 24 | gctData[i + 1] << 16 | gctData[i + 2] << 8 | gctData[i + 3]);
+                uint value = (uint)(gctData[i + 4] << 24 | gctData[i + 5] << 16 | gctData[i + 6] << 8 | gctData[i + 7]);
 
-                // Check for terminator
                 if (address == 0xF0000000 && value == 0x00000000)
                     break;
 

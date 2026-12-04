@@ -1,0 +1,503 @@
+{
+  "$schema": "https://uwuvci.dev/schemas/tool-inventory-v1.json",
+  "schema_version": 1,
+  "generated_at": "2026-12-04T00:00:00Z",
+  "source": "static repository analysis (d03b559) plus current mutable-mirror archive download",
+  "provenance_note": "Provenance status is static-analysis only. resolved_manifest means present in ToolCheck.ToolNames; resolved_call_site means referenced elsewhere; unknown means identity/license/buildability is not established. This is inventory, not a portability or support verdict.",
+  "tools": [
+    {
+      "id": "tool-n64-converter",
+      "filename": "N64Converter.exe",
+      "purpose": "N64 ROM conversion",
+      "owning_workflows": ["N64"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-png2tga",
+      "filename": "png2tga.exe",
+      "purpose": "PNG to TGA conversion",
+      "owning_workflows": ["shared-media"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-psb",
+      "filename": "psb.exe",
+      "purpose": "GBA injection processing",
+      "owning_workflows": ["GBA", "GB", "GBC"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-retroinject",
+      "filename": "RetroInject.exe",
+      "purpose": "NES/SNES injection",
+      "owning_workflows": ["NES", "SNES"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": ["retroinject.exe"]
+    },
+    {
+      "id": "tool-tga-verify",
+      "filename": "tga_verify.exe",
+      "purpose": "TGA validation",
+      "owning_workflows": ["shared-media"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-wiiurpxtool",
+      "filename": "wiiurpxtool.exe",
+      "purpose": "NES/SNES RPX processing",
+      "owning_workflows": ["NES", "SNES"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-ini-creator",
+      "filename": "INICreator.exe",
+      "purpose": "Tool configuration creation",
+      "owning_workflows": ["shared-config"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "data-blank-ini",
+      "filename": "blank.ini",
+      "purpose": "Configuration template",
+      "owning_workflows": ["shared-config"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-freeimage",
+      "filename": "FreeImage.dll",
+      "purpose": "Native image library",
+      "owning_workflows": ["shared-media"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-buildpcepkg",
+      "filename": "BuildPcePkg.exe",
+      "purpose": "TurboGrafx package creation",
+      "owning_workflows": ["TurboGrafx"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-buildturbocdpcepkg",
+      "filename": "BuildTurboCdPcePkg.exe",
+      "purpose": "TurboGrafx CD package creation",
+      "owning_workflows": ["TurboGrafx"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": ["BuildTurboCDPcePkg.exe"]
+    },
+    {
+      "id": "data-goomba-gba",
+      "filename": "goomba.gba",
+      "purpose": "GBA target-console payload",
+      "owning_workflows": ["GBA", "GB", "GBC"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-nfs2iso2nfs",
+      "filename": "nfs2iso2nfs.exe",
+      "purpose": "Wii/GameCube WUP NFS conversion (mandatory)",
+      "owning_workflows": ["Wii", "GameCube"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "data-nintendont-dol",
+      "filename": "nintendont.dol",
+      "purpose": "Nintendont target-console payload",
+      "owning_workflows": ["GameCube"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "data-nintendont-force-dol",
+      "filename": "nintendont_force.dol",
+      "purpose": "Nintendont target-console payload",
+      "owning_workflows": ["GameCube"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-getexttypepatcher",
+      "filename": "GetExtTypePatcher.exe",
+      "purpose": "Wii extension/type patching",
+      "owning_workflows": ["Wii"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-wit",
+      "filename": "wit.exe",
+      "purpose": "Wii/GameCube image and filesystem operations",
+      "owning_workflows": ["Wii", "GameCube"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-wstrt",
+      "filename": "wstrt.exe",
+      "purpose": "Wii image patching (SZS Toolset)",
+      "owning_workflows": ["Wii"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "lib-cygwin1",
+      "filename": "cygwin1.dll",
+      "purpose": "Cygwin runtime",
+      "owning_workflows": ["shared-runtime"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "lib-cygz",
+      "filename": "cygz.dll",
+      "purpose": "Cygwin compression runtime",
+      "owning_workflows": ["shared-runtime"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "lib-cyggcc-s",
+      "filename": "cyggcc_s-1.dll",
+      "purpose": "Cygwin compiler runtime",
+      "owning_workflows": ["shared-runtime"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-nintendont-config",
+      "filename": "NintendontConfig.exe",
+      "purpose": "Nintendont configuration generation",
+      "owning_workflows": ["GameCube"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "data-base-zip",
+      "filename": "BASE.zip",
+      "purpose": "Wii U disc base template",
+      "owning_workflows": ["Wii", "GameCube"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "members": ["BASE/disc/header.bin", "BASE/disc/region.bin", "BASE/setup.txt", "BASE/sys/apploader.img", "BASE/sys/bi2.bin", "BASE/sys/boot.bin"],
+      "case_variants": []
+    },
+    {
+      "id": "tool-tga2png",
+      "filename": "tga2png.exe",
+      "purpose": "TGA to PNG conversion",
+      "owning_workflows": ["shared-media"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "data-icon-tex-tga",
+      "filename": "iconTex.tga",
+      "purpose": "Image data",
+      "owning_workflows": ["shared-media"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-wii-vmc",
+      "filename": "wii-vmc.exe",
+      "purpose": "Wii virtual memory-card handling",
+      "owning_workflows": ["Wii"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "data-boottvtex-png",
+      "filename": "bootTvTex.png",
+      "purpose": "Image data",
+      "owning_workflows": ["shared-media"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-converttoiso",
+      "filename": "ConvertToISO.exe",
+      "purpose": "Legacy NKit conversion",
+      "owning_workflows": ["Wii", "GameCube"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": ["ConvertToIso.exe"]
+    },
+    {
+      "id": "lib-nkit",
+      "filename": "NKit.dll",
+      "purpose": "Legacy NKit managed/runtime library",
+      "owning_workflows": ["Wii", "GameCube"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "lib-sharpcompress",
+      "filename": "SharpCompress.dll",
+      "purpose": "Managed archive dependency",
+      "owning_workflows": ["shared-runtime"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "lib-nkit-config",
+      "filename": "NKit.dll.config",
+      "purpose": "Legacy runtime configuration",
+      "owning_workflows": ["Wii", "GameCube"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-sox",
+      "filename": "sox.exe",
+      "purpose": "Shared audio conversion",
+      "owning_workflows": ["shared-media"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-jpg2tga",
+      "filename": "jpg2tga.exe",
+      "purpose": "JPG to TGA conversion",
+      "owning_workflows": ["shared-media"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-bmp2tga",
+      "filename": "bmp2tga.exe",
+      "purpose": "BMP to TGA conversion",
+      "owning_workflows": ["shared-media"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-converttonkit",
+      "filename": "ConvertToNKit.exe",
+      "purpose": "Legacy NKit conversion",
+      "owning_workflows": ["Wii", "GameCube"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-wglp",
+      "filename": "wglp.exe",
+      "purpose": "Wii/GameCube legacy processing",
+      "owning_workflows": ["Wii", "GameCube"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "data-font-otf",
+      "filename": "font.otf",
+      "purpose": "Font data",
+      "owning_workflows": ["shared-assets"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-changeaspectratio",
+      "filename": "ChangeAspectRatio.exe",
+      "purpose": "Optional NES/SNES aspect-ratio patching",
+      "owning_workflows": ["NES", "SNES"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "data-font2-ttf",
+      "filename": "font2.ttf",
+      "purpose": "Font data",
+      "owning_workflows": ["shared-assets"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "data-forwarder-dol",
+      "filename": "forwarder.dol",
+      "purpose": "Target-console payload",
+      "owning_workflows": ["shared-assets"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "archive-gba1",
+      "filename": "gba1.zip",
+      "purpose": "GBA tool archive (contains MArchiveBatchTool + .NET Core 3.x runtime)",
+      "owning_workflows": ["GBA", "GB", "GBC"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "members": ["MArchiveBatchTool.exe", "MArchiveBatchTool.dll", "MArchiveBatchTool.deps.json", "MArchiveBatchTool.runtimeconfig.json", ".NET Core 3.x runtime assemblies (System.*, Microsoft.*, coreclr, clrjit, hostfxr, api-ms-win-*)", "ICSharpCode.SharpZipLib.dll", "Newtonsoft.Json.dll", "McMaster.Extensions.CommandLineUtils.dll"],
+      "case_variants": []
+    },
+    {
+      "id": "archive-gba2",
+      "filename": "gba2.zip",
+      "purpose": "Continuation of .NET Core 3.x runtime + hidden native/link members",
+      "owning_workflows": ["GBA", "GB", "GBC"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "members": ["ucrtbase.dll", "WindowsBase.dll", "Zstandard.Net.dll", "System.* framework assemblies"],
+      "case_variants": []
+    },
+    {
+      "id": "tool-c2w-patcher",
+      "filename": "c2w_patcher.exe",
+      "purpose": "Wii C2W patching",
+      "owning_workflows": ["Wii"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "archive-dslayoutscreens",
+      "filename": "DSLayoutScreens.zip",
+      "purpose": "NDS layout/image/string data",
+      "owning_workflows": ["NDS"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "members": ["Phatnom Hourglass/ content textures + config + strings", "All/ content textures + config + strings"],
+      "case_variants": []
+    },
+    {
+      "id": "lib-cygcrypto",
+      "filename": "cygcrypto-1.1.dll",
+      "purpose": "Cygwin crypto runtime",
+      "owning_workflows": ["shared-runtime"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "lib-cygncursesw",
+      "filename": "cygncursesw-10.dll",
+      "purpose": "Cygwin terminal runtime",
+      "owning_workflows": ["shared-runtime"],
+      "manifest": "ToolCheck.ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_manifest",
+      "case_variants": []
+    },
+    {
+      "id": "tool-nuspacker",
+      "filename": "NUSPacker.jar",
+      "purpose": "Java packaging tool (32-bit-only conditional)",
+      "owning_workflows": ["shared-packaging"],
+      "manifest": "not_in_ToolNames",
+      "archive_member_of": null,
+      "provenance": "resolved_call_site",
+      "case_variants": []
+    },
+    {
+      "id": "tool-marchive-batch",
+      "filename": "MArchiveBatchTool.exe",
+      "purpose": "GBA archive tool (extracted from gba1.zip)",
+      "owning_workflows": ["GBA", "GB", "GBC"],
+      "manifest": "not_in_ToolNames",
+      "archive_member_of": "gba1.zip",
+      "provenance": "resolved_call_site",
+      "case_variants": []
+    },
+    {
+      "id": "lib-ucrtbase",
+      "filename": "ucrtbase.dll",
+      "purpose": "Windows Universal CRT (extracted from gba2.zip)",
+      "owning_workflows": ["GBA", "GB", "GBC"],
+      "manifest": "not_in_ToolNames",
+      "archive_member_of": "gba2.zip",
+      "provenance": "resolved_call_site",
+      "case_variants": []
+    }
+  ]
+}

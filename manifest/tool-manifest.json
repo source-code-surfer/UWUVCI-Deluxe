@@ -1,0 +1,1010 @@
+{
+  "manifest_version": 1,
+  "generated_at": "2026-12-04T21:40:32.979Z",
+  "tools": [
+    {
+      "id": "tool-n64-converter",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": true,
+      "blocked_reason": "source, license, and native release unresolved"
+    },
+    {
+      "id": "tool-png2tga",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": true,
+      "blocked_reason": "upstream identity and redistribution unresolved"
+    },
+    {
+      "id": "tool-psb",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": true,
+      "blocked_reason": "source-available but exact binary provenance, license, and build unresolved"
+    },
+    {
+      "id": "tool-retroinject",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": true,
+      "blocked_reason": "no authoritative source, license, or native route"
+    },
+    {
+      "id": "tool-tga-verify",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-wiiurpxtool",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": true,
+      "blocked_reason": "no established source, license, or native release"
+    },
+    {
+      "id": "tool-ini-creator",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "data-blank-ini",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-freeimage",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-buildpcepkg",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": true,
+      "blocked_reason": "no established source or license"
+    },
+    {
+      "id": "tool-buildturbocdpcepkg",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": true,
+      "blocked_reason": "no established source or license"
+    },
+    {
+      "id": "data-goomba-gba",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-nfs2iso2nfs",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": true,
+      "blocked_reason": "source exists but no supported upstream native release"
+    },
+    {
+      "id": "data-nintendont-dol",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "data-nintendont-force-dol",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-getexttypepatcher",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": true,
+      "blocked_reason": "source and license unresolved"
+    },
+    {
+      "id": "tool-wit",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-wstrt",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "lib-cygwin1",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "lib-cygz",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "lib-cyggcc-s",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-nintendont-config",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "data-base-zip",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [
+        "BASE/disc/header.bin",
+        "BASE/disc/region.bin",
+        "BASE/setup.txt",
+        "BASE/sys/apploader.img",
+        "BASE/sys/bi2.bin",
+        "BASE/sys/boot.bin"
+      ],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-tga2png",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "data-icon-tex-tga",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-wii-vmc",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": true,
+      "blocked_reason": "current source, license, and packaging unresolved"
+    },
+    {
+      "id": "data-boottvtex-png",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-converttoiso",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "lib-nkit",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "lib-sharpcompress",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "lib-nkit-config",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-sox",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-jpg2tga",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-bmp2tga",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-converttonkit",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-wglp",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": true,
+      "blocked_reason": "executable-only evidence; no source or license"
+    },
+    {
+      "id": "data-font-otf",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-changeaspectratio",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": true,
+      "blocked_reason": "no established source or license"
+    },
+    {
+      "id": "data-font2-ttf",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "data-forwarder-dol",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "archive-gba1",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [
+        "MArchiveBatchTool.exe",
+        "MArchiveBatchTool.dll",
+        "MArchiveBatchTool.deps.json",
+        "MArchiveBatchTool.runtimeconfig.json",
+        ".NET Core 3.x runtime assemblies (System.*, Microsoft.*, coreclr, clrjit, hostfxr, api-ms-win-*)",
+        "ICSharpCode.SharpZipLib.dll",
+        "Newtonsoft.Json.dll",
+        "McMaster.Extensions.CommandLineUtils.dll"
+      ],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "archive-gba2",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [
+        "ucrtbase.dll",
+        "WindowsBase.dll",
+        "Zstandard.Net.dll",
+        "System.* framework assemblies"
+      ],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-c2w-patcher",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "archive-dslayoutscreens",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [
+        "Phatnom Hourglass/ content textures + config + strings",
+        "All/ content textures + config + strings"
+      ],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "lib-cygcrypto",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "lib-cygncursesw",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "id": "tool-nuspacker",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": true,
+      "blocked_reason": "source candidate exists; runtime integration and license unresolved"
+    },
+    {
+      "id": "tool-marchive-batch",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": true,
+      "blocked_reason": "archived binary not bound to audited source"
+    },
+    {
+      "id": "lib-ucrtbase",
+      "exact_version": null,
+      "platforms": [
+        "win32"
+      ],
+      "architecture": [
+        "x86"
+      ],
+      "canonical_upstream": null,
+      "immutable_url": null,
+      "sha256": null,
+      "license": "unresolved",
+      "license_evidence_url": null,
+      "signature": null,
+      "archive_members": [],
+      "invocation_contract_version": null,
+      "blocked": true,
+      "blocked_reason": "exact archive source, version, and redistribution unresolved"
+    }
+  ]
+}

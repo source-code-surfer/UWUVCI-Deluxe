@@ -17,6 +17,40 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Validate tool manifest and legal ledger
+        shell: pwsh
+        run: |
+          $manifest = Get-Content -Raw .\manifest\tool-manifest.json | ConvertFrom-Json
+          $ledger = Get-Content -Raw .\manifest\legal-ledger.json | ConvertFrom-Json
+          if ($manifest.manifest_version -ne 1) { throw 'Unsupported manifest version' }
+          foreach ($t in $manifest.tools) {
+            if (-not $t.blocked) {
+              if ([string]::IsNullOrWhiteSpace($t.sha256)) { throw "Tool $($t.id) is unblocked but lacks sha256" }
+              if ([string]::IsNullOrWhiteSpace($t.immutable_url)) { throw "Tool $($t.id) is unblocked but lacks immutable_url" }
+            }
+          }
+          $blockedLedger = @($ledger.entries | Where-Object { $_.redistribution -eq 'blocked' }).Count
+          $blockedManifest = @($manifest.tools | Where-Object { $_.blocked }).Count
+          if ($blockedLedger -ne $blockedManifest) { throw 'Legal ledger and manifest blocked-entry counts disagree' }
+          Write-Host "Manifest ($($manifest.tools.Count) tools) and ledger validated."
+
+      - name: Run synthetic core characterization
+        shell: pwsh
+        run: |
+          dotnet run --project .\Tests.Core\UWUVCI.RegressionTests.Core.csproj -- "$env:RUNNER_TEMP\m0-core-fixtures.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run M1 tool-source adapter tests
+        shell: pwsh
+        run: |
+          dotnet run --project .\Tests.Tools\UWUVCI.Tools.Tests.csproj -- manifest\tool-manifest.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Restore and build solution
         shell: pwsh
         run: |
@@ -58,6 +92,7 @@ jobs:
           path: |
             ${{ runner.temp }}/fixtures/**
             ${{ runner.temp }}/fixtures.sha256
+            ${{ runner.temp }}/m0-core-fixtures.json
           retention-days: 30
 
       - name: Upload build output (for traceability)

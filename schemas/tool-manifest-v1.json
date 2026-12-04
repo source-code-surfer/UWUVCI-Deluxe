@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uwuvci.dev/schemas/tool-manifest-v1.json",
+  "title": "UWUVCI Tool Manifest",
+  "description": "Versioned, pinned manifest of external tools and their acquisition/integrity/provenance requirements.",
+  "type": "object",
+  "required": ["manifest_version", "generated_at", "tools"],
+  "additionalProperties": false,
+  "properties": {
+    "manifest_version": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "tools": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/tool_entry" }
+    }
+  },
+  "$defs": {
+    "tool_entry": {
+      "type": "object",
+      "required": ["id", "platforms", "architecture", "license", "blocked"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "exact_version": { "type": ["string", "null"] },
+        "platforms": { "type": "array", "items": { "type": "string" } },
+        "architecture": { "type": "array", "items": { "type": "string" } },
+        "canonical_upstream": { "type": ["string", "null"], "format": "uri-reference" },
+        "immutable_url": { "type": ["string", "null"], "format": "uri" },
+        "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "license": { "type": "string" },
+        "license_evidence_url": { "type": ["string", "null"], "format": "uri" },
+        "signature": { "type": ["string", "null"] },
+        "archive_members": { "type": "array", "items": { "type": "string" } },
+        "invocation_contract_version": { "type": ["integer", "null"] },
+        "blocked": { "type": "boolean" },
+        "blocked_reason": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

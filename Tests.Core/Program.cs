@@ -14,6 +14,7 @@ namespace UWUVCI.RegressionTests
     {
         private static int passed;
         private static int failed;
+        private static readonly List<KeyValuePair<string, string>> fixtures = new List<KeyValuePair<string, string>>();
         private const int LayoutOffset = 0xA0;
         private const int FirstSection = LayoutOffset + 0x14;
         private const int FrameOffset = FirstSection + 0x1C + 0x60;
@@ -32,9 +33,31 @@ namespace UWUVCI.RegressionTests
             Run("Correct quiz passes", TestQuizPass);
             Run("Back navigation preserves an unfinished attempt", TestQuizBack);
             Run("QuizScreen replaces legacy flags and completion round-trips", TestQuizSettings);
+            Run("DOL header parses documented sections", TestDolHeaderParsing);
+            Run("GCT binary parses codes and ignores terminator", TestGctBinaryParse);
+            Run("GCT text parses and writes round-trip", TestGctTextRoundTrip);
+            Run("DOL address maps and patches big-endian value", TestDolPatch);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
+            if (args.Length > 0)
+                WriteFixtureManifest(args[0]);
             return failed == 0 ? 0 : 1;
+        }
+
+        private static void recordFixture(string id, string hash)
+        {
+            fixtures.Add(new KeyValuePair<string, string>(id, hash));
+        }
+
+        private static void WriteFixtureManifest(string path)
+        {
+            var obj = new JObject();
+            var arr = new JArray();
+            foreach (var f in fixtures)
+                arr.Add(new JObject { ["id"] = f.Key, ["sha256"] = f.Value });
+            obj["fixtures"] = arr;
+            File.WriteAllText(path, obj.ToString());
+            Console.WriteLine($"Wrote fixture manifest to {path}");
         }
 
         private static void Run(string name, Action test)
@@ -306,6 +329,127 @@ namespace UWUVCI.RegressionTests
         }
 
         private static string Hex(byte[] bytes, int offset) => BitConverter.ToString(bytes, offset, 4);
+
+        private static void TestDolHeaderParsing()
+        {
+            string dir = Path.Combine(Path.GetTempPath(), "uwuvci-fixtures-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(dir);
+            string path = Path.Combine(dir, "sample.dol");
+            var bytes = new byte[0x200];
+            // Header: 7 text sections then 11 data sections, each an (offset, addr, size)
+            // little-endian triple as BinaryReader.ReadUInt32 parses.
+            uint[] off = { 0x100, 0x120 };
+            uint[] addr = { 0x80003100, 0x80004100 };
+            uint[] size = { 0x20, 0x10 };
+            int idx = 0;
+            for (int i = 0; i < 7; i++)
+            {
+                if (i < 2) { Put32LE(bytes, i * 12, off[idx]); Put32LE(bytes, i * 12 + 4, addr[idx]); Put32LE(bytes, i * 12 + 8, size[idx]); idx++; }
+            }
+            File.WriteAllBytes(path, bytes);
+
+            var sections = DolSection.ReadDolHeader(path);
+            Check(sections.Count == 2, "Expected two non-empty DOL sections.");
+            Check(sections[0].MemoryAddress == 0x80003100 && sections[0].FileOffset == 0x100 && sections[0].Size == 0x20,
+                "First DOL section was misparsed.");
+            Check(sections[1].MemoryAddress == 0x80004100 && sections[1].FileOffset == 0x120 && sections[1].Size == 0x10,
+                "Second DOL section was misparsed.");
+
+            string hash = Sha256(File.ReadAllBytes(path));
+            recordFixture("dol-header-sample", hash);
+            Directory.Delete(dir, true);
+        }
+
+        private static void TestGctBinaryParse()
+        {
+            string dir = Path.Combine(Path.GetTempPath(), "uwuvci-fixtures-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(dir);
+            string path = Path.Combine(dir, "sample.gct");
+            var bytes = new byte[24];
+            Put32BE(bytes, 0, 0x04000000); Put32BE(bytes, 4, 0x00000011);
+            Put32BE(bytes, 8, 0x04000004); Put32BE(bytes, 12, 0x00000022);
+            Put32BE(bytes, 16, 0xF0000000); Put32BE(bytes, 20, 0x00000000);
+            File.WriteAllBytes(path, bytes);
+
+            var codes = GctCode.ParseGctFile(path);
+            Check(codes.Count == 2, "GCT parser did not read exactly two codes before terminator.");
+            Check(codes[0].Address == 0x04000000 && codes[0].Value == 0x00000011, "First GCT code misread.");
+            Check(codes[1].Address == 0x04000004 && codes[1].Value == 0x00000022, "Second GCT code misread.");
+
+            string hash = Sha256(File.ReadAllBytes(path));
+            recordFixture("gct-binary-sample", hash);
+            Directory.Delete(dir, true);
+        }
+
+        private static void TestGctTextRoundTrip()
+        {
+            string dir = Path.Combine(Path.GetTempPath(), "uwuvci-fixtures-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(dir);
+            string txt = Path.Combine(dir, "sample.txt");
+            File.WriteAllText(txt, "[GGG01]\n$Invincibility\n04000000 00000011\n04000004 00000022\n");
+            var (codes, gameId) = GctCode.ParseOcarinaOrDolphinTxtFile(txt);
+            Check(gameId == "GGG01", "Game ID not parsed: " + gameId);
+            Check(codes.Count == 2, "TXT parser did not read two codes.");
+            string outGct = Path.Combine(dir, "out.gct");
+            GctCode.WriteGctFile(outGct, codes);
+            var roundtrip = GctCode.ParseGctFile(outGct);
+            Check(roundtrip.Count == 2, "Written GCT did not round-trip to two codes.");
+            Check(roundtrip[0].Address == 0x04000000 && roundtrip[0].Value == 0x00000011 &&
+                  roundtrip[1].Address == 0x04000004 && roundtrip[1].Value == 0x00000022,
+                "GCT round-trip changed codes.");
+            Directory.Delete(dir, true);
+        }
+
+        private static void TestDolPatch()
+        {
+            string dir = Path.Combine(Path.GetTempPath(), "uwuvci-fixtures-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(dir);
+            string path = Path.Combine(dir, "sample.dol");
+            var bytes = new byte[0x200];
+            uint off = 0x100; uint addr = 0x80003100; uint size = 0x20;
+            Put32LE(bytes, 0, off); Put32LE(bytes, 4, addr); Put32LE(bytes, 8, size);
+            File.WriteAllBytes(path, bytes);
+
+            var dol = new Dol();
+            var sections = DolSection.ReadDolHeader(path);
+            int mapped = dol.MemoryToDolOffset(0x80003104u, sections);
+            Check(mapped == 0x104, "Memory-to-offset mapping is wrong: " + mapped);
+
+            var codes = new List<GctCode> { new GctCode(addr, 0xDEADBEEF) };
+            dol.PatchDolFile(path, codes);
+            string patched = Path.Combine(dir, "patched_dol.dol");
+            Check(File.Exists(patched), "Patched DOL was not written.");
+            byte[] data = File.ReadAllBytes(patched);
+            Check(data[0x100] == 0xDE && data[0x101] == 0xAD && data[0x102] == 0xBE && data[0x103] == 0xEF,
+                "Patch value was not written big-endian.");
+
+            string hash = Sha256(data);
+            recordFixture("dol-patched-sample", hash);
+            Directory.Delete(dir, true);
+        }
+
+        private static void Put32LE(byte[] bytes, int offset, uint value)
+        {
+            bytes[offset] = (byte)(value & 0xFF);
+            bytes[offset + 1] = (byte)((value >> 8) & 0xFF);
+            bytes[offset + 2] = (byte)((value >> 16) & 0xFF);
+            bytes[offset + 3] = (byte)((value >> 24) & 0xFF);
+        }
+
+        private static void Put32BE(byte[] bytes, int offset, uint value)
+        {
+            bytes[offset] = (byte)((value >> 24) & 0xFF);
+            bytes[offset + 1] = (byte)((value >> 16) & 0xFF);
+            bytes[offset + 2] = (byte)((value >> 8) & 0xFF);
+            bytes[offset + 3] = (byte)(value & 0xFF);
+        }
+
+        private static string Sha256(byte[] data)
+        {
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            return BitConverter.ToString(sha.ComputeHash(data)).Replace("-", "").ToLowerInvariant();
+        }
+
         private static void WriteTag(byte[] bytes, int offset, string tag) =>
             Encoding.ASCII.GetBytes(tag).CopyTo(bytes, offset);
 

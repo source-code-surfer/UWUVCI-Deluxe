@@ -1,0 +1,118 @@
+{
+  "ledger_version": 1,
+  "generated_at": "2026-12-04T00:00:00Z",
+  "rule": "An artifact is distributable only when license is resolved AND license_evidence_url is present. unresolved / unknown blocks distribution.",
+  "entries": [
+    {
+      "id": "tool-n64-converter",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "source, license, and native release unresolved"
+    },
+    {
+      "id": "tool-png2tga",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "upstream identity and redistribution unresolved"
+    },
+    {
+      "id": "tool-psb",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "exact binary provenance, license, build unresolved"
+    },
+    {
+      "id": "tool-retroinject",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no authoritative source or license"
+    },
+    {
+      "id": "tool-wiiurpxtool",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no established source or license"
+    },
+    {
+      "id": "tool-buildpcepkg",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no established source or license"
+    },
+    {
+      "id": "tool-buildturbocdpcepkg",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no established source or license"
+    },
+    {
+      "id": "tool-nfs2iso2nfs",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "source exists but no supported upstream native release"
+    },
+    {
+      "id": "tool-getexttypepatcher",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "source and license unresolved"
+    },
+    {
+      "id": "tool-wii-vmc",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "current source, license, packaging unresolved"
+    },
+    {
+      "id": "tool-wglp",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "executable-only; no source or license"
+    },
+    {
+      "id": "tool-changeaspectratio",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "no established source or license"
+    },
+    {
+      "id": "tool-marchive-batch",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "archived binary not bound to audited source"
+    },
+    {
+      "id": "lib-ucrtbase",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "exact source/version/redistribution unresolved"
+    },
+    {
+      "id": "tool-nuspacker",
+      "license": "unresolved",
+      "redistribution": "blocked",
+      "evidence_url": null,
+      "notes": "integration and license unresolved"
+    }
+  ],
+  "all_others": {
+    "license": "unresolved",
+    "redistribution": "blocked",
+    "evidence_url": null,
+    "notes": "not yet audited; treated as blocking distribution until evidence is recorded"
+  }
+}
