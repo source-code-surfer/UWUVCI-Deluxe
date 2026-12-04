@@ -1,12 +1,9 @@
 name: M0 Windows Fixture Capture
 
 on:
-  workflow_dispatch:
   push:
-    paths:
-      - 'UWUVCI AIO WPF/**'
-      - 'Tests/**'
-      - 'UWUVCI AIO WPF.sln'
+  pull_request:
+  workflow_dispatch:
 
 jobs:
   capture-fixtures:
@@ -26,14 +23,14 @@ jobs:
           msbuild ".\UWUVCI AIO WPF.sln" /restore `
             /p:RestorePackagesConfig=true `
             /p:Configuration=Release `
-            /p:Platform="Any CPU"
+            /p:Platform="AnyCPU"
 
       - name: Build regression tests
         shell: pwsh
         run: |
           msbuild ".\Tests\UWUVCI.RegressionTests.csproj" `
             /p:Configuration=Release `
-            /p:Platform="Any CPU"
+            /p:Platform="AnyCPU"
 
       - name: Run characterizable regression checks
         shell: pwsh
