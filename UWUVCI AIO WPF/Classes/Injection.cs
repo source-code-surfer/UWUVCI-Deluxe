@@ -1417,22 +1417,7 @@ namespace UWUVCI_AIO_WPF
         }
         public  void DeleteDirectory(string path)
         {
-            foreach (string directory in Directory.GetDirectories(path))
-                DeleteDirectory(directory);
-
-            try
-            {
-                Thread.Sleep(0);
-                Directory.Delete(path, true);
-            }
-            catch (IOException)
-            {
-                Directory.Delete(path, true);
-            }
-            catch (UnauthorizedAccessException)
-            {
-                Directory.Delete(path, true);
-            }
+            UWUVCI.Application.FileSystemOperations.DeleteDirectory(Context.FileSystem, path);
         }
         public  void Clean()
         {

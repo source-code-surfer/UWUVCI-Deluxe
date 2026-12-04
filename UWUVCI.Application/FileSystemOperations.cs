@@ -5,6 +5,12 @@ namespace UWUVCI.Application
 {
     public static class FileSystemOperations
     {
+        public static void DeleteDirectory(Ports.IFileSystem fs, string path)
+        {
+            if (fs.DirectoryExists(path))
+                fs.DeleteDirectory(path, true);
+        }
+
         public static void CopyDirectory(Ports.IFileSystem fs, string sourceDir, string destDir, bool copySubDirs)
         {
             if (!fs.DirectoryExists(sourceDir))
