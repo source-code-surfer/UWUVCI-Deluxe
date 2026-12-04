@@ -21,6 +21,7 @@
       "additionalProperties": false,
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "filename": { "type": ["string", "null"] },
         "exact_version": { "type": ["string", "null"] },
         "platforms": { "type": "array", "items": { "type": "string" } },
         "architecture": { "type": "array", "items": { "type": "string" } },

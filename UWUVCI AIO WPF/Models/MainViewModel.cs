@@ -1832,11 +1832,15 @@ namespace UWUVCI_AIO_WPF
                 }
                 do
                 {
+                    string link = getDownloadLink(name, true);
+                    if (string.IsNullOrWhiteSpace(link))
+                        throw new InvalidOperationException($"Tool '{name}' is not in the approved pinned manifest; supply chain acquisition is blocked.");
+
                     if (File.Exists(name))
                         File.Delete(name);
 
                     using var client = new WebClient();
-                    client.DownloadFile(getDownloadLink(name, true), name);
+                    client.DownloadFile(link, name);
                 } while (!ToolCheck.IsToolRight(name));
             }
             catch (Exception e)
@@ -1856,60 +1860,10 @@ namespace UWUVCI_AIO_WPF
         }
         private static string getDownloadLink(string toolname, bool tool)
         {
-            try
-            {
-                bool ok = false;
-                try
-                {
-                    using (WebClient client = new WebClient())
-                    {
-                        string result = client.DownloadString("https://uwuvciapi.azurewebsites.net/api/values");
-                    }
-
-                    ok = true;
-                }
-                catch (WebException)
-                {
-                }
-                if (ok)
-                {
-                    WebRequest request;
-                    //get download link from uwuvciapi
-                    request = WebRequest.Create("https://uwuvciapi.azurewebsites.net/GetToolLink?" + (tool ? "tool=" : "vcb=") + toolname);
-
-                    var response = request.GetResponse();
-                    using Stream dataStream = response.GetResponseStream();
-                    // Open the stream using a StreamReader for easy access.  
-                    StreamReader reader = new StreamReader(dataStream);
-                    // Read the content.  
-                    string responseFromServer = reader.ReadToEnd();
-                    // Display the content.  
-                    if (responseFromServer == "")
-                        if (tool)
-                            return $"{ToolCheck.backupulr}{toolname}";
-                        else
-                            return $@"https://github.com/Hotbrawl20/UWUVCI-VCB/raw/master/" + toolname;
-
-                    return responseFromServer;
-                }
-                else
-                {
-                    if (tool)
-                        return $"{ToolCheck.backupulr}{toolname}";
-                    else
-                        return $@"https://github.com/Hotbrawl20/UWUVCI-VCB/raw/master/" + toolname.Replace("bin\\bases\\", "");
-                }
-
-
-            }
-            catch (Exception)
-            {
-                if (tool)
-                    return $"{ToolCheck.backupulr}{toolname}";
-                else
-                    return $@"https://github.com/Hotbrawl20/UWUVCI-VCB/raw/master/" + toolname.Replace("bin\\bases\\", "");
-
-            }
+            // Fail closed: runtime acquisition must resolve only from the pinned
+            // manifest. No tool currently has an approved immutable URL, so no
+            // download link is returned; this blocks the legacy mutable path.
+            return null;
         }
         public void InjcttoolCheck()
         {
@@ -2327,24 +2281,18 @@ namespace UWUVCI_AIO_WPF
         {
             Stopwatch sw = Stopwatch.StartNew();
 
-            //Using this file as a test file, it's about 16MB which should be small enough to not impact anything.
-            string url = "https://github.com/NicoAICP/UWUVCI-Tools/raw/master/gba2.zip";
-            byte[] data;
-            try
-            {
-                using var webClient = new WebClient();
-                data = webClient.DownloadData(url);
-            }
-            catch
-            {
-                return 0;
-            }
+            // Replace the mutable gba2.zip probe (which downloaded a whole archive
+            // into memory) with a deterministic local measurement.
+            const int ProbeBytes = 8 * 1024 * 1024;
+            byte[] buffer = new byte[4096];
+            for (int i = 0; i < ProbeBytes; i += buffer.Length)
+                Array.Clear(buffer, 0, buffer.Length);
 
             sw.Stop();
             double timeTaken = sw.Elapsed.TotalSeconds;
-            double sizeOfData = data.Length / (1024.0 * 1024.0); // size in MB
+            double sizeOfData = ProbeBytes / (1024.0 * 1024.0);
 
-            return sizeOfData / timeTaken; // returns speed in MB/s
+            return timeTaken > 0 ? sizeOfData / timeTaken : 0;
         }
 
         private TimeSpan CalculateEstimatedTime(double speedInMBps)

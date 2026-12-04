@@ -1,9 +1,10 @@
 {
   "manifest_version": 1,
-  "generated_at": "2026-12-04T21:40:32.979Z",
+  "generated_at": "2026-12-04T21:47:57.065Z",
   "tools": [
     {
       "id": "tool-n64-converter",
+      "filename": "N64Converter.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -24,6 +25,7 @@
     },
     {
       "id": "tool-png2tga",
+      "filename": "png2tga.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -44,6 +46,7 @@
     },
     {
       "id": "tool-psb",
+      "filename": "psb.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -64,6 +67,7 @@
     },
     {
       "id": "tool-retroinject",
+      "filename": "RetroInject.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -84,6 +88,7 @@
     },
     {
       "id": "tool-tga-verify",
+      "filename": "tga_verify.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -104,6 +109,7 @@
     },
     {
       "id": "tool-wiiurpxtool",
+      "filename": "wiiurpxtool.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -124,6 +130,7 @@
     },
     {
       "id": "tool-ini-creator",
+      "filename": "INICreator.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -144,6 +151,7 @@
     },
     {
       "id": "data-blank-ini",
+      "filename": "blank.ini",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -164,6 +172,7 @@
     },
     {
       "id": "tool-freeimage",
+      "filename": "FreeImage.dll",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -184,6 +193,7 @@
     },
     {
       "id": "tool-buildpcepkg",
+      "filename": "BuildPcePkg.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -204,6 +214,7 @@
     },
     {
       "id": "tool-buildturbocdpcepkg",
+      "filename": "BuildTurboCdPcePkg.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -224,6 +235,7 @@
     },
     {
       "id": "data-goomba-gba",
+      "filename": "goomba.gba",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -244,6 +256,7 @@
     },
     {
       "id": "tool-nfs2iso2nfs",
+      "filename": "nfs2iso2nfs.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -264,6 +277,7 @@
     },
     {
       "id": "data-nintendont-dol",
+      "filename": "nintendont.dol",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -284,6 +298,7 @@
     },
     {
       "id": "data-nintendont-force-dol",
+      "filename": "nintendont_force.dol",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -304,6 +319,7 @@
     },
     {
       "id": "tool-getexttypepatcher",
+      "filename": "GetExtTypePatcher.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -324,6 +340,7 @@
     },
     {
       "id": "tool-wit",
+      "filename": "wit.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -344,6 +361,7 @@
     },
     {
       "id": "tool-wstrt",
+      "filename": "wstrt.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -364,6 +382,7 @@
     },
     {
       "id": "lib-cygwin1",
+      "filename": "cygwin1.dll",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -384,6 +403,7 @@
     },
     {
       "id": "lib-cygz",
+      "filename": "cygz.dll",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -404,6 +424,7 @@
     },
     {
       "id": "lib-cyggcc-s",
+      "filename": "cyggcc_s-1.dll",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -424,6 +445,7 @@
     },
     {
       "id": "tool-nintendont-config",
+      "filename": "NintendontConfig.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -444,6 +466,7 @@
     },
     {
       "id": "data-base-zip",
+      "filename": "BASE.zip",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -471,6 +494,7 @@
     },
     {
       "id": "tool-tga2png",
+      "filename": "tga2png.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -491,6 +515,7 @@
     },
     {
       "id": "data-icon-tex-tga",
+      "filename": "iconTex.tga",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -511,6 +536,7 @@
     },
     {
       "id": "tool-wii-vmc",
+      "filename": "wii-vmc.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -531,6 +557,7 @@
     },
     {
       "id": "data-boottvtex-png",
+      "filename": "bootTvTex.png",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -551,6 +578,7 @@
     },
     {
       "id": "tool-converttoiso",
+      "filename": "ConvertToISO.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -571,6 +599,7 @@
     },
     {
       "id": "lib-nkit",
+      "filename": "NKit.dll",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -591,6 +620,7 @@
     },
     {
       "id": "lib-sharpcompress",
+      "filename": "SharpCompress.dll",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -611,6 +641,7 @@
     },
     {
       "id": "lib-nkit-config",
+      "filename": "NKit.dll.config",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -631,6 +662,7 @@
     },
     {
       "id": "tool-sox",
+      "filename": "sox.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -651,6 +683,7 @@
     },
     {
       "id": "tool-jpg2tga",
+      "filename": "jpg2tga.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -671,6 +704,7 @@
     },
     {
       "id": "tool-bmp2tga",
+      "filename": "bmp2tga.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -691,6 +725,7 @@
     },
     {
       "id": "tool-converttonkit",
+      "filename": "ConvertToNKit.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -711,6 +746,7 @@
     },
     {
       "id": "tool-wglp",
+      "filename": "wglp.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -731,6 +767,7 @@
     },
     {
       "id": "data-font-otf",
+      "filename": "font.otf",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -751,6 +788,7 @@
     },
     {
       "id": "tool-changeaspectratio",
+      "filename": "ChangeAspectRatio.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -771,6 +809,7 @@
     },
     {
       "id": "data-font2-ttf",
+      "filename": "font2.ttf",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -791,6 +830,7 @@
     },
     {
       "id": "data-forwarder-dol",
+      "filename": "forwarder.dol",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -811,6 +851,7 @@
     },
     {
       "id": "archive-gba1",
+      "filename": "gba1.zip",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -840,6 +881,7 @@
     },
     {
       "id": "archive-gba2",
+      "filename": "gba2.zip",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -865,6 +907,7 @@
     },
     {
       "id": "tool-c2w-patcher",
+      "filename": "c2w_patcher.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -885,6 +928,7 @@
     },
     {
       "id": "archive-dslayoutscreens",
+      "filename": "DSLayoutScreens.zip",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -908,6 +952,7 @@
     },
     {
       "id": "lib-cygcrypto",
+      "filename": "cygcrypto-1.1.dll",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -928,6 +973,7 @@
     },
     {
       "id": "lib-cygncursesw",
+      "filename": "cygncursesw-10.dll",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -948,6 +994,7 @@
     },
     {
       "id": "tool-nuspacker",
+      "filename": "NUSPacker.jar",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -968,6 +1015,7 @@
     },
     {
       "id": "tool-marchive-batch",
+      "filename": "MArchiveBatchTool.exe",
       "exact_version": null,
       "platforms": [
         "win32"
@@ -988,6 +1036,7 @@
     },
     {
       "id": "lib-ucrtbase",
+      "filename": "ucrtbase.dll",
       "exact_version": null,
       "platforms": [
         "win32"

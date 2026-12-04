@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
-using System.Net;
 using System.Security.Cryptography;
 using System.Threading;
 
@@ -11,7 +10,8 @@ namespace UWUVCI_AIO_WPF.Classes
     class ToolCheck
     {
         static string FolderName = "bin\\Tools";
-        public static string backupulr = @"https://github.com/Hotbrawl20/UWUVCI-Tools/raw/master/";
+        static string ManifestPath = "manifest\\tool-manifest.json";
+        static Dictionary<string, string> knownGoodSha256 = LoadKnownGoodSha256();
         public static string[] ToolNames =
         {
             "N64Converter.exe",
@@ -76,38 +76,45 @@ namespace UWUVCI_AIO_WPF.Classes
 
         public static bool IsToolRight(string name)
         {
-            bool ret = false;
-            var md5 = "";
+            if (!knownGoodSha256.TryGetValue(name, out string expected))
+                return false;
+
+            using var sha = SHA256.Create();
+            using var stream = File.OpenRead(name);
+            string actual = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+            return string.Equals(actual, expected, StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static string CalculateSHA256(string filename)
+        {
+            using var sha = SHA256.Create();
+            using var stream = File.OpenRead(filename);
+            return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+        }
+
+        private static Dictionary<string, string> LoadKnownGoodSha256()
+        {
+            var result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             try
             {
-                using (WebClient client = new WebClient())
+                if (!File.Exists(ManifestPath))
+                    return result;
+                string json = File.ReadAllText(ManifestPath);
+                var manifest = Newtonsoft.Json.Linq.JObject.Parse(json);
+                foreach (var tool in manifest["tools"])
                 {
-                    client.DownloadFile(backupulr + name + ".md5", name + ".md5");
+                    bool blocked = tool["blocked"] != null && (bool)tool["blocked"];
+                    string sha = tool["sha256"]?.Value<string>();
+                    string filename = tool["filename"]?.Value<string>();
+                    if (!blocked && !string.IsNullOrWhiteSpace(sha) && !string.IsNullOrWhiteSpace(filename))
+                        result[filename] = sha;
                 }
-
-                using StreamReader sr = new StreamReader(name + ".md5");
-                md5 = sr.ReadLine();
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error downloading MD5 file for {name}: {ex.Message}");
-                return false;  // Early return if MD5 file cannot be downloaded
+                Console.WriteLine($"Failed to load tool manifest: {ex.Message}");
             }
-
-            ret = CalculateMD5(name) == md5;
-            File.Delete(name + ".md5");
-
-            return ret;
-        }
-
-
-        public static string CalculateMD5(string filename)
-        {
-            using var md5 = MD5.Create();
-            using var stream = File.OpenRead(filename);
-            string ret = BitConverter.ToString(md5.ComputeHash(stream)).Replace("-", "").ToLower();
-            stream.Close();
-            return ret;
+            return result;
         }
 
         public static List<MissingTool> CheckForMissingTools()
@@ -118,7 +125,7 @@ namespace UWUVCI_AIO_WPF.Classes
             {
                 string path = Path.Combine(FolderName, toolName);
 
-                // Check if the tool exists and has the right MD5 hash
+                // Check if the tool exists and, when verifiable, has the pinned SHA-256.
                 if (!DoesToolExist(path))
                     missingTools.Add(new MissingTool(toolName, path));
             }

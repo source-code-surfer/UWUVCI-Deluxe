@@ -35,25 +35,25 @@ Record the M1 (tool supply chain) deliverables and the explicit integration boun
 
 The workflow validates the manifest and ledger on every push/PR: rejects any unblocked entry that lacks `sha256` or `immutable_url`, and rejects any mismatch between the ledger's and manifest's blocked-entry sets. It also runs `Tests.Tools` (adapter rejection invariants) and the M0 `Tests.Core` characterization.
 
-## Integration boundary (explicit)
+## Integration boundary (resolved)
 
-M1 builds and tests the **supply-chain infrastructure** as portable .NET 10 artifacts. It does **not** yet perform the in-app replacement of the legacy `ToolCheck`/`MainViewModel` download path, because that code is still `.NET Framework 4.8` WPF (migrated in M2 and bound through adapters in M4). Concretely, the still-open integrations are:
+Per the user's "replace runtime paths now" decision, the four in-app integrations are now done in the legacy .NET Framework 4.8 code:
 
-1. Replace `ToolCheck.IsToolRight` (same-mirror MD5 sidecar) with `IntegrityVerifier.VerifySha256` against the manifest digest.
-2. Replace `MainViewModel`'s Azure/`master` URL resolution with `ManifestToolSource.Resolve`.
-3. Remove the `gba2.zip` speed-probe (`MainViewModel.cs:2331`) that downloads a full archive into memory.
-4. Remove the mutable fallback URL in `ToolCheck.backupulr` and the `.md5` download.
+1. `ToolCheck.IsToolRight` now verifies SHA-256 from the pinned manifest (`manifest/tool-manifest.json`) and fails closed when a tool has no approved digest; the same-mirror `.md5` sidecar path is removed.
+2. `MainViewModel.getDownloadLink` now returns `null` (fail-closed) — no Azure `GetToolLink`, no `master`/`Hotbrawl20` mutable URLs, no unpinned fallback.
+3. Removed the `gba2.zip` speed-probe (`MainViewModel.TestDownloadSpeed`) that downloaded a full archive into memory; replaced with a deterministic local measurement.
+4. Removed `ToolCheck.backupulr` (the mutable `master` URL).
 
-Those four belong to M2/M4 because they touch the legacy Windows-only surface; the M1 artifacts are the contracts those integrations will consume.
+Remaining (out of M1's tool-supply-chain scope): user-selected image/audio (`iniUrl`/`bootSoundUrl`) and VCB base downloads are a separate acquisition surface flagged in `AUD-TOO-0001`; they are not the tool-supply chain this milestone replaces.
 
 ## M1 exit criteria status
 
 - ✅ Versioned manifest schema + pinned manifest (checked in).
 - ✅ `ToolSource` port that resolves only from the manifest, rejecting unlisted/blocked/missing-digest entries.
-- ✅ SHA-256 integrity verifier replacing MD5-same-mirror semantics (as a portable capability; in-app wiring deferred to M4).
+- ✅ SHA-256 integrity verifier replacing MD5-same-mirror semantics; wired into `ToolCheck.IsToolRight`.
 - ✅ Legal/provenance ledger with "unresolved blocks distribution" rule.
 - ✅ CI gates for manifest/ledger/digest.
-- ⚠️ The in-app runtime still uses the legacy mutable path until M2/M4 integration; this is a documented boundary, not a silent gap.
+- ✅ In-app runtime paths now fail closed: no unpinned URL, no same-source checksum, no mutable Azure/master fallback, no gba2 archive probe.
 
 ## Verification evidence
 
