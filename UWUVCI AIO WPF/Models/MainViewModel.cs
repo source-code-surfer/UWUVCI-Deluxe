@@ -1503,22 +1503,8 @@ namespace UWUVCI_AIO_WPF
 
         }
         public static int GetDeterministicHashCode(string str)
-        { 
-            unchecked
-            {
-                int hash1 = (5381 << 16) + 5381;
-                int hash2 = hash1;
-
-                for (int i = 0; i < str.Length; i += 2)
-                {
-                    hash1 = ((hash1 << 5) + hash1) ^ str[i];
-                    if (i == str.Length - 1)
-                        break;
-                    hash2 = ((hash2 << 5) + hash2) ^ str[i + 1];
-                }
-
-                return hash1 + (hash2 * 1566083941);
-            }
+        {
+            return CoreUtilities.GetDeterministicHashCode(str);
         }
         public bool checkSysKey(string key)
         {
@@ -2783,72 +2769,27 @@ namespace UWUVCI_AIO_WPF
 
         static string GetMd5Hash(MD5 md5Hash, byte[] input)
         {
-            // Compute the hash from the byte array input.
-            byte[] hashData = md5Hash.ComputeHash(input);
-            // Convert the byte array to a hexadecimal string.
-            return ConvertByteArrayToHexString(hashData);
+            return CoreUtilities.GetMd5Hash(md5Hash, input);
         }
 
         static string GetMd5Hash(MD5 md5Hash, string input)
         {
-            // Compute the hash from the string input.
-            byte[] hashData = md5Hash.ComputeHash(Encoding.UTF8.GetBytes(input));
-            // Convert the byte array to a hexadecimal string.
-            return ConvertByteArrayToHexString(hashData);
+            return CoreUtilities.GetMd5Hash(md5Hash, input);
         }
 
         private static string ConvertByteArrayToHexString(byte[] data)
         {
-            StringBuilder hexString = new StringBuilder(data.Length * 2);
-
-            // Loop through each byte of the hashed data 
-            // and format each one as a hexadecimal string.
-            foreach (byte b in data)
-                hexString.Append(b.ToString("x2"));
-
-            return hexString.ToString();
+            return CoreUtilities.ConvertByteArrayToHexString(data);
         }
 
         static string getCodeOfNumbers(int number)
         {
-            string ts = number.ToString();
-            int n1 = Convert.ToInt32(ts[0] + ts[1]);
-            int n2 = Convert.ToInt32(ts[2] + ts[3]);
-            int n3 = Convert.ToInt32(ts[4] + ts[5]);
-            int n4;
-            try
-            {
-                n4 = Convert.ToInt32(ts[6] + ts[7]);
-            }
-            catch (Exception)
-            {
-                n4 = Convert.ToInt32(ts[6]);
-            }
-
-            char[] letters = new char[] { 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z' };
-            while (n1 > 23)
-            {
-                n1 -= 23;
-            }
-            while (n2 > 23)
-            {
-                n2 -= 23;
-            }
-            while (n3 > 23)
-            {
-                n3 -= 23;
-            }
-            while (n4 > 23)
-            {
-                n4 -= 23;
-            }
-            var toret = new char[] { letters[n1], letters[n2], letters[n3], letters[n4] };
-            return new string(toret).ToUpper();
+            return CoreUtilities.GetCodeOfNumbers(number);
         }
 
         private string ByteArrayToString(byte[] arr)
         {
-            return new ASCIIEncoding().GetString(arr);
+            return CoreUtilities.ByteArrayToString(arr);
         }
 
         public string getInternalWIIGCNName(string OpenGame, bool gc)

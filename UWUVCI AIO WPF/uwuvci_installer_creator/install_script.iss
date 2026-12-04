@@ -48,20 +48,6 @@ default.LaunchProgram=Launch %1
 var
   WelcomePage: TWizardPage;
 
-function IsDotNetInstalled(version: string): Boolean;
-var
-  Success: Boolean;
-  Installed: Cardinal;
-begin
-  Success := RegQueryDWordValue(HKLM, 'SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full', 'Release', Installed);
-  Result := Success and (Installed >= 528372); // .NET 4.8.1 release key is 528372
-end;
-
-function NeedsDotNet481: Boolean;
-begin
-  Result := not IsDotNetInstalled('4.8.1');
-end;
-
 function IsRunningUnderWine: Boolean;
 var
   WineCheck: String;

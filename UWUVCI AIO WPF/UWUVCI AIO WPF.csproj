@@ -65,6 +65,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\UWUVCI.Core\UWUVCI.Core.csproj" />
     <Reference Include="GameBaseClassLibrary">
       <HintPath>GameBaseClassLibrary.dll</HintPath>
     </Reference>

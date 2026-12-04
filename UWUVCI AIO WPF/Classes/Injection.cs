@@ -29,10 +29,7 @@ namespace UWUVCI_AIO_WPF
     {
         public static string ToHex(this string input)
         {
-            StringBuilder sb = new StringBuilder();
-            foreach (char c in input)
-                sb.AppendFormat("{0:X2}", (int)c);
-            return sb.ToString().Trim();
+            return CoreUtilities.ToHex(input);
         }
     }
     internal static class Injection
@@ -74,17 +71,7 @@ namespace UWUVCI_AIO_WPF
          */
         static List<int> fiind(this byte[] buffer, byte[] pattern, int startIndex)
         {
-            List<int> positions = new List<int>();
-            int i = Array.IndexOf(buffer, pattern[0], startIndex);
-            while (i >= 0 && i <= buffer.Length - pattern.Length)
-            {
-                byte[] segment = new byte[pattern.Length];
-                Buffer.BlockCopy(buffer, i, segment, 0, pattern.Length);
-                if (segment.SequenceEqual(pattern))
-                    positions.Add(i);
-                i = Array.IndexOf(buffer, pattern[0], i + 1);
-            }
-            return positions;
+            return CoreUtilities.Find(buffer, pattern, startIndex);
         }
         static void PokePatch(string rom)
         {
@@ -145,15 +132,7 @@ namespace UWUVCI_AIO_WPF
         }
         private static string FormatBytes(long bytes)
         {
-            string[] Suffix = { "B", "KB", "MB", "GB", "TB" };
-            int i;
-            double dblSByte = bytes;
-            for (i = 0; i < Suffix.Length && bytes >= 1024; i++, bytes /= 1024)
-            {
-                dblSByte = bytes / 1024.0;
-            }
-
-            return string.Format("{0:0.##} {1}", dblSByte, Suffix[i]);
+            return CoreUtilities.FormatBytes(bytes);
         }
         [STAThread]
         public static bool Inject(GameConfig Configuration, string RomPath, MainViewModel mvm, bool force)
@@ -406,8 +385,7 @@ namespace UWUVCI_AIO_WPF
         }
         private static string ByteArrayToString(byte[] arr)
         {
-            ASCIIEncoding enc = new ASCIIEncoding();
-            return enc.GetString(arr);
+            return CoreUtilities.ByteArrayToString(arr);
         }
         private static void WiiForwarder(string romPath, MainViewModel mvm)
         {
