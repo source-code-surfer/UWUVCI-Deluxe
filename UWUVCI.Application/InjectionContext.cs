@@ -8,7 +8,8 @@ namespace UWUVCI.Application
             Ports.IDialogService dialogService,
             Ports.IDownloader downloader,
             Ports.IClock clock,
-            Ports.IEnvironment environment)
+            Ports.IEnvironment environment,
+            Ports.ISettingsProvider settingsProvider)
         {
             FileSystem = fileSystem;
             ToolRunner = toolRunner;
@@ -16,6 +17,7 @@ namespace UWUVCI.Application
             Downloader = downloader;
             Clock = clock;
             Environment = environment;
+            Settings = settingsProvider;
         }
 
         public Ports.IFileSystem FileSystem { get; }
@@ -24,5 +26,6 @@ namespace UWUVCI.Application
         public Ports.IDownloader Downloader { get; }
         public Ports.IClock Clock { get; }
         public Ports.IEnvironment Environment { get; }
+        public Ports.ISettingsProvider Settings { get; }
     }
 }

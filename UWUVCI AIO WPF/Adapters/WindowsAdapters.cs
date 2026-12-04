@@ -102,6 +102,14 @@ namespace UWUVCI_AIO_WPF.Adapters
         public string ExpandEnvironmentVariables(string path) => Environment.ExpandEnvironmentVariables(path);
     }
 
+    public sealed class JsonSettingsProvider : ISettingsProvider
+    {
+        public string OutPath => Helpers.JsonSettingsManager.Settings.OutPath;
+        public string BasePath => Helpers.JsonSettingsManager.Settings.BasePath;
+        public string Ckey => Helpers.JsonSettingsManager.Settings.Ckey;
+        public bool PathsSet => Helpers.JsonSettingsManager.Settings.PathsSet;
+    }
+
     public sealed class WpfDialogService : IDialogService
     {
         public void ShowError(DialogOptions options) => System.Windows.MessageBox.Show(options.Message, options.Title, System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
