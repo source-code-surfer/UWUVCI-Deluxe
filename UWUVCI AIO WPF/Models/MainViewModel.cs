@@ -596,8 +596,19 @@ namespace UWUVCI_AIO_WPF
             catch (Exception) { }
             cm.ShowDialog();
         }
+        public UWUVCI_AIO_WPF.Classes.InjectionService Injection { get; private set; }
+
         public MainViewModel()
         {
+            var context = new UWUVCI.Application.InjectionContext(
+                new UWUVCI_AIO_WPF.Adapters.WindowsFileSystem(),
+                new UWUVCI_AIO_WPF.Adapters.WindowsToolRunner(),
+                new UWUVCI_AIO_WPF.Adapters.WpfDialogService(),
+                new UWUVCI_AIO_WPF.Adapters.WindowsDownloader(),
+                new UWUVCI_AIO_WPF.Adapters.SystemClock(),
+                new UWUVCI_AIO_WPF.Adapters.SystemEnvironment());
+            Injection = new UWUVCI_AIO_WPF.Classes.InjectionService(context);
+
             if (!Environment.Is64BitOperatingSystem)
             {
                 List<string> Tools = ToolCheck.ToolNames.ToList();

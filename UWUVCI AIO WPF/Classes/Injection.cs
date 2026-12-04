@@ -25,15 +25,17 @@ using System.Diagnostics.Eventing.Reader;
 
 namespace UWUVCI_AIO_WPF
 {
-    public static class StringExtensions
+    public  class StringExtensions
     {
-        public static string ToHex(this string input)
+        public  string ToHex(this string input)
         {
             return CoreUtilities.ToHex(input);
         }
     }
-    internal static class Injection
+    internal class InjectionService
     {
+        internal UWUVCI.Application.InjectionContext Context;
+
         [DllImport("User32.dll")]
         static extern int SetForegroundWindow(IntPtr point);
         [DllImport("user32.dll")]
@@ -46,14 +48,24 @@ namespace UWUVCI_AIO_WPF
         [return: MarshalAs(UnmanagedType.Bool)]
         [DllImport("user32.dll", SetLastError = true)]
         static extern bool PostMessage(IntPtr hWnd, int Msg, System.Windows.Forms.Keys wParam, int lParam);
-        private static int WM_KEYUP = 0x101;
-        private static readonly string tempPath = Path.Combine(Directory.GetCurrentDirectory(), "bin", "temp");
-        private static readonly string baseRomPath = Path.Combine(tempPath, "baserom");
-        private static readonly string imgPath = Path.Combine(tempPath, "img");
-        private static readonly string toolsPath = Path.Combine(Directory.GetCurrentDirectory(), "bin", "Tools");
-        static string code = null;
-        static MainViewModel mvvm;
-        private static bool IsNativeWindows = !MacLinuxHelper.IsRunningUnderWineOrSimilar();
+        private int WM_KEYUP = 0x101;
+        private readonly string tempPath;
+        private readonly string baseRomPath;
+        private readonly string imgPath;
+        private readonly string toolsPath;
+        string code = null;
+        MainViewModel mvvm;
+        private bool IsNativeWindows => !MacLinuxHelper.IsRunningUnderWineOrSimilar();
+
+        public InjectionService(UWUVCI.Application.InjectionContext context)
+        {
+            Context = context;
+            string cwd = context.Environment.CurrentDirectory;
+            tempPath = Path.Combine(cwd, "bin", "temp");
+            baseRomPath = Path.Combine(tempPath, "baserom");
+            imgPath = Path.Combine(tempPath, "img");
+            toolsPath = Path.Combine(cwd, "bin", "Tools");
+        }
 
         /*
          * GameConsole: Can either be NDS, N64, GBA, NES, SNES or TG16
@@ -73,7 +85,7 @@ namespace UWUVCI_AIO_WPF
         {
             return CoreUtilities.Find(buffer, pattern, startIndex);
         }
-        static void PokePatch(string rom)
+         void PokePatch(string rom)
         {
             byte[] search = { 0xD0, 0x88, 0x8D, 0x83, 0x42 };
             byte[] test;
@@ -130,12 +142,12 @@ namespace UWUVCI_AIO_WPF
                 fs.Close();
             }
         }
-        private static string FormatBytes(long bytes)
+        private  string FormatBytes(long bytes)
         {
             return CoreUtilities.FormatBytes(bytes);
         }
         [STAThread]
-        public static bool Inject(GameConfig Configuration, string RomPath, MainViewModel mvm, bool force)
+        public  bool Inject(GameConfig Configuration, string RomPath, MainViewModel mvm, bool force)
         {
 
             mvm.failed = false;
@@ -283,8 +295,8 @@ namespace UWUVCI_AIO_WPF
 
         }
 
-        private static bool done = false;
-        private static void tick(object sender, EventArgs e)
+        private  bool done = false;
+        private  void tick(object sender, EventArgs e)
         {
             if (!done)
                 mvvm.failed = true;
@@ -292,11 +304,11 @@ namespace UWUVCI_AIO_WPF
             throw new Exception("Failed this shit");
         }
 
-        public static void SendKey(IntPtr hWnd, System.Windows.Forms.Keys key)
+        public  void SendKey(IntPtr hWnd, System.Windows.Forms.Keys key)
         {
             PostMessage(hWnd, WM_KEYUP, key, 0);
         }
-        static void bootsound(string sound)
+         void bootsound(string sound)
         {
             string btsndPath = Path.Combine(baseRomPath, "meta", "bootSound.btsnd");
             FileInfo soundFile = new FileInfo(sound);
@@ -324,7 +336,7 @@ namespace UWUVCI_AIO_WPF
             }
         }
 
-        private static void wav2btsnd(string inputWav, string outputBtsnd)
+        private  void wav2btsnd(string inputWav, string outputBtsnd)
         {
             // credits to the original creator of wav2btsnd for the general logic
             byte[] buffer = File.ReadAllBytes(inputWav);
@@ -336,13 +348,13 @@ namespace UWUVCI_AIO_WPF
                 writer.Write(new[] { buffer[i + 1], buffer[i] });
         }
 
-        static void timer_Tick(object sender, EventArgs e)
+         void timer_Tick(object sender, EventArgs e)
         {
             if (mvvm.Progress < 50)
                 mvvm.Progress += 1;
 
         }
-        private static void RunSpecificInjection(GameConfig cfg, GameConsoles console, string RomPath, bool force, MainViewModel mvm)
+        private  void RunSpecificInjection(GameConfig cfg, GameConsoles console, string RomPath, bool force, MainViewModel mvm)
         {
             switch (console)
             {
@@ -383,11 +395,11 @@ namespace UWUVCI_AIO_WPF
                     break;
             }
         }
-        private static string ByteArrayToString(byte[] arr)
+        private  string ByteArrayToString(byte[] arr)
         {
             return CoreUtilities.ByteArrayToString(arr);
         }
-        private static void WiiForwarder(string romPath, MainViewModel mvm)
+        private  void WiiForwarder(string romPath, MainViewModel mvm)
         {
             string savedir = Directory.GetCurrentDirectory();
             mvvm.msg = "Extracting Forwarder Base...";
@@ -420,7 +432,7 @@ namespace UWUVCI_AIO_WPF
             SharedWitAndNFS2ISO2NFS(savedir, mvm, "WiiForwarder");
         }
 
-        private static void SharedWitAndNFS2ISO2NFS(string savedir, MainViewModel mvm, string functionName)
+        private  void SharedWitAndNFS2ISO2NFS(string savedir, MainViewModel mvm, string functionName)
         {
             if (IsNativeWindows)
             {
@@ -542,7 +554,7 @@ namespace UWUVCI_AIO_WPF
             mvm.Progress = 80;
         }
 
-        private static void WiiHomebrew(string romPath, MainViewModel mvm)
+        private  void WiiHomebrew(string romPath, MainViewModel mvm)
         {
             string savedir = Directory.GetCurrentDirectory();
             mvvm.msg = "Extracting Homebrew Base...";
@@ -563,7 +575,7 @@ namespace UWUVCI_AIO_WPF
             mvvm.msg = "Creating Injectable file...";
             SharedWitAndNFS2ISO2NFS(savedir, mvm, "WiiHomebrew");
         }
-        private static void PatchDol(string consoleName, string mainDolPath, MainViewModel mvm)
+        private  void PatchDol(string consoleName, string mainDolPath, MainViewModel mvm)
         {
             var filePaths = mvm.gctPath.Split(new[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries);
             var convertedGctFiles = new List<string>();
@@ -633,7 +645,7 @@ namespace UWUVCI_AIO_WPF
 
 
 
-        private static void GctPatch(MainViewModel mvm, string consoleName, string isoPath)
+        private  void GctPatch(MainViewModel mvm, string consoleName, string isoPath)
         {
             if (string.IsNullOrEmpty(mvm.GctPath))
                 return;
@@ -650,7 +662,7 @@ namespace UWUVCI_AIO_WPF
             PatchDol(consoleName, mainDolPath, mvm);
         }
 
-        private static void WII(string romPath, MainViewModel mvm)
+        private  void WII(string romPath, MainViewModel mvm)
         {
             var witArgs = "";
             var dolPatch = mvm.RemoveDeflicker || mvm.RemoveDithering || mvm.HalfVFilter;
@@ -919,7 +931,7 @@ namespace UWUVCI_AIO_WPF
             Directory.SetCurrentDirectory(savedir);
             mvm.Progress = 80;
         }
-        private static void ConvertToIso(string sourcePath, string outputFileName, bool debugMode)
+        private  void ConvertToIso(string sourcePath, string outputFileName, bool debugMode)
         {
             using Process process = new Process();
             if (!debugMode)
@@ -938,7 +950,7 @@ namespace UWUVCI_AIO_WPF
         }
 
         // Function to handle NKit conversion
-        private static void ConvertToNKit(string sourcePath, string outputFileName, bool debugMode)
+        private  void ConvertToNKit(string sourcePath, string outputFileName, bool debugMode)
         {
             using Process process = new Process();
             if (!debugMode)
@@ -956,7 +968,7 @@ namespace UWUVCI_AIO_WPF
             File.Move(nkitIsoPath, Path.Combine(tempPath, "TempBase", "files", outputFileName));
         }
 
-        private static void GC(string romPath, MainViewModel mvm, bool force)
+        private  void GC(string romPath, MainViewModel mvm, bool force)
         {
             string savedir = Directory.GetCurrentDirectory();
             mvvm.msg = "Extracting Nintendont Base...";
@@ -1290,7 +1302,7 @@ namespace UWUVCI_AIO_WPF
             
         }
 
-        private static void Zesty_GC(string romPath, MainViewModel mvm, bool force)
+        private  void Zesty_GC(string romPath, MainViewModel mvm, bool force)
         {
             string savedir = Directory.GetCurrentDirectory();
             mvvm.msg = "Extracting Nintendont Base...";
@@ -1354,7 +1366,7 @@ namespace UWUVCI_AIO_WPF
             SharedWitAndNFS2ISO2NFS(savedir, mvm, "GCN");
         }
        
-        public static void MSX(string injectRomPath)
+        public  void MSX(string injectRomPath)
         {
             mvvm.msg = "Reading Header from Base...";
             byte[] test = new byte[0x580B3];
@@ -1403,7 +1415,7 @@ namespace UWUVCI_AIO_WPF
             }
             mvvm.Progress = 80;
         }
-        public static void DeleteDirectory(string path)
+        public  void DeleteDirectory(string path)
         {
             foreach (string directory in Directory.GetDirectories(path))
                 DeleteDirectory(directory);
@@ -1422,13 +1434,13 @@ namespace UWUVCI_AIO_WPF
                 Directory.Delete(path, true);
             }
         }
-        public static void Clean()
+        public  void Clean()
         {
             if (Directory.Exists(tempPath))
                 DeleteDirectory(tempPath);
         }
         [STAThread]
-        public static void Loadiine(string gameName, string gameConsole)
+        public  void Loadiine(string gameName, string gameConsole)
         {
             if (gameName == null || gameName == string.Empty) gameName = "NoName";
             gameName = gameName.Replace("|", " ");
@@ -1458,7 +1470,7 @@ namespace UWUVCI_AIO_WPF
             Clean();
         }
         [STAThread]
-        public static void Packing(string gameName, string gameConsole, MainViewModel mvm)
+        public  void Packing(string gameName, string gameConsole, MainViewModel mvm)
         {
             mvm.msg = "Checking Tools...";
             mvm.InjcttoolCheck();
@@ -1511,7 +1523,7 @@ namespace UWUVCI_AIO_WPF
             mvm.msg = "";
         }
         
-        public static void Download(MainViewModel mvm)
+        public  void Download(MainViewModel mvm)
         {
             var curdir = Directory.GetCurrentDirectory();
             mvm.InjcttoolCheck();
@@ -1555,7 +1567,7 @@ namespace UWUVCI_AIO_WPF
             Directory.SetCurrentDirectory(curdir);
         }
 
-        public static string ExtractBase(string path, GameConsoles console)
+        public  string ExtractBase(string path, GameConsoles console)
         {
             if(!Directory.Exists(Path.Combine(JsonSettingsManager.Settings.BasePath, "CustomBases")))
                 Directory.CreateDirectory(Path.Combine(JsonSettingsManager.Settings.BasePath, "CustomBases"));
@@ -1571,7 +1583,7 @@ namespace UWUVCI_AIO_WPF
             return outputPath;
         }
         // This function changes TitleID, ProductCode and GameName in app.xml (ID) and meta.xml (ID, ProductCode, Name)
-        private static void EditXML(string gameNameOr, int index, string code)
+        private  void EditXML(string gameNameOr, int index, string code)
         {
             string gameName = string.Empty;
             if(gameNameOr != null || !string.IsNullOrWhiteSpace(gameNameOr))
@@ -1664,7 +1676,7 @@ namespace UWUVCI_AIO_WPF
         }
 
         //This function copies the custom or normal Base to the working directory
-        private static void CopyBase(string baserom, string customPath)
+        private  void CopyBase(string baserom, string customPath)
         {
             if (Directory.Exists(baseRomPath)) // sanity check
                 Directory.Delete(baseRomPath, true);
@@ -1675,7 +1687,7 @@ namespace UWUVCI_AIO_WPF
                 DirectoryCopy(Path.Combine(JsonSettingsManager.Settings.BasePath, baserom), baseRomPath, true);
         }
 
-        private static void TG16(string injectRomPath)
+        private  void TG16(string injectRomPath)
         {
             //checking if folder
             if (Directory.Exists(injectRomPath))
@@ -1716,7 +1728,7 @@ namespace UWUVCI_AIO_WPF
             mvvm.Progress = 80;
         }
 
-        private static void NESSNES(string injectRomPath)
+        private  void NESSNES(string injectRomPath)
         {
             string rpxFile = Directory.GetFiles(Path.Combine(baseRomPath, "code"), "*.rpx")[0]; //To get the RPX path where the NES/SNES rom needs to be Injected in
             mvvm.msg = "Decompressing RPX...";
@@ -1764,7 +1776,7 @@ namespace UWUVCI_AIO_WPF
             mvvm.Progress = 80;
         }
 
-        private static void GBA(string injectRomPath, N64Conf config)
+        private  void GBA(string injectRomPath, N64Conf config)
         {
             bool delete = false;
             if (!new FileInfo(injectRomPath).Extension.Contains("gba"))
@@ -1909,7 +1921,7 @@ namespace UWUVCI_AIO_WPF
         }
 
         // Stupid me complaining, function to create and run the process
-        private static void RunProcess(string fileName, string arguments, bool indefiniteWait = false, int waitTime = 3000)
+        private  void RunProcess(string fileName, string arguments, bool indefiniteWait = false, int waitTime = 3000)
         {
             using var process = new Process();
             var startInfo = new ProcessStartInfo
@@ -1929,7 +1941,7 @@ namespace UWUVCI_AIO_WPF
                 process.WaitForExit(waitTime);
         }
 
-        private static void NDS(string injectRomPath)
+        private  void NDS(string injectRomPath)
         {
             try
             {
@@ -1964,7 +1976,7 @@ namespace UWUVCI_AIO_WPF
             }
         }
 
-        private static void UpdateConfigurationCafeJson()
+        private  void UpdateConfigurationCafeJson()
         {
             var configurationCafe = Path.Combine(baseRomPath, "content", "0010", "configuration_cafe.json");
 
@@ -1983,7 +1995,7 @@ namespace UWUVCI_AIO_WPF
             File.WriteAllText(configurationCafe, jsonObject.ToString());
         }
 
-        private static string GetRomNameFromZip()
+        private  string GetRomNameFromZip()
         {
             mvvm.msg = "Getting BaseRom Name...";
             string zipLocation = Path.Combine(baseRomPath, "content", "0010", "rom.zip");
@@ -2003,7 +2015,7 @@ namespace UWUVCI_AIO_WPF
             return romName;
         }
 
-        private static void ReplaceRomWithInjected(string romName, string injectRomPath)
+        private  void ReplaceRomWithInjected(string romName, string injectRomPath)
         {
             string romPath = Path.Combine(Directory.GetCurrentDirectory(), romName);
 
@@ -2018,7 +2030,7 @@ namespace UWUVCI_AIO_WPF
             File.Copy(injectRomPath, romPath);
         }
 
-        private static void RecompressRom(string romName)
+        private  void RecompressRom(string romName)
         {
             string zipLocation = Path.Combine(baseRomPath, "content", "0010", "rom.zip");
             string romPath = Path.Combine(Directory.GetCurrentDirectory(), romName);
@@ -2031,7 +2043,7 @@ namespace UWUVCI_AIO_WPF
         }
 
 
-        private static void N64(string injectRomPath, N64Conf config)
+        private  void N64(string injectRomPath, N64Conf config)
         {
             try
             {
@@ -2050,7 +2062,7 @@ namespace UWUVCI_AIO_WPF
             }
         }
 
-        private static void InjectRom(string injectRomPath)
+        private  void InjectRom(string injectRomPath)
         {
             string mainRomPath = Directory.GetFiles(Path.Combine(baseRomPath, "content", "rom"))[0];
 
@@ -2065,7 +2077,7 @@ namespace UWUVCI_AIO_WPF
             mvvm.Progress = 60;
         }
 
-        private static void ApplyCustomSettings(N64Conf config)
+        private  void ApplyCustomSettings(N64Conf config)
         {
             string frameLayoutPath = Path.Combine(baseRomPath, "content", "FrameLayout.arc");
             byte[] archive = File.ReadAllBytes(frameLayoutPath);
@@ -2074,7 +2086,7 @@ namespace UWUVCI_AIO_WPF
             mvvm.Progress = 70;
         }
 
-        private static void ApplyIniSettings(N64Conf config)
+        private  void ApplyIniSettings(N64Conf config)
         {
             mvvm.msg = "Copying INI...";
             string mainRomPath = Directory.GetFiles(Path.Combine(baseRomPath, "content", "rom"))[0];
@@ -2101,7 +2113,7 @@ namespace UWUVCI_AIO_WPF
             }
         }
 
-        private static void RPXCompOrDecomp(string rpxpath, bool comp)
+        private  void RPXCompOrDecomp(string rpxpath, bool comp)
         {
             var prefix = comp ? "-c" : "-d";
             using Process rpxtool = new Process();
@@ -2114,11 +2126,11 @@ namespace UWUVCI_AIO_WPF
             rpxtool.WaitForExit();
         }
 
-        private static void ReadFileFromBin(byte[] bin, string output)
+        private  void ReadFileFromBin(byte[] bin, string output)
         {
             File.WriteAllBytes(output, bin);
         }
-        private static void Images(GameConfig config)
+        private  void Images(GameConfig config)
         {
             bool usetemp = false;
             bool readbin = false;
@@ -2351,7 +2363,7 @@ namespace UWUVCI_AIO_WPF
             }
         }
 
-        private static void PrepareImageDirectory()
+        private  void PrepareImageDirectory()
         {
             if (Directory.Exists(imgPath))
                 Directory.Delete(imgPath, true);
@@ -2359,7 +2371,7 @@ namespace UWUVCI_AIO_WPF
             Directory.CreateDirectory(imgPath);
         }
 
-        private static bool HandleImage(PNGTGA imgConfig, string fileName, string outputDir, int width, int height, int bitDepth)
+        private  bool HandleImage(PNGTGA imgConfig, string fileName, string outputDir, int width, int height, int bitDepth)
         {
             if (imgConfig.ImgBin == null)
             {
@@ -2385,7 +2397,7 @@ namespace UWUVCI_AIO_WPF
             return false;
         }
 
-        private static bool HandleDrcImage(GameConfig config, bool hasTvImage)
+        private  bool HandleDrcImage(GameConfig config, bool hasTvImage)
         {
             if (config.TGADrc.ImgBin == null)
             {
@@ -2409,7 +2421,7 @@ namespace UWUVCI_AIO_WPF
             return false;
         }
 
-        private static void ConvertTvImageToDrc(GameConfig config)
+        private  void ConvertTvImageToDrc(GameConfig config)
         {        
             string tempFilePath = Path.Combine(tempPath, "bootDrcTex.png");
 
@@ -2434,7 +2446,7 @@ namespace UWUVCI_AIO_WPF
             CopyAndConvertImage(tempFilePath, imgPath, false, 854, 480, 24, "bootDrcTex.tga");
         }
 
-        private static void VerifyAndInjectImages(bool hasIconImage, bool hasTvImage, bool hasDrcImage, bool hasLogoImage)
+        private  void VerifyAndInjectImages(bool hasIconImage, bool hasTvImage, bool hasDrcImage, bool hasLogoImage)
         {
             using (Process checkIfIssue = new Process())
             {
@@ -2467,7 +2479,7 @@ namespace UWUVCI_AIO_WPF
             MoveProcessedImages(hasIconImage, hasTvImage, hasDrcImage, hasLogoImage);
         }
 
-        private static void MoveProcessedImages(bool hasIconImage, bool hasTvImage, bool hasDrcImage, bool hasLogoImage)
+        private  void MoveProcessedImages(bool hasIconImage, bool hasTvImage, bool hasDrcImage, bool hasLogoImage)
         {
             if (hasTvImage)
             {
@@ -2510,7 +2522,7 @@ namespace UWUVCI_AIO_WPF
             }
         }
 
-        private static void CopyAndConvertImage(string inputPath, string outputPath, bool delete, int widht, int height, int bit, string newname)
+        private  void CopyAndConvertImage(string inputPath, string outputPath, bool delete, int widht, int height, int bit, string newname)
         {
             if (inputPath.EndsWith(".tga"))
                 File.Copy(inputPath, Path.Combine(outputPath,newname));
@@ -2543,7 +2555,7 @@ namespace UWUVCI_AIO_WPF
                 File.Delete(inputPath);
         }
 
-        private static string RemoveHeader(string filePath)
+        private  string RemoveHeader(string filePath)
         {
             // logic taken from snesROMUtil
             using FileStream inStream = new FileStream(filePath, FileMode.Open);
@@ -2565,7 +2577,7 @@ namespace UWUVCI_AIO_WPF
             return newFilePath;
         }
 
-        public static void DirectoryCopy(string sourceDirName, string destDirName, bool copySubDirs)
+        public  void DirectoryCopy(string sourceDirName, string destDirName, bool copySubDirs)
         {
             // Get the subdirectories for the specified directory.
             DirectoryInfo dir = new DirectoryInfo(sourceDirName);

@@ -101,3 +101,4 @@ When an artifact is replaced, set its status to `Superseded`, identify the repla
 | `DOC-TOO-0005` | M1 Tool Supply Chain — Manifest, Adapter, Integrity, Ledger | Active | [DOC-TOO-0005.md](DOC-TOO-0005.md) |
 | `DOC-UWP-0001` | M2 WPF Migration — net10.0-windows Shell (Prepared) | Active | [DOC-UWP-0001.md](DOC-UWP-0001.md) |
 | `PLN-COR-0001` | M3 Core/Application Extraction Plan | Active | [PLN-COR-0001.md](PLN-COR-0001.md) |
+| `DOC-COR-0001` | M3 Extraction Approach — Static Ports vs Instance Context | Draft | [DOC-COR-0001.md](DOC-COR-0001.md) |

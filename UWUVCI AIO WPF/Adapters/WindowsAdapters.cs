@@ -1,0 +1,124 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using UWUVCI.Application.Ports;
+
+namespace UWUVCI_AIO_WPF.Adapters
+{
+    public sealed class WindowsFileSystem : IFileSystem
+    {
+        public bool FileExists(string path) => File.Exists(path);
+        public bool DirectoryExists(string path) => Directory.Exists(path);
+        public void CreateDirectory(string path) => Directory.CreateDirectory(path);
+        public void DeleteDirectory(string path, bool recursive) => Directory.Delete(path, recursive);
+        public void DeleteFile(string path) => File.Delete(path);
+        public Stream OpenRead(string path) => File.OpenRead(path);
+        public Stream OpenWrite(string path) => new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None);
+        public byte[] ReadAllBytes(string path) => File.ReadAllBytes(path);
+        public void WriteAllBytes(string path, byte[] data) => File.WriteAllBytes(path, data);
+        public void Copy(string source, string destination, bool overwrite) => File.Copy(source, destination, overwrite);
+        public IEnumerable<string> EnumerateFiles(string path, string searchPattern, SearchOption options) => Directory.EnumerateFiles(path, searchPattern, options);
+        public string GetCurrentDirectory() => Directory.GetCurrentDirectory();
+        public long GetFileLength(string path) => new FileInfo(path).Length;
+        public long GetAvailableFreeSpace(string path) => new DriveInfo(Path.GetPathRoot(path) ?? path).AvailableFreeSpace;
+    }
+
+    public sealed class WindowsDownloader : IDownloader
+    {
+        public string ResolveUrl(string toolId) => null;
+
+        public void DownloadFile(string url, string destinationPath, IProgress<double> progress = null)
+        {
+            if (string.IsNullOrWhiteSpace(url))
+                throw new InvalidOperationException("Download blocked: no pinned URL for tool.");
+            using var client = new System.Net.WebClient();
+            client.DownloadFile(url, destinationPath);
+        }
+
+        public void DownloadString(string url, Action<string> onComplete, Action<Exception> onError)
+        {
+            try
+            {
+                using var client = new System.Net.WebClient();
+                onComplete?.Invoke(client.DownloadString(url));
+            }
+            catch (Exception ex)
+            {
+                onError?.Invoke(ex);
+            }
+        }
+    }
+
+    public sealed class WindowsToolRunner : IToolRunner
+    {
+        public ToolResult Run(ToolInvocation invocation, int timeoutMs)
+        {
+            var psi = new ProcessStartInfo
+            {
+                FileName = invocation.Executable,
+                UseShellExecute = false,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                WorkingDirectory = invocation.WorkingDirectory,
+                CreateNoWindow = true
+            };
+            foreach (var arg in invocation.Arguments)
+                psi.ArgumentList.Add(arg);
+
+            using var process = new Process { StartInfo = psi };
+            process.Start();
+            string stdout = process.StandardOutput.ReadToEnd();
+            string stderr = process.StandardError.ReadToEnd();
+            bool timedOut = !process.WaitForExit(timeoutMs);
+            if (timedOut) { try { process.Kill(); } catch { } }
+
+            return new ToolResult
+            {
+                ExitCode = timedOut ? -1 : process.ExitCode,
+                StandardOutput = stdout,
+                StandardError = stderr,
+                TimedOut = timedOut
+            };
+        }
+    }
+
+    public sealed class SystemClock : IClock
+    {
+        public DateTime UtcNow => DateTime.UtcNow;
+    }
+
+    public sealed class SystemEnvironment : IEnvironment
+    {
+        public bool IsNativeWindows => !Helpers.MacLinuxHelper.IsRunningUnderWineOrSimilar();
+        public string LocalApplicationDataPath => Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        public string CurrentDirectory => Environment.CurrentDirectory;
+        public IReadOnlyDictionary<string, string> EnvironmentVariables =>
+            System.Environment.GetEnvironmentVariables()
+                .Cast<System.Collections.DictionaryEntry>()
+                .ToDictionary(e => (string)e.Key, e => (string)e.Value);
+        public string ExpandEnvironmentVariables(string path) => Environment.ExpandEnvironmentVariables(path);
+    }
+
+    public sealed class WpfDialogService : IDialogService
+    {
+        public void ShowError(DialogOptions options) => System.Windows.MessageBox.Show(options.Message, options.Title, System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+        public void ShowWarning(DialogOptions options) => System.Windows.MessageBox.Show(options.Message, options.Title, System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+        public bool Confirm(DialogOptions options) => System.Windows.MessageBox.Show(options.Message, options.Title, System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Question) == System.Windows.MessageBoxResult.Yes;
+        public DialogResult ShowOpenFileDialog(DialogOptions options)
+        {
+            var dlg = new Microsoft.Win32.OpenFileDialog { Title = options.Title };
+            if (dlg.ShowDialog() == true)
+                return new DialogResult { Confirmed = true, SelectedPath = dlg.FileName };
+            return new DialogResult { Confirmed = false };
+        }
+        public DialogResult ShowFolderPicker(DialogOptions options)
+        {
+            using var dlg = new Microsoft.WindowsAPICodePack.Dialogs.CommonOpenFileDialog { Title = options.Title, IsFolderPicker = true };
+            if (dlg.ShowDialog() == Microsoft.WindowsAPICodePack.Dialogs.CommonFileDialogResult.Ok)
+                return new DialogResult { Confirmed = true, SelectedPath = dlg.FileName };
+            return new DialogResult { Confirmed = false };
+        }
+    }
+}

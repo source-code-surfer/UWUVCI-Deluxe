@@ -149,7 +149,7 @@ namespace UWUVCI_AIO_WPF.UI.Frames.InjectFrames.Bases
                                             if (mvm.CBaseConvertInfo())
                                             {
                                                 //Convert to LOADIINE => save under bases/custom or custom_x path => create new config
-                                                string path = Injection.ExtractBase(dialog.FileName, console);
+                                                string path = mvm.Injection.ExtractBase(dialog.FileName, console);
                                                 mvm.GameConfiguration = new GameConfig();
                                                 mvm.GameConfiguration.Console = console;
                                                 mvm.GameConfiguration.CBasePath = path;
