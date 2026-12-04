@@ -4,7 +4,7 @@ using System.Text;
 
 namespace UWUVCI_AIO_WPF.Classes
 {
-    internal static class N64FrameLayoutPatcher
+    public static class N64FrameLayoutPatcher
     {
         public static void Apply(byte[] archive, bool widescreen, bool removeDarkFilter)
         {
