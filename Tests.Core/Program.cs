@@ -39,6 +39,7 @@ namespace UWUVCI.RegressionTests
             Run("DOL address maps and patches big-endian value", TestDolPatch);
             Run("RetroInject injects ROM at WUP magic", TestRetroInject);
             Run("Rpx deflate round-trips inflated section", TestRpxRoundTrip);
+            Run("ChangeAspectRatio applies wide constants", TestChangeAspectRatio);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
             if (args.Length > 0)
@@ -373,6 +374,19 @@ namespace UWUVCI.RegressionTests
             byte[] deflated = RpxCompression.DeflateSection(original);
             byte[] roundtrip = RpxCompression.InflateSection(deflated);
             Check(roundtrip.SequenceEqual(original), "RPX deflate/inflate round-trip changed bytes.");
+        }
+
+        private static void TestChangeAspectRatio()
+        {
+            var data = new byte[0x800];
+            data[0x711] = (byte)'N'; data[0x712] = (byte)'E'; data[0x713] = (byte)'S'; // NES marker at 0x711
+            Buffer.BlockCopy(new byte[] { 0x04, 0x38, 0x38, 0xE0, 0x07, 0x80, 0x90 }, 0, data, 0x100, 7); // TV
+            Buffer.BlockCopy(new byte[] { 0x39, 0x20, 0x03, 0x56, 0x38, 0x60 }, 0, data, 0x200, 6); // PAD
+
+            ChangeAspectRatio.Apply(data, "/w");
+
+            Check(data[0x100] == 0x04 && data[0x104] == 0x05 && data[0x105] == 0xA0, "TV_WIDE was not written at the TV position.");
+            Check(data[0x200] == 0x39 && data[0x202] == 0x02 && data[0x203] == 0x80, "PAD_WIDE was not written at the PAD position.");
         }
 
         private static string Hex(byte[] bytes, int offset) => BitConverter.ToString(bytes, offset, 4);
