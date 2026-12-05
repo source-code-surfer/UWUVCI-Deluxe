@@ -1527,91 +1527,12 @@ namespace UWUVCI_AIO_WPF
 
         private  void TG16(string injectRomPath)
         {
-            //checking if folder
-            if (Directory.Exists(injectRomPath))
-            {
-                DirectoryCopy(injectRomPath, "test", true);
-                //TurboGrafCD
-                using (Process TurboInject = new Process())
-                {
-                    mvvm.msg = "Creating TurboCD Pkg...";
-                    TurboInject.StartInfo.UseShellExecute = false;
-                    TurboInject.StartInfo.CreateNoWindow = true;
-                    TurboInject.StartInfo.FileName = Path.Combine(toolsPath, "BuildTurboCDPcePkg.exe");
-                    TurboInject.StartInfo.Arguments = $"test";
-                    TurboInject.Start();
-                    TurboInject.WaitForExit();
-                    mvvm.Progress = 70;
-                }
-                Directory.Delete("test", true);
-            }
-            else
-            {
-                //creating pkg file including the TG16 rom
-                using Process TurboInject = new Process();
-                mvvm.msg = "Creating Turbo16 Pkg...";
-                TurboInject.StartInfo.UseShellExecute = false;
-                TurboInject.StartInfo.CreateNoWindow = true;
-                TurboInject.StartInfo.FileName = Path.Combine(toolsPath, "BuildPcePkg.exe");
-                TurboInject.StartInfo.Arguments = $"\"{injectRomPath}\"";
-                TurboInject.Start();
-                TurboInject.WaitForExit();
-                mvvm.Progress = 70;
-            }
-            mvvm.msg = "Injecting ROM...";
-            //replacing tg16 rom
-            File.Delete(Path.Combine(baseRomPath, "content", "pceemu", "pce.pkg"));
-            File.Copy("pce.pkg", Path.Combine(baseRomPath, "content", "pceemu", "pce.pkg"));
-            File.Delete("pce.pkg");
-            mvvm.Progress = 80;
+            UWUVCI.Application.InjectionOperations.TG16(Context, injectRomPath, baseRomPath, toolsPath);
         }
 
         private  void NESSNES(string injectRomPath)
         {
-            string rpxFile = Directory.GetFiles(Path.Combine(baseRomPath, "code"), "*.rpx")[0]; //To get the RPX path where the NES/SNES rom needs to be Injected in
-            mvvm.msg = "Decompressing RPX...";
-            RPXCompOrDecomp(rpxFile, false); //Decompresses the RPX to be able to write the game into it
-            mvvm.Progress = 20;
-            if (mvvm.pixelperfect)
-            {
-                using Process retroinject = new Process();
-                mvvm.msg = "Applying Pixel Perfect Patches...";
-                retroinject.StartInfo.UseShellExecute = false;
-                retroinject.StartInfo.CreateNoWindow = true;
-                retroinject.StartInfo.RedirectStandardOutput = true;
-                retroinject.StartInfo.RedirectStandardError = true;
-                retroinject.StartInfo.FileName = Path.Combine(toolsPath, "ChangeAspectRatio.exe");
-                retroinject.StartInfo.Arguments = $"\"{rpxFile}\"";
-
-                retroinject.Start();
-                retroinject.WaitForExit();
-                mvvm.Progress = 30;
-            }
-            using (Process retroinject = new Process())
-            {
-                mvvm.msg = "Injecting ROM...";
-                retroinject.StartInfo.UseShellExecute = false;
-                retroinject.StartInfo.CreateNoWindow = true;
-                retroinject.StartInfo.RedirectStandardOutput = true;
-                retroinject.StartInfo.RedirectStandardError = true;
-                retroinject.StartInfo.FileName = Path.Combine(toolsPath, "retroinject.exe");
-                retroinject.StartInfo.Arguments = $"\"{rpxFile}\" \"{injectRomPath}\" \"{rpxFile}\"";
-
-                retroinject.Start();
-                retroinject.WaitForExit();
-                mvvm.Progress = 70;
-                var s = retroinject.StandardOutput.ReadToEnd();
-                var e = retroinject.StandardError.ReadToEnd();
-                if (e.Contains("is too large") || s.Contains("is too large"))
-                {
-                    mvvm.Progress = 100;
-                    throw new Exception("retro");
-                }
-
-            }
-            mvvm.msg = "Compressing RPX...";
-            RPXCompOrDecomp(rpxFile, true); //Compresses the RPX
-            mvvm.Progress = 80;
+            UWUVCI.Application.InjectionOperations.NESSNES(Context, injectRomPath, baseRomPath, toolsPath, mvvm.pixelperfect);
         }
 
         private  void GBA(string injectRomPath, N64Conf config)

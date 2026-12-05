@@ -304,6 +304,66 @@ namespace UWUVCI.Application
             }
         }
 
+        public static void TG16(InjectionContext ctx, string injectRomPath, string baseRomPath, string toolsPath)
+        {
+            ctx.ProgressReporter.ReportMessage("Checking TG16 input...");
+            if (ctx.FileSystem.DirectoryExists(injectRomPath))
+            {
+                FileSystemOperations.CopyDirectory(ctx.FileSystem, injectRomPath, "test", true);
+                ctx.ProgressReporter.ReportMessage("Creating TurboCD Pkg...");
+                RunTool(ctx, "tool-buildturbocdpcepkg", Path.Combine(toolsPath, "BuildTurboCDPcePkg.exe"), new[] { "test" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                ctx.ProgressReporter.ReportProgress(70);
+                ctx.FileSystem.DeleteDirectory("test", true);
+            }
+            else
+            {
+                ctx.ProgressReporter.ReportMessage("Creating Turbo16 Pkg...");
+                RunTool(ctx, "tool-buildpcepkg", Path.Combine(toolsPath, "BuildPcePkg.exe"), new[] { "\"" + injectRomPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                ctx.ProgressReporter.ReportProgress(70);
+            }
+
+            ctx.ProgressReporter.ReportMessage("Injecting ROM...");
+            string pcePkg = Path.Combine(baseRomPath, "content", "pceemu", "pce.pkg");
+            ctx.FileSystem.DeleteFile(pcePkg);
+            ctx.FileSystem.Copy("pce.pkg", pcePkg, true);
+            ctx.FileSystem.DeleteFile("pce.pkg");
+            ctx.ProgressReporter.ReportProgress(80);
+        }
+
+        public static void NESSNES(InjectionContext ctx, string injectRomPath, string baseRomPath, string toolsPath, bool pixelPerfect)
+        {
+            string rpxFile = ctx.FileSystem.EnumerateFiles(Path.Combine(baseRomPath, "code"), "*.rpx", SearchOption.TopDirectoryOnly).First();
+            ctx.ProgressReporter.ReportMessage("Decompressing RPX...");
+            RPXCompOrDecomp(ctx, rpxFile, false, toolsPath);
+            ctx.ProgressReporter.ReportProgress(20);
+
+            if (pixelPerfect)
+            {
+                ctx.ProgressReporter.ReportMessage("Applying Pixel Perfect Patches...");
+                RunTool(ctx, "tool-changeaspectratio", Path.Combine(toolsPath, "ChangeAspectRatio.exe"), new[] { "\"" + rpxFile + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                ctx.ProgressReporter.ReportProgress(30);
+            }
+
+            ctx.ProgressReporter.ReportMessage("Injecting ROM...");
+            var result = ctx.ToolRunner.Run(new Ports.ToolInvocation
+            {
+                ToolId = "tool-retroinject",
+                Executable = Path.Combine(toolsPath, "retroinject.exe"),
+                Arguments = new[] { "\"" + rpxFile + "\"", "\"" + injectRomPath + "\"", "\"" + rpxFile + "\"" },
+                WorkingDirectory = ctx.Environment.CurrentDirectory
+            }, int.MaxValue);
+
+            if (result.StandardError.Contains("is too large") || result.StandardOutput.Contains("is too large"))
+            {
+                ctx.ProgressReporter.ReportProgress(100);
+                throw new InvalidOperationException("retro");
+            }
+
+            ctx.ProgressReporter.ReportProgress(70);
+            RPXCompOrDecomp(ctx, rpxFile, true, toolsPath);
+            ctx.ProgressReporter.ReportProgress(80);
+        }
+
         private static void ReadFully(Stream stream, byte[] buffer)
         {
             int offset = 0;
