@@ -1736,38 +1736,12 @@ namespace UWUVCI_AIO_WPF
 
         private  void ApplyCustomSettings(N64Conf config)
         {
-            string frameLayoutPath = Path.Combine(baseRomPath, "content", "FrameLayout.arc");
-            byte[] archive = File.ReadAllBytes(frameLayoutPath);
-            N64FrameLayoutPatcher.Apply(archive, config.WideScreen, config.DarkFilter);
-            File.WriteAllBytes(frameLayoutPath, archive);
-            mvvm.Progress = 70;
+            UWUVCI.Application.InjectionOperations.ApplyCustomSettings(Context, baseRomPath, config.WideScreen, config.DarkFilter);
         }
 
         private  void ApplyIniSettings(N64Conf config)
         {
-            mvvm.msg = "Copying INI...";
-            string mainRomPath = Directory.GetFiles(Path.Combine(baseRomPath, "content", "rom"))[0];
-            string mainIni = Path.Combine(baseRomPath, "content", "config", $"{Path.GetFileName(mainRomPath)}.ini");
-
-            if (config.INIBin == null)
-            {
-                if (config.INIPath == null)
-                {
-                    File.Delete(mainIni);
-                    File.Copy(Path.Combine(toolsPath, "blank.ini"), mainIni);
-                }
-                else
-                {
-                    File.Delete(mainIni);
-                    File.Copy(config.INIPath, mainIni);
-                }
-            }
-            else
-            {
-                ReadFileFromBin(config.INIBin, "custom.ini");
-                File.Delete(mainIni);
-                File.Move("custom.ini", mainIni);
-            }
+            UWUVCI.Application.InjectionOperations.ApplyIniSettings(Context, baseRomPath, toolsPath, config.INIPath, config.INIBin);
         }
 
         private  void RPXCompOrDecomp(string rpxpath, bool comp)

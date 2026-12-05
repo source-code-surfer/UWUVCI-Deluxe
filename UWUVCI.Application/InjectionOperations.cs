@@ -276,6 +276,34 @@ namespace UWUVCI.Application
             ctx.ProgressReporter.ReportProgress(80);
         }
 
+        public static void ApplyCustomSettings(InjectionContext ctx, string baseRomPath, bool wideScreen, bool darkFilter)
+        {
+            string frameLayoutPath = Path.Combine(baseRomPath, "content", "FrameLayout.arc");
+            byte[] archive = ctx.FileSystem.ReadAllBytes(frameLayoutPath);
+            UWUVCI_AIO_WPF.Classes.N64FrameLayoutPatcher.Apply(archive, wideScreen, darkFilter);
+            ctx.FileSystem.WriteAllBytes(frameLayoutPath, archive);
+            ctx.ProgressReporter.ReportProgress(70);
+        }
+
+        public static void ApplyIniSettings(InjectionContext ctx, string baseRomPath, string toolsPath, string iniPath, byte[] iniBin)
+        {
+            ctx.ProgressReporter.ReportMessage("Copying INI...");
+            string mainRomPath = ctx.FileSystem.EnumerateFiles(Path.Combine(baseRomPath, "content", "rom"), "*", SearchOption.TopDirectoryOnly).First();
+            string mainIni = Path.Combine(baseRomPath, "content", "config", Path.GetFileName(mainRomPath) + ".ini");
+
+            if (iniBin == null)
+            {
+                ctx.FileSystem.DeleteFile(mainIni);
+                ctx.FileSystem.Copy(iniPath ?? Path.Combine(toolsPath, "blank.ini"), mainIni, true);
+            }
+            else
+            {
+                ctx.FileSystem.WriteAllBytes("custom.ini", iniBin);
+                ctx.FileSystem.DeleteFile(mainIni);
+                ctx.FileSystem.Copy("custom.ini", mainIni, true);
+            }
+        }
+
         private static void ReadFully(Stream stream, byte[] buffer)
         {
             int offset = 0;
