@@ -257,23 +257,27 @@
     {
       "id": "tool-nfs2iso2nfs",
       "filename": "nfs2iso2nfs.exe",
-      "exact_version": null,
+      "exact_version": "1.0.1",
       "platforms": [
-        "win32"
+        "win32",
+        "linux",
+        "osx"
       ],
       "architecture": [
-        "x86"
+        "x86",
+        "x64",
+        "arm64"
       ],
-      "canonical_upstream": null,
-      "immutable_url": null,
+      "canonical_upstream": "https://www.nuget.org/packages/nfs2iso2nfs/1.0.1",
+      "immutable_url": "https://api.nuget.org/v3-flatcontainer/nfs2iso2nfs/1.0.1/nfs2iso2nfs.1.0.1.nupkg",
       "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "license": "GPL-3.0-only",
+      "license_evidence_url": "https://www.nuget.org/packages/nfs2iso2nfs/1.0.1/license",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "source exists but no supported upstream native release"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "data-nintendont-dol",

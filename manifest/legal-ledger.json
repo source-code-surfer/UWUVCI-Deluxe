@@ -89,10 +89,10 @@
     },
     {
       "id": "tool-nfs2iso2nfs",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "GPL-3.0-only",
+      "redistribution": "external-spawn",
+      "evidence_url": "https://www.nuget.org/packages/nfs2iso2nfs/1.0.1/license",
+      "notes": "NuGet nfs2iso2nfs 1.0.1 (ZestyTS) GPLv3; standalone console wrapper built from it, invoked as separate process only. Do not link in-process into UWUVCI."
     },
     {
       "id": "data-nintendont-dol",
