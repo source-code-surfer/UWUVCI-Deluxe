@@ -166,7 +166,7 @@ namespace UWUVCI_AIO_WPF.Adapters
         {
             using var stream = new FileStream(archivePath, FileMode.Create);
             using var archive = new System.IO.Compression.ZipArchive(stream, System.IO.Compression.ZipArchiveMode.Create);
-            archive.CreateEntryFromFile(sourceFile, entryName);
+            System.IO.Compression.ZipFileExtensions.CreateEntryFromFile(archive, sourceFile, entryName);
         }
 
         public string FirstEntryContaining(string archivePath, string substring)
