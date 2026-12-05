@@ -13,7 +13,10 @@ namespace UWUVCI.Application
             Ports.IDecryptRunner decryptRunner,
             Ports.IProgressReporter progressReporter,
             Ports.IPackageRunner packageRunner,
-            Ports.IDownloadProvider downloadProvider)
+            Ports.IDownloadProvider downloadProvider,
+            Ports.IArchive archive,
+            Ports.IJsonConfigStore jsonConfigStore,
+            Ports.IInjectionConfigReader injectionConfigReader)
         {
             FileSystem = fileSystem;
             ToolRunner = toolRunner;
@@ -26,6 +29,9 @@ namespace UWUVCI.Application
             ProgressReporter = progressReporter;
             PackageRunner = packageRunner;
             DownloadProvider = downloadProvider;
+            Archive = archive;
+            JsonConfigStore = jsonConfigStore;
+            InjectionConfig = injectionConfigReader;
         }
 
         public Ports.IFileSystem FileSystem { get; }
@@ -39,5 +45,8 @@ namespace UWUVCI.Application
         public Ports.IProgressReporter ProgressReporter { get; }
         public Ports.IPackageRunner PackageRunner { get; }
         public Ports.IDownloadProvider DownloadProvider { get; }
+        public Ports.IArchive Archive { get; }
+        public Ports.IJsonConfigStore JsonConfigStore { get; }
+        public Ports.IInjectionConfigReader InjectionConfig { get; }
     }
 }

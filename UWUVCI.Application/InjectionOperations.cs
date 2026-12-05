@@ -109,6 +109,134 @@ namespace UWUVCI.Application
             RunTool(ctx, "tool-wiiurpxtool", Path.Combine(toolsPath, "wiiurpxtool.exe"), new[] { prefix, "\"" + rpxpath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
         }
 
+        public static void NDS(InjectionContext ctx, string injectRomPath, string baseRomPath, string toolsPath)
+        {
+            string romName = ctx.Archive.FirstEntryContaining(Path.Combine(baseRomPath, "content", "0010", "rom.zip"), "WUP");
+            if (string.IsNullOrEmpty(romName))
+                throw new InvalidOperationException("ROM name not found in the zip archive.");
+
+            string romPath = Path.Combine(ctx.Environment.CurrentDirectory, romName);
+            if (ctx.FileSystem.FileExists(romPath))
+                ctx.FileSystem.DeleteFile(romPath);
+            string zipLocation = Path.Combine(baseRomPath, "content", "0010", "rom.zip");
+            if (ctx.FileSystem.FileExists(zipLocation))
+                ctx.FileSystem.DeleteFile(zipLocation);
+            ctx.FileSystem.Copy(injectRomPath, romPath, true);
+
+            if (ctx.InjectionConfig.DS_Layout)
+            {
+                ctx.ProgressReporter.ReportMessage("Adding additional DS layout screens...");
+                string screensDir = Path.Combine(ctx.Environment.CurrentDirectory, "bin", "temp", "DSLayoutScreens");
+                ctx.Archive.ExtractToDirectory(Path.Combine(toolsPath, "DSLayoutScreens.zip"), screensDir);
+                FileSystemOperations.CopyDirectory(ctx.FileSystem, Path.Combine(screensDir, ctx.InjectionConfig.ST_Layout ? "Phatnom Hourglass" : "All"), baseRomPath, true);
+            }
+
+            if (ctx.InjectionConfig.Brightness != 80 || ctx.InjectionConfig.PixelArtUpscaler != 0)
+            {
+                ctx.ProgressReporter.ReportMessage("Updating configuration_cafe.json...");
+                string config = Path.Combine(baseRomPath, "content", "0010", "configuration_cafe.json");
+                ctx.JsonConfigStore.SetNestedInt(config, new[] { "configuration", "Display", "Brightness" }, ctx.InjectionConfig.Brightness);
+                ctx.JsonConfigStore.SetNestedInt(config, new[] { "configuration", "Display", "PixelArtUpscaler" }, ctx.InjectionConfig.PixelArtUpscaler);
+            }
+
+            ctx.Archive.CreateFromFile(zipLocation, romPath, Path.GetFileName(romPath));
+            ctx.FileSystem.DeleteFile(romPath);
+            ctx.ProgressReporter.ReportProgress(80);
+        }
+
+        public static void GBA(InjectionContext ctx, string injectRomPath, string baseRomPath, string toolsPath, bool pokePatch, bool darkFilterOff)
+        {
+            bool delete = false;
+            if (!new FileInfo(injectRomPath).Extension.Contains("gba"))
+            {
+                ctx.ProgressReporter.ReportMessage("Injecting GB/GBC ROM into goomba...");
+
+                string goombaGbaPath = Path.Combine(toolsPath, "goomba.gba");
+                string goombaMenuPath = Path.Combine(toolsPath, "goombamenu.gba");
+
+                using (Stream output = ctx.FileSystem.OpenWrite(goombaMenuPath))
+                {
+                    using (Stream goomba = ctx.FileSystem.OpenRead(goombaGbaPath))
+                        goomba.CopyTo(output);
+                    using (Stream inject = ctx.FileSystem.OpenRead(injectRomPath))
+                        inject.CopyTo(output);
+                }
+
+                ctx.ProgressReporter.ReportProgress(20);
+                ctx.ProgressReporter.ReportMessage("Padding goomba ROM...");
+
+                byte[] rom = new byte[33554432];
+                using (Stream fs = ctx.FileSystem.OpenRead(goombaMenuPath))
+                    ReadFully(fs, rom, (int)new FileInfo(goombaMenuPath).Length);
+
+                string goombaPaddedPath = Path.Combine(toolsPath, "goombaPadded.gba");
+                ctx.FileSystem.WriteAllBytes(goombaPaddedPath, rom);
+
+                injectRomPath = goombaPaddedPath;
+                delete = true;
+                ctx.ProgressReporter.ReportProgress(40);
+            }
+
+            if (pokePatch)
+            {
+                ctx.ProgressReporter.ReportMessage("Applying PokePatch");
+                ctx.FileSystem.Copy(injectRomPath, Path.Combine(ctx.Environment.CurrentDirectory, "bin", "temp", "rom.gba"), true);
+                injectRomPath = Path.Combine(ctx.Environment.CurrentDirectory, "bin", "temp", "rom.gba");
+                delete = true;
+                ctx.ProgressReporter.ReportProgress(50);
+            }
+
+            RunTool(ctx, "tool-psb", Path.Combine(toolsPath, "psb.exe"), new[] { "\"" + Path.Combine(baseRomPath, "content", "alldata.psb.m") + "\"", "\"" + injectRomPath + "\"", "\"" + Path.Combine(baseRomPath, "content", "alldata.psb.m") + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+            ctx.ProgressReporter.ReportProgress(50);
+
+            if (darkFilterOff)
+            {
+                string mArchiveExe = Path.Combine(toolsPath, "MArchiveBatchTool.exe");
+                string allData = Path.Combine(baseRomPath, "content", "alldata.psb.m");
+                RunTool(ctx, "tool-marchive-batch", mArchiveExe, new[] { "archive", "extract", "\"" + allData + "\"", "--codec", "zlib", "--seed", "MX8wgGEJ2+M47", "--keyLength", "80" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                ctx.ProgressReporter.ReportProgress(55);
+
+                string extracted = Path.Combine(baseRomPath, "content", "alldata.psb.m_extracted");
+                var lastMod = ctx.FileSystem.EnumerateDirectories(extracted)
+                    .Select(d => new DirectoryInfo(d))
+                    .OrderByDescending(d => d.LastWriteTimeUtc)
+                    .LastOrDefault();
+                string titleprofPsbM = Path.Combine(lastMod.FullName, "config", "title_prof.psb.m");
+                RunTool(ctx, "tool-marchive-batch", mArchiveExe, new[] { "m", "unpack", "\"" + titleprofPsbM + "\"", "zlib", "MX8wgGEJ2+M47", "80" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                ctx.ProgressReporter.ReportProgress(60);
+
+                string titleprofPsb = Path.Combine(lastMod.FullName, "config", "title_prof.psb");
+                RunTool(ctx, "tool-marchive-batch", mArchiveExe, new[] { "psb", "deserialize", "\"" + titleprofPsb + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                ctx.ProgressReporter.ReportProgress(65);
+
+                string titleprofPsbJson = Path.Combine(lastMod.FullName, "config", "title_prof.psb.json");
+                string modified = Path.Combine(lastMod.FullName, "config", "modified_title_prof.psb.json");
+                ctx.JsonConfigStore.SetNestedInt(titleprofPsbJson, new[] { "root", "m2epi", "brightness" }, 1);
+                ctx.FileSystem.DeleteFile(titleprofPsbJson);
+                ctx.FileSystem.Copy(modified, titleprofPsbJson, true);
+
+                RunTool(ctx, "tool-marchive-batch", mArchiveExe, new[] { "psb", "serialize", "\"" + titleprofPsbJson + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                ctx.ProgressReporter.ReportProgress(70);
+
+                RunTool(ctx, "tool-marchive-batch", mArchiveExe, new[] { "m", "pack", "\"" + titleprofPsb + "\"", "zlib", "MX8wgGEJ2+M47", "80" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                ctx.ProgressReporter.ReportProgress(75);
+                ctx.FileSystem.DeleteFile(titleprofPsbJson);
+
+                RunTool(ctx, "tool-marchive-batch", mArchiveExe, new[] { "archive", "build", "--codec", "zlib", "--seed", "MX8wgGEJ2+M47", "--keyLength", "80", "\"" + extracted + "\"", "\"" + Path.Combine(baseRomPath, "content", "alldata") + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                ctx.ProgressReporter.ReportProgress(90);
+                ctx.FileSystem.DeleteDirectory(extracted, true);
+                ctx.FileSystem.DeleteFile(Path.Combine(baseRomPath, "content", "alldata.psb"));
+            }
+
+            if (delete)
+            {
+                ctx.FileSystem.DeleteFile(injectRomPath);
+                string goombamenu = Path.Combine(toolsPath, "goombamenu.gba");
+                if (ctx.FileSystem.FileExists(goombamenu))
+                    ctx.FileSystem.DeleteFile(goombamenu);
+            }
+        }
+
         public static void CopyBase(InjectionContext ctx, string baseRomPath, string baserom, string customPath)
         {
             if (ctx.FileSystem.DirectoryExists(baseRomPath))
@@ -154,6 +282,17 @@ namespace UWUVCI.Application
             while (offset < buffer.Length)
             {
                 int read = stream.Read(buffer, offset, buffer.Length - offset);
+                if (read == 0) break;
+                offset += read;
+            }
+        }
+
+        private static void ReadFully(Stream stream, byte[] buffer, int count)
+        {
+            int offset = 0;
+            while (offset < count)
+            {
+                int read = stream.Read(buffer, offset, count - offset);
                 if (read == 0) break;
                 offset += read;
             }

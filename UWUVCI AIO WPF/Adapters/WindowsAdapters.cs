@@ -155,6 +155,56 @@ namespace UWUVCI_AIO_WPF.Adapters
         }
     }
 
+    public sealed class ZipArchiveAdapter : IArchive
+    {
+        public void ExtractToDirectory(string archivePath, string destinationDir)
+        {
+            System.IO.Compression.ZipFile.ExtractToDirectory(archivePath, destinationDir);
+        }
+
+        public void CreateFromFile(string archivePath, string sourceFile, string entryName)
+        {
+            using var stream = new FileStream(archivePath, FileMode.Create);
+            using var archive = new System.IO.Compression.ZipArchive(stream, System.IO.Compression.ZipArchiveMode.Create);
+            archive.CreateEntryFromFile(sourceFile, entryName);
+        }
+
+        public string FirstEntryContaining(string archivePath, string substring)
+        {
+            using var zip = System.IO.Compression.ZipFile.OpenRead(archivePath);
+            foreach (var entry in zip.Entries)
+                if (entry.Name.Contains(substring))
+                    return entry.Name;
+            return null;
+        }
+    }
+
+    public sealed class JsonConfigStoreAdapter : IJsonConfigStore
+    {
+        public string ReadAllText(string path) => File.ReadAllText(path);
+        public void WriteAllText(string path, string content) => File.WriteAllText(path, content);
+
+        public void SetNestedInt(string jsonPath, string[] segments, int value)
+        {
+            var root = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(jsonPath));
+            Newtonsoft.Json.Linq.JToken node = root;
+            foreach (var seg in segments.Take(segments.Length - 1))
+                node = node[seg];
+            node[segments[segments.Length - 1]] = value;
+            File.WriteAllText(jsonPath, root.ToString());
+        }
+    }
+
+    public sealed class InjectionConfigReaderAdapter : IInjectionConfigReader
+    {
+        private readonly UWUVCI_AIO_WPF.MainViewModel viewModel;
+        public InjectionConfigReaderAdapter(UWUVCI_AIO_WPF.MainViewModel viewModel) { this.viewModel = viewModel; }
+        public bool DS_Layout => viewModel.DSLayout;
+        public bool ST_Layout => viewModel.STLayout;
+        public int Brightness => viewModel.Brightness;
+        public int PixelArtUpscaler => viewModel.PixelArtUpscaler;
+    }
+
     public sealed class WpfDialogService : IDialogService
     {
         public void ShowError(DialogOptions options) => System.Windows.MessageBox.Show(options.Message, options.Title, System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);

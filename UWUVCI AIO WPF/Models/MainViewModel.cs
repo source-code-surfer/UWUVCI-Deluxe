@@ -613,7 +613,10 @@ namespace UWUVCI_AIO_WPF
                     m => msg = m,
                     p => Progress = p),
                 new UWUVCI_AIO_WPF.Adapters.CNUSPACKERPackageRunner(),
-                new UWUVCI_AIO_WPF.Adapters.WiiUDownloaderProvider());
+                new UWUVCI_AIO_WPF.Adapters.WiiUDownloaderProvider(),
+                new UWUVCI_AIO_WPF.Adapters.ZipArchiveAdapter(),
+                new UWUVCI_AIO_WPF.Adapters.JsonConfigStoreAdapter(),
+                new UWUVCI_AIO_WPF.Adapters.InjectionConfigReaderAdapter(this));
             Injection = new UWUVCI_AIO_WPF.InjectionService(context);
 
             if (!Environment.Is64BitOperatingSystem)
