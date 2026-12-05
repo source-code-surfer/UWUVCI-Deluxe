@@ -1,0 +1,28 @@
+name: Linux Core CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux-core-tests:
+    name: Build and test Core on Debian
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build Core
+        run: dotnet build UWUVCI.Core/UWUVCI.Core.csproj -c Release
+
+      - name: Build Application
+        run: dotnet build UWUVCI.Application/UWUVCI.Application.csproj -c Release
+
+      - name: Run characterization and tool tests
+        run: dotnet run --project Tests.Core/UWUVCI.RegressionTests.Core.csproj
