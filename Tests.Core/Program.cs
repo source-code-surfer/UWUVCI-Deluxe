@@ -37,6 +37,7 @@ namespace UWUVCI.RegressionTests
             Run("GCT binary parses codes and ignores terminator", TestGctBinaryParse);
             Run("GCT text parses and writes round-trip", TestGctTextRoundTrip);
             Run("DOL address maps and patches big-endian value", TestDolPatch);
+            Run("RetroInject injects ROM at WUP magic", TestRetroInject);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
             if (args.Length > 0)
@@ -326,6 +327,43 @@ namespace UWUVCI.RegressionTests
                 WriteName(bytes, pane.Offset, pane.Name);
             }
             return bytes;
+        }
+
+        private static void TestRetroInject()
+        {
+            var elf = MakeRetroInjectElf();
+            var rom = MakeRetroInjectRom();
+            byte[] output = RetroInject.Inject((byte[])elf.Clone(), (byte[])rom.Clone());
+
+            const int vcInject = 0x50 + 16;
+            int expectedLength = elf.Length;
+            Check(output.Length == expectedLength, "RetroInject output length is wrong.");
+            Check(HexEq(output, 0, elf, 0, vcInject), "RetroInject did not preserve the ELF prefix.");
+            Check(HexEq(output, vcInject, rom, 0, rom.Length), "RetroInject did not write the ROM at the VC offset.");
+            Check(HexEq(output, vcInject + rom.Length, elf, vcInject + rom.Length, elf.Length - vcInject - rom.Length),
+                "RetroInject did not preserve the ELF suffix.");
+        }
+
+        private static bool HexEq(byte[] a, int a0, byte[] b, int b0, int len)
+        {
+            for (int i = 0; i < len; i++)
+                if (a[a0 + i] != b[b0 + i]) return false;
+            return true;
+        }
+
+        private static byte[] MakeRetroInjectElf()
+        {
+            var elf = Enumerable.Repeat((byte)0xCC, 0x200).ToArray();
+            int wup = 0x50; // arbitrary WUP index below the inject offset
+            elf[wup] = 0x57; elf[wup + 1] = 0x55; elf[wup + 2] = 0x50; elf[wup + 3] = 0x2D; // "WUP-"
+            elf[wup - 14] = 0x01; // NES vc_size_key -> 0x10000
+            elf[wup + 16] = 0x4E; elf[wup + 17] = 0x45; elf[wup + 18] = 0x53; elf[wup + 19] = 0x1A; // NES magic
+            return elf;
+        }
+
+        private static byte[] MakeRetroInjectRom()
+        {
+            return new byte[] { 0x4E, 0x45, 0x53, 0x1A, 0x10, 0x20, 0x30, 0x40 };
         }
 
         private static string Hex(byte[] bytes, int offset) => BitConverter.ToString(bytes, offset, 4);
