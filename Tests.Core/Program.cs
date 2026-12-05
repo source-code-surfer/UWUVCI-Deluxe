@@ -38,6 +38,7 @@ namespace UWUVCI.RegressionTests
             Run("GCT text parses and writes round-trip", TestGctTextRoundTrip);
             Run("DOL address maps and patches big-endian value", TestDolPatch);
             Run("RetroInject injects ROM at WUP magic", TestRetroInject);
+            Run("Rpx deflate round-trips inflated section", TestRpxRoundTrip);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
             if (args.Length > 0)
@@ -364,6 +365,14 @@ namespace UWUVCI.RegressionTests
         private static byte[] MakeRetroInjectRom()
         {
             return new byte[] { 0x4E, 0x45, 0x53, 0x1A, 0x10, 0x20, 0x30, 0x40 };
+        }
+
+        private static void TestRpxRoundTrip()
+        {
+            var original = Enumerable.Range(0, 1024).Select(i => (byte)(i * 31 % 251)).ToArray();
+            byte[] deflated = RpxCompression.DeflateSection(original);
+            byte[] roundtrip = RpxCompression.InflateSection(deflated);
+            Check(roundtrip.SequenceEqual(original), "RPX deflate/inflate round-trip changed bytes.");
         }
 
         private static string Hex(byte[] bytes, int offset) => BitConverter.ToString(bytes, offset, 4);

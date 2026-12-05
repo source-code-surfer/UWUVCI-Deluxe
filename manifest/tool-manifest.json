@@ -110,23 +110,24 @@
     {
       "id": "tool-wiiurpxtool",
       "filename": "wiiurpxtool.exe",
-      "exact_version": null,
+      "exact_version": "v1.3",
       "platforms": [
         "win32"
       ],
       "architecture": [
-        "x86"
+        "x86",
+        "x64"
       ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "canonical_upstream": "https://github.com/0CBH0/wiiurpxtool",
+      "immutable_url": "https://github.com/0CBH0/wiiurpxtool/releases/download/v1.3/wiiurpxtool.zip",
+      "sha256": "e7eaea05bf50945a4a7466d9af4f577ad7d28ec3d1483777007aec6c5a9623b3",
+      "license": "GPL-3.0-only",
+      "license_evidence_url": "https://api.github.com/licenses/gpl-3.0",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no established source, license, or native release"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "tool-ini-creator",

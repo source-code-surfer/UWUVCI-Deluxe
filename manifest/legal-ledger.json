@@ -40,10 +40,10 @@
     },
     {
       "id": "tool-wiiurpxtool",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "GPL-3.0-only",
+      "redistribution": "external-spawn",
+      "evidence_url": "https://api.github.com/licenses/gpl-3.0",
+      "notes": "0CBH0/wiiurpxtool (C++) GPLv3; prebuilt v1.3 Windows exe sha256 e7eaea05bf50945a4a7466d9af4f577ad7d28ec3d1483777007aec6c5a9623b3. Cross-platform Linux/macOS native build still required in M4."
     },
     {
       "id": "tool-ini-creator",
