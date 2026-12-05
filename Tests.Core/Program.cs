@@ -40,6 +40,7 @@ namespace UWUVCI.RegressionTests
             Run("RetroInject injects ROM at WUP magic", TestRetroInject);
             Run("Rpx deflate round-trips inflated section", TestRpxRoundTrip);
             Run("ChangeAspectRatio applies wide constants", TestChangeAspectRatio);
+            Run("BuildPcePkg builds documented pce.pkg structure", TestBuildPcePkg);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
             if (args.Length > 0)
@@ -387,6 +388,17 @@ namespace UWUVCI.RegressionTests
 
             Check(data[0x100] == 0x04 && data[0x104] == 0x05 && data[0x105] == 0xA0, "TV_WIDE was not written at the TV position.");
             Check(data[0x200] == 0x39 && data[0x202] == 0x02 && data[0x203] == 0x80, "PAD_WIDE was not written at the PAD position.");
+        }
+
+        private static void TestBuildPcePkg()
+        {
+            var rom = Enumerable.Range(0, 256).Select(i => (byte)(i % 251)).ToArray();
+            string name = "game.pce";
+            byte[] pkg = BuildPcePkg.Build(rom, name);
+
+            int totalLength = 4 + 14 + 32 + 64 + 64 + (4 + 1 + name.Length + rom.Length) * 2;
+            Check(pkg.Length == totalLength, "pce.pkg total length is wrong.");
+            Check(pkg[0] == (byte)((totalLength - 4) & 0xFF), "pce.pkg total size (LE) is wrong.");
         }
 
         private static string Hex(byte[] bytes, int offset) => BitConverter.ToString(bytes, offset, 4);
