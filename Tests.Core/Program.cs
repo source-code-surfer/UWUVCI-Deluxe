@@ -41,6 +41,7 @@ namespace UWUVCI.RegressionTests
             Run("Rpx deflate round-trips inflated section", TestRpxRoundTrip);
             Run("ChangeAspectRatio applies wide constants", TestChangeAspectRatio);
             Run("BuildPcePkg builds documented pce.pkg structure", TestBuildPcePkg);
+            Run("BuildTurboCdPcePkg builds pce.pkg with referenced files", TestBuildTurboCd);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
             if (args.Length > 0)
@@ -399,6 +400,20 @@ namespace UWUVCI.RegressionTests
             int totalLength = 4 + 14 + 32 + 64 + 64 + (4 + 1 + name.Length + rom.Length) * 2;
             Check(pkg.Length == totalLength, "pce.pkg total length is wrong.");
             Check(pkg[0] == (byte)((totalLength - 4) & 0xFF), "pce.pkg total size (LE) is wrong.");
+        }
+
+        private static void TestBuildTurboCd()
+        {
+            var files = new Dictionary<string, byte[]>
+            {
+                ["game.hcd"] = new byte[] { 0x01, 0x02, 0x03 },
+                ["track01.bin"] = new byte[] { 0x10, 0x20 }
+            };
+            string hcdText = "0,0,game.hcd\n0,1,track01.bin\n";
+            byte[] pkg = BuildTurboCdPcePkg.Build("dir", files, "game.hcd", hcdText);
+
+            Check(pkg.Length > 4, "pce.pkg is empty.");
+            Check(pkg[0] == (byte)((pkg.Length - 4) & 0xFF), "pce.pkg total size (LE) is wrong.");
         }
 
         private static string Hex(byte[] bytes, int offset) => BitConverter.ToString(bytes, offset, 4);
