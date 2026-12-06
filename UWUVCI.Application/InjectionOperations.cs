@@ -5,6 +5,13 @@ using System.Text.RegularExpressions;
 
 namespace UWUVCI.Application
 {
+    public sealed class WiiNfsConfig
+    {
+        public bool PassThrough { get; set; }
+        public int InputIndex { get; set; }
+        public bool LR { get; set; }
+    }
+
     public static class InjectionOperations
     {
         public static string ExtractBase(InjectionContext ctx, string inputPath, string consoleName)
@@ -362,6 +369,27 @@ namespace UWUVCI.Application
             ctx.ProgressReporter.ReportProgress(70);
             RPXCompOrDecomp(ctx, rpxFile, true, toolsPath);
             ctx.ProgressReporter.ReportProgress(80);
+        }
+
+        public static void WriteMetaReservedFlag2(InjectionContext ctx, string metaXmlPath, string hexValue)
+        {
+            ctx.XmlConfigStore.SetElementText(metaXmlPath, "menu/reserved_flag2", hexValue);
+        }
+
+        public static string BuildNfs2Iso2NfsArgs(WiiNfsConfig cfg)
+        {
+            string pass = cfg.PassThrough ? "-passthrough " : string.Empty;
+            string extra = string.Empty;
+            switch (cfg.InputIndex)
+            {
+                case 2: extra = "-horizontal "; break;
+                case 3: extra = "-wiimote "; break;
+                case 4: extra = "-instantcc "; break;
+                case 5: extra = "-nocc "; break;
+            }
+            if (cfg.LR)
+                extra += "-lrpatch ";
+            return $"-enc -homebrew {extra}{pass}-iso game.iso";
         }
 
         private static void ReadFully(Stream stream, byte[] buffer)

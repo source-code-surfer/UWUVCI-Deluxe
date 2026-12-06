@@ -55,6 +55,7 @@ namespace UWUVCI.RegressionTests
             Run("MDF key derivation deterministic and filename-dependent", TestMdfKeyDeterminism);
             Run("MDF encode/decode round-trips", TestMdfRoundTrip);
             Run("MDF decodes real alldata.psb.m fixture", TestMdfRealFixtureDecode);
+            Run("nfs2iso2nfs args built from Wii config", TestBuildNfs2Iso2NfsArgs);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
             if (args.Length > 0)

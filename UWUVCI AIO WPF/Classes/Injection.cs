@@ -492,10 +492,7 @@ namespace UWUVCI_AIO_WPF
                 fstrm.Close();
                 string procod = ByteArrayToString(chars);
                 string metaXml = Path.Combine(baseRomPath, "meta", "meta.xml");
-                XmlDocument doc = new XmlDocument();
-                doc.Load(metaXml);
-                doc.SelectSingleNode("menu/reserved_flag2").InnerText = procod.ToHex();
-                doc.Save(metaXml);
+                UWUVCI.Application.InjectionOperations.WriteMetaReservedFlag2(Context, metaXml, procod.ToHex());
                 mvvm.Progress = 55;
             }
 
@@ -525,22 +522,13 @@ namespace UWUVCI_AIO_WPF
 
                 if (functionName != "GCN")
                 {
-                    string pass = "-passthrough ";
-                    string extra = "";
-                    if (mvm.passtrough != true)
-                        pass = "";
-                    if (mvm.Index == 2)
-                        extra = "-horizontal ";
-                    if (mvm.Index == 3) 
-                        extra = "-wiimote ";
-                    if (mvm.Index == 4)
-                        extra = "-instantcc ";
-                    if (mvm.Index == 5)
-                        extra = "-nocc ";
-                    if (mvm.LR)
-                        extra += "-lrpatch ";
-
-                    iso2nfs.StartInfo.Arguments = $"-enc -homebrew {extra}{pass}-iso game.iso";
+                    var nfsCfg = new UWUVCI.Application.WiiNfsConfig
+                    {
+                        PassThrough = mvm.passtrough,
+                        InputIndex = mvm.Index,
+                        LR = mvm.LR
+                    };
+                    iso2nfs.StartInfo.Arguments = UWUVCI.Application.InjectionOperations.BuildNfs2Iso2NfsArgs(nfsCfg);
                 }
                 else
                     iso2nfs.StartInfo.Arguments = $"-enc -homebrew -passthrough -iso game.iso";
