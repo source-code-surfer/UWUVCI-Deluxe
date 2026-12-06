@@ -5,10 +5,10 @@
   "entries": [
     {
       "id": "tool-n64-converter",
-      "license": "unresolved",
+      "license": "unresolved (external exe); managed reimplementation exists",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://docs.rs/n64romconvert",
+      "notes": "external exe unresolved; managed reimplementation in UWUVCI.Core (DOC-TOO-0008)"
     },
     {
       "id": "tool-png2tga",

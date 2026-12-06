@@ -15,13 +15,13 @@
       "canonical_upstream": null,
       "immutable_url": null,
       "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "license": "external exe: unresolved; managed reimpl: clean-room (public N64 ROM byte-order spec)",
+      "license_evidence_url": "https://docs.rs/n64romconvert",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "source, license, and native release unresolved"
+      "blocked_reason": "managed reimplementation in UWUVCI.Core (DOC-TOO-0008); external exe has no pinned source/digest"
     },
     {
       "id": "tool-png2tga",

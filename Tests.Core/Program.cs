@@ -48,6 +48,10 @@ namespace UWUVCI.RegressionTests
             Run("png2tga resizes and writes 32-bit TGA", TestPngToTga);
             Run("tga2png writes a valid PNG", TestTgaToPng);
             Run("boot sound converts to 16-bit stereo 48k 6s WAV", TestBootSoundWavConversion);
+            Run("N64 z64 normalize is identity", TestN64NormalizeZ64Identity);
+            Run("N64 n64 normalize to z64", TestN64NormalizeN64);
+            Run("N64 v64 normalize to z64", TestN64NormalizeV64);
+            Run("N64 unknown byte order rejected", TestN64RejectsUnknown);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
             if (args.Length > 0)
