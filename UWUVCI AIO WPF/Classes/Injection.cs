@@ -501,18 +501,10 @@ namespace UWUVCI_AIO_WPF
             string savedir = Directory.GetCurrentDirectory();
             mvvm.msg = "Extracting Homebrew Base...";
 
-            if (Directory.Exists(Path.Combine(tempPath, "TempBase")))
-                Directory.Delete(Path.Combine(tempPath, "TempBase"), true);
+            UWUVCI.Application.InjectionOperations.WiiHomebrewPrepare(Context, romPath, toolsPath, tempPath, "BASE.zip");
 
-            Directory.CreateDirectory(Path.Combine(tempPath, "TempBase"));
-
-            ZipFile.ExtractToDirectory(Path.Combine(toolsPath, "BASE.zip"), Path.Combine(tempPath));
-
-            DirectoryCopy(Path.Combine(tempPath, "BASE"), Path.Combine(tempPath, "TempBase"), true);
             mvvm.Progress = 20;
             mvvm.msg = "Injecting DOL...";
-
-            File.Copy(romPath, Path.Combine(tempPath, "TempBase", "sys", "main.dol"));
             mvm.Progress = 30;
             mvvm.msg = "Creating Injectable file...";
             SharedWitAndNFS2ISO2NFS(savedir, mvm, "WiiHomebrew");

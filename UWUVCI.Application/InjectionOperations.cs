@@ -132,6 +132,29 @@ namespace UWUVCI.Application
 
         public static void WiiForwarderPrepare(InjectionContext ctx, string romPath, string toolPath, string tempPath, string baseZipName, string forwarderDolName)
         {
+            PrepareWiiBase(ctx, toolPath, tempPath, baseZipName);
+
+            string dst = Path.Combine(tempPath, "TempBase");
+            byte[] header = new byte[4];
+            using (var stream = ctx.FileSystem.OpenRead(romPath))
+            {
+                stream.Seek(0xC20, SeekOrigin.Begin);
+                stream.ReadExactly(header, 0, 4);
+            }
+            string idHex = BitConverter.ToString(header).Replace("-", "");
+            ctx.FileSystem.WriteAllBytes(Path.Combine(dst, "files", "title.txt"), System.Text.Encoding.ASCII.GetBytes(idHex));
+            ctx.FileSystem.Copy(Path.Combine(toolPath, forwarderDolName), Path.Combine(dst, "sys", "main.dol"), true);
+        }
+
+        public static void WiiHomebrewPrepare(InjectionContext ctx, string romPath, string toolPath, string tempPath, string baseZipName)
+        {
+            PrepareWiiBase(ctx, toolPath, tempPath, baseZipName);
+            string dst = Path.Combine(tempPath, "TempBase");
+            ctx.FileSystem.Copy(romPath, Path.Combine(dst, "sys", "main.dol"), true);
+        }
+
+        private static void PrepareWiiBase(InjectionContext ctx, string toolPath, string tempPath, string baseZipName)
+        {
             var fs = ctx.FileSystem;
             string zipLocation = Path.Combine(toolPath, baseZipName);
             ctx.Archive.ExtractToDirectory(zipLocation, tempPath);
@@ -143,17 +166,6 @@ namespace UWUVCI.Application
                 string rel = file.Substring(src.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
                 fs.Copy(file, Path.Combine(dst, rel), true);
             }
-
-            byte[] header = new byte[4];
-            using (var stream = fs.OpenRead(romPath))
-            {
-                stream.Seek(0xC20, SeekOrigin.Begin);
-                stream.ReadExactly(header, 0, 4);
-            }
-            string idHex = BitConverter.ToString(header).Replace("-", "");
-            fs.WriteAllBytes(Path.Combine(dst, "files", "title.txt"), System.Text.Encoding.ASCII.GetBytes(idHex));
-
-            fs.Copy(Path.Combine(toolPath, forwarderDolName), Path.Combine(dst, "sys", "main.dol"), true);
         }
 
         public static void InjectRom(InjectionContext ctx, string baseRomPath, string injectRomPath, string toolsPath)
