@@ -130,6 +130,32 @@ namespace UWUVCI.Application
             RunTool(ctx, "tool-nfs2iso2nfs", exe, new[] { args }, contentDir, int.MaxValue);
         }
 
+        public static void WiiForwarderPrepare(InjectionContext ctx, string romPath, string toolPath, string tempPath, string baseZipName, string forwarderDolName)
+        {
+            var fs = ctx.FileSystem;
+            string zipLocation = Path.Combine(toolPath, baseZipName);
+            ctx.Archive.ExtractToDirectory(zipLocation, tempPath);
+
+            string src = Path.Combine(tempPath, "BASE");
+            string dst = Path.Combine(tempPath, "TempBase");
+            foreach (string file in fs.EnumerateFiles(src, "*", SearchOption.AllDirectories))
+            {
+                string rel = file.Substring(src.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                fs.Copy(file, Path.Combine(dst, rel), true);
+            }
+
+            byte[] header = new byte[4];
+            using (var stream = fs.OpenRead(romPath))
+            {
+                stream.Seek(0xC20, SeekOrigin.Begin);
+                stream.ReadExactly(header, 0, 4);
+            }
+            string idHex = BitConverter.ToString(header).Replace("-", "");
+            fs.WriteAllBytes(Path.Combine(dst, "files", "title.txt"), System.Text.Encoding.ASCII.GetBytes(idHex));
+
+            fs.Copy(Path.Combine(toolPath, forwarderDolName), Path.Combine(dst, "sys", "main.dol"), true);
+        }
+
         public static void InjectRom(InjectionContext ctx, string baseRomPath, string injectRomPath, string toolsPath)
         {
             string mainRomPath = ctx.FileSystem.EnumerateFiles(Path.Combine(baseRomPath, "content", "rom"), "*", SearchOption.TopDirectoryOnly).First();

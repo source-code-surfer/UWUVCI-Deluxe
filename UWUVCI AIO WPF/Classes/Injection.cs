@@ -403,30 +403,11 @@ namespace UWUVCI_AIO_WPF
         {
             string savedir = Directory.GetCurrentDirectory();
             mvvm.msg = "Extracting Forwarder Base...";
-            if (Directory.Exists(Path.Combine(tempPath, "TempBase")))
-                Directory.Delete(Path.Combine(tempPath, "TempBase"), true);
 
-            Directory.CreateDirectory(Path.Combine(tempPath, "TempBase"));
+            UWUVCI.Application.InjectionOperations.WiiForwarderPrepare(Context, romPath, toolsPath, tempPath, "BASE.zip", "forwarder.dol");
 
-            var zipLocation = Path.Combine(toolsPath, "BASE.zip");
-            ZipFile.ExtractToDirectory(zipLocation, Path.Combine(tempPath));
-
-            DirectoryCopy(Path.Combine(tempPath, "BASE"), Path.Combine(tempPath, "TempBase"), true);
             mvvm.Progress = 20;
             mvvm.msg = "Setting up Forwarder...";
-            byte[] test = new byte[4];
-            using (FileStream fs = new FileStream(romPath, FileMode.Open))
-            {
-                fs.Seek(0xC20, SeekOrigin.Begin);
-                fs.Read(test, 0, 4);
-                fs.Close();
-            }
-
-            string[] id = { ByteArrayToString(test) };
-            File.WriteAllLines(Path.Combine(tempPath, "TempBase", "files", "title.txt"), id);
-            mvm.Progress = 30;
-            mvm.msg = "Copying Forwarder...";
-            File.Copy(Path.Combine(toolsPath, "forwarder.dol"), Path.Combine(tempPath, "TempBase", "sys", "main.dol"));
             mvm.Progress = 40;
             mvvm.msg = "Creating Injectable file...";
             SharedWitAndNFS2ISO2NFS(savedir, mvm, "WiiForwarder");
