@@ -40,6 +40,12 @@ Sources: `ajd4096/inject_gba` (`psb.py`, reference only — license unconfirmed,
 
 One shared `UWUVCI.Core` codec (`Psb`) covers both tools; `psb.exe` and `MArchiveBatchTool` expose different operations over the same codec. Implement the codec once, then thin operation methods.
 
+## BLOCKER (2026-12-06): outer alldata.psb.m uses a per-title seed
+
+Empirically verified against the downloaded GBA VC base (Mario & Luigi, `0005000010157400`): the **outer** `content/alldata.psb.m` archive does NOT decode with the fixed `MX8wgGEJ2+M47` subfile seed. Scanning filename/keyLength combinations for `mdf`/`mzs`/`mfl`/`PSB` signatures finds none. The outer archive wrapper uses a **title-specific seed** embedded in the game's `m2engage.rpx` (recoverable via the "NX Seed Finder" class of tools), while the fixed seed only applies to *inner* subfile `.m` entries (`title_prof.psb.m`, `system/roms/*`).
+
+Consequences: the inner MDF codec (MT19937 + `MX8wgGEJ2+M47` + filename, round-trip tested) is correct for subfiles; the outer archive and therefore the PSB parser/ROM-inject are gated on recovering the per-title seed. That seed is a title-specific secret, not a format constant — a separate reverse-engineering task.
+
 ## Implementation order
 
 1. `MdfCodec` — decompress/compress + XOR obfuscation + MT19937 key (no external crypto deps; SHA/`System.Security.Cryptography.MD5` + own MT19937).

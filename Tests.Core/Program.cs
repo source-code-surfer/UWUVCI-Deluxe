@@ -52,8 +52,9 @@ namespace UWUVCI.RegressionTests
             Run("N64 n64 normalize to z64", TestN64NormalizeN64);
             Run("N64 v64 normalize to z64", TestN64NormalizeV64);
             Run("N64 unknown byte order rejected", TestN64RejectsUnknown);
-            Run("MDF key derivation deterministic and filename-dependent", TestMt19937StandardVector);
+            Run("MDF key derivation deterministic and filename-dependent", TestMdfKeyDeterminism);
             Run("MDF encode/decode round-trips", TestMdfRoundTrip);
+            Run("MDF decodes real alldata.psb.m fixture", TestMdfRealFixtureDecode);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
             if (args.Length > 0)
