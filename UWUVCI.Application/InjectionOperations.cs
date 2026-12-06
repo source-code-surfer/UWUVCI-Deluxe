@@ -407,17 +407,23 @@ namespace UWUVCI.Application
         public static string BuildNfs2Iso2NfsArgs(WiiNfsConfig cfg)
         {
             string pass = cfg.PassThrough ? "-passthrough " : string.Empty;
+            string extra = BuildWiiExtraFlags(cfg.InputIndex, cfg.LR);
+            return $"-enc -homebrew {extra}{pass}-iso game.iso";
+        }
+
+        public static string BuildWiiExtraFlags(int inputIndex, bool lr)
+        {
             string extra = string.Empty;
-            switch (cfg.InputIndex)
+            switch (inputIndex)
             {
                 case 2: extra = "-horizontal "; break;
                 case 3: extra = "-wiimote "; break;
                 case 4: extra = "-instantcc "; break;
                 case 5: extra = "-nocc "; break;
             }
-            if (cfg.LR)
+            if (lr)
                 extra += "-lrpatch ";
-            return $"-enc -homebrew {extra}{pass}-iso game.iso";
+            return extra;
         }
 
         public static string BuildWitCopyArgs(string tempBase, string gameIso)

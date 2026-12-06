@@ -639,16 +639,7 @@ namespace UWUVCI_AIO_WPF
                     else
                         mvm.msg = "Converting WBFS to ISO...";
 
-                    using Process toiso = new Process();
-
-                    if (!mvm.debug)
-                        toiso.StartInfo.WindowStyle = ProcessWindowStyle.Hidden;
-
-                    toiso.StartInfo.FileName = Path.Combine(toolsPath, "wit.exe");
-                    toiso.StartInfo.Arguments = witArgs;
-
-                    toiso.Start();
-                    toiso.WaitForExit();
+                    UWUVCI.Application.InjectionOperations.RunWit(Context, toolsPath, witArgs);
                 }
                 else
                     MacLinuxHelper.PrepareAndInformUserOnUWUVCIHelper("Wii", "wit", witArgs, toolsPath);
@@ -670,10 +661,7 @@ namespace UWUVCI_AIO_WPF
             string procod = ByteArrayToString(chars);
             string neededformanual = procod.ToHex();
             string metaXml = Path.Combine(baseRomPath, "meta", "meta.xml");
-            XmlDocument doc = new XmlDocument();
-            doc.Load(metaXml);
-            doc.SelectSingleNode("menu/reserved_flag2").InnerText = neededformanual;
-            doc.Save(metaXml);
+            UWUVCI.Application.InjectionOperations.WriteMetaReservedFlag2(Context, metaXml, neededformanual);
             //edit emta.xml
             mvm.Progress = 25;
 
@@ -717,14 +705,7 @@ namespace UWUVCI_AIO_WPF
 
             if (IsNativeWindows)
             {
-                using Process trimm = new Process();
-                if (!mvm.debug)
-                    trimm.StartInfo.WindowStyle = ProcessWindowStyle.Hidden;
-
-                trimm.StartInfo.FileName = Path.Combine(toolsPath, "wit.exe");
-                trimm.StartInfo.Arguments = witArgs;
-                trimm.Start();
-                trimm.WaitForExit();
+                UWUVCI.Application.InjectionOperations.RunWit(Context, toolsPath, witArgs);
                 mvm.Progress = 30;
             }
             else
@@ -826,14 +807,7 @@ namespace UWUVCI_AIO_WPF
 
             if (IsNativeWindows)
             {
-                using Process extract = new Process();
-                if (!mvm.debug)
-                    extract.StartInfo.WindowStyle = ProcessWindowStyle.Hidden;
-
-                extract.StartInfo.FileName = Path.Combine(toolsPath, "wit.exe");
-                extract.StartInfo.Arguments = witArgs;
-                extract.Start();
-                extract.WaitForExit();
+                UWUVCI.Application.InjectionOperations.RunWit(Context, toolsPath, witArgs);
             }
             else
                 MacLinuxHelper.PrepareAndInformUserOnUWUVCIHelper("Wii", "wit", witArgs, toolsPath);
@@ -853,26 +827,11 @@ namespace UWUVCI_AIO_WPF
 
             File.Move(Path.Combine(tempPath, "game.iso"), Path.Combine(baseRomPath, "content", "game.iso"));
             File.Copy(Path.Combine(toolsPath, "nfs2iso2nfs.exe"), Path.Combine(baseRomPath, "content", "nfs2iso2nfs.exe"));
-            Directory.SetCurrentDirectory(Path.Combine(baseRomPath, "content"));
-            using (Process iso2nfs = new Process())
-            {
-                if (!mvm.debug)
-                    iso2nfs.StartInfo.WindowStyle = ProcessWindowStyle.Hidden;
 
-                iso2nfs.StartInfo.FileName = "nfs2iso2nfs.exe";
-                string extra = "";
-                if (mvm.Index == 2) { extra = "-horizontal "; }
-                if (mvm.Index == 3) { extra = "-wiimote "; }
-                if (mvm.Index == 4) { extra = "-instantcc "; }
-                if (mvm.Index == 5) { extra = "-nocc "; }
-                if (mvm.LR) { extra += "-lrpatch "; }
-                iso2nfs.StartInfo.Arguments = $"-enc {extra}-iso game.iso";
-                iso2nfs.Start();
-                iso2nfs.WaitForExit();
-                File.Delete("nfs2iso2nfs.exe");
-                File.Delete("game.iso");
-            }
-            Directory.SetCurrentDirectory(savedir);
+            string extra = UWUVCI.Application.InjectionOperations.BuildWiiExtraFlags(mvm.Index, mvm.LR);
+            UWUVCI.Application.InjectionOperations.RunNfs2Iso2Nfs(Context, Path.Combine(baseRomPath, "content"), $"-enc {extra}-iso game.iso");
+            File.Delete(Path.Combine(baseRomPath, "content", "nfs2iso2nfs.exe"));
+            File.Delete(Path.Combine(baseRomPath, "content", "game.iso"));
             mvm.Progress = 80;
         }
         private  void ConvertToIso(string sourcePath, string outputFileName, bool debugMode)
