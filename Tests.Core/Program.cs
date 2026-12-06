@@ -43,6 +43,11 @@ namespace UWUVCI.RegressionTests
             Run("BuildPcePkg builds documented pce.pkg structure", TestBuildPcePkg);
             Run("BuildTurboCdPcePkg builds pce.pkg with referenced files", TestBuildTurboCd);
             Run("WiiU TMD parses content records", TestWiiUTmdParse);
+            Run("TGA encode/decode round-trips pixels", TestTgaRoundTrip);
+            Run("TGA validate rejects malformed input", TestTgaValidateRejects);
+            Run("png2tga resizes and writes 32-bit TGA", TestPngToTga);
+            Run("tga2png writes a valid PNG", TestTgaToPng);
+            Run("boot sound converts to 16-bit stereo 48k 6s WAV", TestBootSoundWavConversion);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
             if (args.Length > 0)

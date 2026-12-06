@@ -107,4 +107,5 @@ When an artifact is replaced, set its status to `Superseded`, identify the repla
 | `DOC-PRO-0002` | Cross-Platform Wii U Base Downloader and Decryptor | Active | [DOC-PRO-0002.md](DOC-PRO-0002.md) |
 | `DOC-PRO-0003` | Building on macOS | Active | [DOC-PRO-0003.md](DOC-PRO-0003.md) |
 | `DOC-TOO-0006` | Running NES/SNES parity on Windows | Active | [DOC-TOO-0006.md](DOC-TOO-0006.md) |
+| `DOC-TOO-0007` | M4 Tier 2 — Shared Image/Audio Converters | Active | [DOC-TOO-0007.md](DOC-TOO-0007.md) |
 | `PLN-COR-0002` | Workflow A — External Tool Handling Priority Order | Active | [PLN-COR-0002.md](PLN-COR-0002.md) |
