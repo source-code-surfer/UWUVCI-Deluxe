@@ -809,14 +809,7 @@ namespace UWUVCI_AIO_WPF
 
             if (IsNativeWindows)
             {
-                using Process repack = new Process();
-                if (!mvm.debug)
-                    repack.StartInfo.WindowStyle = ProcessWindowStyle.Hidden;
-
-                repack.StartInfo.FileName = Path.Combine(toolsPath, "wit.exe");
-                repack.StartInfo.Arguments = witArgs;
-                repack.Start();
-                repack.WaitForExit();
+                UWUVCI.Application.InjectionOperations.RunWit(Context, toolsPath, witArgs);
             }
             else
                 MacLinuxHelper.PrepareAndInformUserOnUWUVCIHelper("Wii", "wit", witArgs, toolsPath);

@@ -102,6 +102,12 @@ namespace UWUVCI.Application
             }, timeoutMs);
         }
 
+        public static void RunWit(InjectionContext ctx, string toolsPath, string args)
+        {
+            string witExe = Path.Combine(toolsPath, "wit.exe");
+            RunTool(ctx, "tool-wit", witExe, new[] { args }, ctx.Environment.CurrentDirectory, int.MaxValue);
+        }
+
         public static void RunWitCopy(InjectionContext ctx, string toolsPath, string tempBase, string gameIso)
         {
             string witExe = Path.Combine(toolsPath, "wit.exe");
