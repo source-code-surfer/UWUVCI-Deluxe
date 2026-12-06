@@ -16,7 +16,8 @@ namespace UWUVCI.Application
             Ports.IDownloadProvider downloadProvider,
             Ports.IArchive archive,
             Ports.IJsonConfigStore jsonConfigStore,
-            Ports.IInjectionConfigReader injectionConfigReader)
+            Ports.IInjectionConfigReader injectionConfigReader,
+            Ports.IXmlConfigStore xmlConfigStore)
         {
             FileSystem = fileSystem;
             ToolRunner = toolRunner;
@@ -32,6 +33,7 @@ namespace UWUVCI.Application
             Archive = archive;
             JsonConfigStore = jsonConfigStore;
             InjectionConfig = injectionConfigReader;
+            XmlConfigStore = xmlConfigStore;
         }
 
         public Ports.IFileSystem FileSystem { get; }
@@ -48,5 +50,6 @@ namespace UWUVCI.Application
         public Ports.IArchive Archive { get; }
         public Ports.IJsonConfigStore JsonConfigStore { get; }
         public Ports.IInjectionConfigReader InjectionConfig { get; }
+        public Ports.IXmlConfigStore XmlConfigStore { get; }
     }
 }

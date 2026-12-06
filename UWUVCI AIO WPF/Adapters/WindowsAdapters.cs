@@ -205,6 +205,23 @@ namespace UWUVCI_AIO_WPF.Adapters
         public int PixelArtUpscaler => viewModel.PixelArtUpscaler;
     }
 
+    public sealed class XmlConfigStoreAdapter : IXmlConfigStore
+    {
+        public string ReadAllText(string path) => File.ReadAllText(path);
+        public void WriteAllText(string path, string content) => File.WriteAllText(path, content);
+
+        public void SetElementText(string xmlPath, string xpath, string value)
+        {
+            var doc = new System.Xml.XmlDocument();
+            doc.Load(xmlPath);
+            var node = doc.SelectSingleNode(xpath);
+            if (node == null)
+                throw new System.IO.InvalidDataException("XPath not found in " + xmlPath + ": " + xpath);
+            node.InnerText = value;
+            doc.Save(xmlPath);
+        }
+    }
+
     public sealed class WpfDialogService : IDialogService
     {
         public void ShowError(DialogOptions options) => System.Windows.MessageBox.Show(options.Message, options.Title, System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
