@@ -346,23 +346,26 @@
     {
       "id": "tool-wit",
       "filename": "wit.exe",
-      "exact_version": null,
+      "exact_version": "v3.05a-r8638",
       "platforms": [
-        "win32"
+        "win32",
+        "osx",
+        "linux-x64",
+        "linux-386"
       ],
       "architecture": [
         "x86"
       ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "canonical_upstream": "Wiimm/wiimms-iso-tools",
+      "immutable_url": "https://wit.wiimm.de/download/wit-v3.05a-r8638-cygwin64.zip",
+      "sha256": "46026c652117628a25882a9c2615844c5054e347ed5144bb78fbf8c8285e3e83",
+      "license": "GPL-2.0-only",
+      "license_evidence_url": "https://wit.wiimm.de",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "tool-wstrt",
