@@ -102,6 +102,28 @@ namespace UWUVCI.Application
             }, timeoutMs);
         }
 
+        public static void RunWitCopy(InjectionContext ctx, string toolsPath, string tempBase, string gameIso)
+        {
+            string witExe = Path.Combine(toolsPath, "wit.exe");
+            RunTool(ctx, "tool-wit", witExe,
+                new[] { BuildWitCopyArgs(tempBase, gameIso) },
+                ctx.Environment.CurrentDirectory, int.MaxValue);
+        }
+
+        public static void RunWitExtract(InjectionContext ctx, string toolsPath, string gameIso, string tiktmdDir)
+        {
+            string witExe = Path.Combine(toolsPath, "wit.exe");
+            RunTool(ctx, "tool-wit", witExe,
+                new[] { BuildWitExtractArgs(gameIso, tiktmdDir) },
+                ctx.Environment.CurrentDirectory, int.MaxValue);
+        }
+
+        public static void RunNfs2Iso2Nfs(InjectionContext ctx, string contentDir, string args)
+        {
+            string exe = Path.Combine(contentDir, "nfs2iso2nfs.exe");
+            RunTool(ctx, "tool-nfs2iso2nfs", exe, new[] { args }, contentDir, int.MaxValue);
+        }
+
         public static void InjectRom(InjectionContext ctx, string baseRomPath, string injectRomPath, string toolsPath)
         {
             string mainRomPath = ctx.FileSystem.EnumerateFiles(Path.Combine(baseRomPath, "content", "rom"), "*", SearchOption.TopDirectoryOnly).First();

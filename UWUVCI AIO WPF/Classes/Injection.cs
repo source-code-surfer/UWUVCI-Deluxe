@@ -436,36 +436,18 @@ namespace UWUVCI_AIO_WPF
         {
             if (IsNativeWindows)
             {
-                using (Process wit = new Process())
-                {
-                    if (!mvm.debug)
-                        wit.StartInfo.WindowStyle = ProcessWindowStyle.Hidden;
+                UWUVCI.Application.InjectionOperations.RunWitCopy(Context, toolsPath, Path.Combine(tempPath, "TempBase"), Path.Combine(tempPath, "game.iso"));
 
-                    wit.StartInfo.FileName = Path.Combine(toolsPath, "wit.exe");
-                    wit.StartInfo.Arguments = UWUVCI.Application.InjectionOperations.BuildWitCopyArgs(Path.Combine(tempPath, "TempBase"), Path.Combine(tempPath, "game.iso"));
-                    wit.Start();
-                    wit.WaitForExit();
-                }
-
-                //Thread.Sleep(6000);
                 if (!File.Exists(Path.Combine(tempPath, "game.iso")))
                 {
                     Console.Clear();
-
                     throw new Exception("Wii: An error occured while Creating the ISO");
                 }
 
                 mvvm.Progress = 50;
 
                 mvm.msg = "Replacing TIK and TMD...";
-                using Process extract = new Process();
-                if (!mvm.debug)
-                    extract.StartInfo.WindowStyle = ProcessWindowStyle.Hidden;
-
-                extract.StartInfo.FileName = Path.Combine(toolsPath, "wit.exe");
-                extract.StartInfo.Arguments = UWUVCI.Application.InjectionOperations.BuildWitExtractArgs(Path.Combine(tempPath, "game.iso"), Path.Combine(tempPath, "TIKTMD"));
-                extract.Start();
-                extract.WaitForExit();
+                UWUVCI.Application.InjectionOperations.RunWitExtract(Context, toolsPath, Path.Combine(tempPath, "game.iso"), Path.Combine(tempPath, "TIKTMD"));
             }
             else
             {
@@ -512,33 +494,24 @@ namespace UWUVCI_AIO_WPF
 
             File.Move(Path.Combine(tempPath, "game.iso"), Path.Combine(baseRomPath, "content", "game.iso"));
             File.Copy(Path.Combine(toolsPath, "nfs2iso2nfs.exe"), Path.Combine(baseRomPath, "content", "nfs2iso2nfs.exe"));
-            Directory.SetCurrentDirectory(Path.Combine(baseRomPath, "content"));
-            using (Process iso2nfs = new Process())
+
+            string nfsArgs;
+            if (functionName != "GCN")
             {
-                if (!mvm.debug)
-                    iso2nfs.StartInfo.WindowStyle = ProcessWindowStyle.Hidden;
-
-                iso2nfs.StartInfo.FileName = "nfs2iso2nfs.exe";
-
-                if (functionName != "GCN")
+                var nfsCfg = new UWUVCI.Application.WiiNfsConfig
                 {
-                    var nfsCfg = new UWUVCI.Application.WiiNfsConfig
-                    {
-                        PassThrough = mvm.passtrough,
-                        InputIndex = mvm.Index,
-                        LR = mvm.LR
-                    };
-                    iso2nfs.StartInfo.Arguments = UWUVCI.Application.InjectionOperations.BuildNfs2Iso2NfsArgs(nfsCfg);
-                }
-                else
-                    iso2nfs.StartInfo.Arguments = $"-enc -homebrew -passthrough -iso game.iso";
-
-                iso2nfs.Start();
-                iso2nfs.WaitForExit();
-                File.Delete("nfs2iso2nfs.exe");
-                File.Delete("game.iso");
+                    PassThrough = mvm.passtrough,
+                    InputIndex = mvm.Index,
+                    LR = mvm.LR
+                };
+                nfsArgs = UWUVCI.Application.InjectionOperations.BuildNfs2Iso2NfsArgs(nfsCfg);
             }
-            Directory.SetCurrentDirectory(savedir);
+            else
+                nfsArgs = "-enc -homebrew -passthrough -iso game.iso";
+
+            UWUVCI.Application.InjectionOperations.RunNfs2Iso2Nfs(Context, Path.Combine(baseRomPath, "content"), nfsArgs);
+            File.Delete(Path.Combine(baseRomPath, "content", "nfs2iso2nfs.exe"));
+            File.Delete(Path.Combine(baseRomPath, "content", "game.iso"));
             mvm.Progress = 80;
         }
 
