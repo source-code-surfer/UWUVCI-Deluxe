@@ -105,6 +105,8 @@ When an artifact is replaced, set its status to `Superseded`, identify the repla
 | `DOC-COR-0002` | M3 Completion and M4 Prerequisites | Active | [DOC-COR-0002.md](DOC-COR-0002.md) |
 | `DOC-COR-0003` | PSB / MArchive Codec — Reimplementation Plan | Active | [DOC-COR-0003.md](DOC-COR-0003.md) |
 | `DOC-COR-0004` | Wii/GameCube Extraction Plan (M4 close-out) | Active | [DOC-COR-0004.md](DOC-COR-0004.md) |
+| `DOC-COR-0005` | Roadmap Revision: M5 becomes Functional CLI First | Active | [DOC-COR-0005.md](DOC-COR-0005.md) |
+| `DOC-TOO-0009` | Per-Console Test Fixture Requirements | Active | [DOC-TOO-0009.md](DOC-TOO-0009.md) |
 | `DOC-SEC-0001` | Tool vs Base Acquisition Model | Active | [DOC-SEC-0001.md](DOC-SEC-0001.md) |
 | `DOC-PRO-0002` | Cross-Platform Wii U Base Downloader and Decryptor | Active | [DOC-PRO-0002.md](DOC-PRO-0002.md) |
 | `DOC-PRO-0003` | Building on macOS | Active | [DOC-PRO-0003.md](DOC-PRO-0003.md) |
