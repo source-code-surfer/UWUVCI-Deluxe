@@ -63,3 +63,9 @@ Cross-cutting couplings to resolve in the cut:
 - REMAINING: the WPF-coupled `Process`/`IsNativeWindows`/`MacLinuxHelper`/`ProcessWindowStyle` and dual `mvm`/`mvvm` collapse for `SharedWitAndNFS2ISO2NFS` tail + `WiiForwarder`/`WiiHomebrew` (cut 5) + `WII`/`GC`/`Zesty_GC` with interactive stdin tools (cut 6). These are Windows-CI-verifiable only (WPF won't build on macOS).
 - Cut 6 progress (2026-12-06): added `IInteractiveToolRunner` port + WPF adapter (ea67bc4); migrated `wii-vmc` (55654f0) and `GetExtTypePatcher` (494c562) off direct Process/stdin onto that port.
 - Cut 3 DONE (7788d5e): `SharedWitAndNFS2ISO2NFS` now runs `wit` (copy+extract) and `nfs2iso2nfs` via `InjectionOperations.RunWitCopy`/`RunWitExtract`/`RunNfs2Iso2Nfs`; no direct Process/ProcessWindowStyle in that method. Remaining direct Process/MacLinuxHelper is concentrated in `WII` (642-906), `GC`, `Zesty_GC`, plus `sox`, `ConvertToIso`, image tools, `c2w_patcher`.
+
+## Cut 5 + 6 status (2026-12-06)
+- Cut 5 DONE (d5d8c92, bc87e05): `WiiForwarder`/`WiiHomebrew` are thin WPF shells over `InjectionOperations.WiiForwarderPrepare`/`WiiHomebrewPrepare` (shared `PrepareWiiBase`).
+- Cut 6 DONE for the live build surface: `WII` fully migrated (wit/nfs2iso2nfs/meta.xml -> ports, 8022e7d); `wii-vmc` + `GetExtTypePatcher` behind `IInteractiveToolRunner` (55654f0, 494c562); generic `RunWit` helper (2610184). `c2w_patcher` lives only in `WiiConfig.xaml.cs` which is NOT compiled (not in the csproj); documented, not migrated.
+- `GC`/`Zesty_GC`'s own Process blocks are `ConvertToIso`/`ConvertToNKit` (legacy NKit, deferred) — their `wit`/`nfs2iso2nfs` work is inside the already-migrated `SharedWitAndNFS2ISO2NFS`.
+- Still TODO (not part of cuts 3-6): `sox` invocation line ~318, and the legacy NKit `ConvertToIso`/`ConvertToNKit` Process blocks; plus the cut-2 `wit`/`wstrt` manifest pin (canonical host unreachable).
