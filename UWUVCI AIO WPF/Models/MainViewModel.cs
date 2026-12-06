@@ -617,7 +617,8 @@ namespace UWUVCI_AIO_WPF
                 new UWUVCI_AIO_WPF.Adapters.ZipArchiveAdapter(),
                 new UWUVCI_AIO_WPF.Adapters.JsonConfigStoreAdapter(),
                 new UWUVCI_AIO_WPF.Adapters.InjectionConfigReaderAdapter(this),
-                new UWUVCI_AIO_WPF.Adapters.XmlConfigStoreAdapter());
+                new UWUVCI_AIO_WPF.Adapters.XmlConfigStoreAdapter(),
+                new UWUVCI_AIO_WPF.Adapters.InteractiveToolRunnerAdapter());
             Injection = new UWUVCI_AIO_WPF.InjectionService(context);
 
             if (!Environment.Is64BitOperatingSystem)

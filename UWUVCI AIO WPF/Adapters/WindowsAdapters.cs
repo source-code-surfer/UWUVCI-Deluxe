@@ -222,6 +222,41 @@ namespace UWUVCI_AIO_WPF.Adapters
         }
     }
 
+    public sealed class InteractiveToolRunnerAdapter : IInteractiveToolRunner
+    {
+        public ToolResult Run(ToolInvocation invocation, System.Collections.Generic.IReadOnlyList<InteractiveStep> steps, int timeoutMs)
+        {
+            using var process = new System.Diagnostics.Process();
+            var si = process.StartInfo;
+            si.FileName = invocation.Executable;
+            si.Arguments = string.Join(" ", invocation.Arguments);
+            si.UseShellExecute = false;
+            si.CreateNoWindow = true;
+            si.RedirectStandardInput = true;
+            si.RedirectStandardOutput = true;
+            si.RedirectStandardError = true;
+            if (!string.IsNullOrEmpty(invocation.WorkingDirectory))
+                si.WorkingDirectory = invocation.WorkingDirectory;
+
+            process.Start();
+            process.StandardInput.AutoFlush = true;
+            foreach (var step in steps)
+            {
+                if (step.SettleMs > 0)
+                    System.Threading.Thread.Sleep(step.SettleMs);
+                process.StandardInput.WriteLine(step.Input);
+            }
+            process.WaitForExit(timeoutMs);
+            return new ToolResult
+            {
+                ExitCode = process.HasExited ? process.ExitCode : -1,
+                StandardOutput = process.StandardOutput.ReadToEnd(),
+                StandardError = process.StandardError.ReadToEnd(),
+                TimedOut = !process.HasExited
+            };
+        }
+    }
+
     public sealed class WpfDialogService : IDialogService
     {
         public void ShowError(DialogOptions options) => System.Windows.MessageBox.Show(options.Message, options.Title, System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
