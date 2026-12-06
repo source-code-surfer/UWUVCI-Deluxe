@@ -61,6 +61,15 @@ artifacts/
 .omo/ulw-research/
 .omo/run-continuation/
 
+# Runtime-only base downloads (copyrighted Nintendo content; keys supplied by the user).
+uwuvci-download-*/
+
+# Local VM handoff content (real RPX/ROM + built exe; nothing in here is committed).
+.parity-shared/
+
+# macOS
+.DS_Store
+
 # StyleCop
 StyleCopReport.xml
 

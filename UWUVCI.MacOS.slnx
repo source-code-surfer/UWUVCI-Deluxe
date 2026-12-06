@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Tests.Core/">
+    <Project Path="Tests.Core/UWUVCI.RegressionTests.Core.csproj" />
+  </Folder>
+  <Folder Name="/Tests.Tools/">
+    <Project Path="Tests.Tools/UWUVCI.Tools.Tests.csproj" />
+  </Folder>
+  <Project Path="ToolInvocationCapture/ToolInvocationCapture.csproj" />
+  <Project Path="UWUVCI.Application/UWUVCI.Application.csproj" />
+  <Project Path="UWUVCI.Core/UWUVCI.Core.csproj" />
+  <Project Path="UWUVCI.Download/UWUVCI.Download.csproj" />
+  <Project Path="UWUVCI.Parity/UWUVCI.Parity.csproj" />
+  <Project Path="UWUVCI.Tools/UWUVCI.Tools.csproj" />
+</Solution>

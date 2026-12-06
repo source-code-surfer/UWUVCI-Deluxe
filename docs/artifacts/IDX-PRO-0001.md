@@ -103,4 +103,8 @@ When an artifact is replaced, set its status to `Superseded`, identify the repla
 | `PLN-COR-0001` | M3 Core/Application Extraction Plan | Active | [PLN-COR-0001.md](PLN-COR-0001.md) |
 | `DOC-COR-0001` | M3 Extraction Approach — Static Ports vs Instance Context | Draft | [DOC-COR-0001.md](DOC-COR-0001.md) |
 | `DOC-COR-0002` | M3 Completion and M4 Prerequisites | Active | [DOC-COR-0002.md](DOC-COR-0002.md) |
+| `DOC-SEC-0001` | Tool vs Base Acquisition Model | Active | [DOC-SEC-0001.md](DOC-SEC-0001.md) |
+| `DOC-PRO-0002` | Cross-Platform Wii U Base Downloader and Decryptor | Active | [DOC-PRO-0002.md](DOC-PRO-0002.md) |
+| `DOC-PRO-0003` | Building on macOS | Active | [DOC-PRO-0003.md](DOC-PRO-0003.md) |
+| `DOC-TOO-0006` | Running NES/SNES parity on Windows | Active | [DOC-TOO-0006.md](DOC-TOO-0006.md) |
 | `PLN-COR-0002` | Workflow A — External Tool Handling Priority Order | Active | [PLN-COR-0002.md](PLN-COR-0002.md) |

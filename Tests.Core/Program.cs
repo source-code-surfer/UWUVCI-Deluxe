@@ -42,6 +42,7 @@ namespace UWUVCI.RegressionTests
             Run("ChangeAspectRatio applies wide constants", TestChangeAspectRatio);
             Run("BuildPcePkg builds documented pce.pkg structure", TestBuildPcePkg);
             Run("BuildTurboCdPcePkg builds pce.pkg with referenced files", TestBuildTurboCd);
+            Run("WiiU TMD parses content records", TestWiiUTmdParse);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
             if (args.Length > 0)

@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\UWUVCI.Core\UWUVCI.Core.csproj" />
+    <ProjectReference Include="..\UWUVCI.Application\UWUVCI.Application.csproj" />
   </ItemGroup>
 
 </Project>

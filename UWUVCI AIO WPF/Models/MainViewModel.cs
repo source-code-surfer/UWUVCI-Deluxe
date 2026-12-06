@@ -1867,10 +1867,27 @@ namespace UWUVCI_AIO_WPF
         }
         private static string getDownloadLink(string toolname, bool tool)
         {
-            // Fail closed: runtime acquisition must resolve only from the pinned
-            // manifest. No tool currently has an approved immutable URL, so no
-            // download link is returned; this blocks the legacy mutable path.
-            return null;
+            if (tool)
+            {
+                // Tool acquisition stays fail-closed: resolve only from the pinned manifest (M1).
+                return null;
+            }
+
+            try
+            {
+                WebRequest request = WebRequest.Create("https://uwuvciapi.azurewebsites.net/GetVcbLink?vcb=" + toolname);
+                var response = request.GetResponse();
+                using (Stream dataStream = response.GetResponseStream())
+                {
+                    StreamReader reader = new StreamReader(dataStream);
+                    string responseFromServer = reader.ReadToEnd();
+                    return responseFromServer;
+                }
+            }
+            catch (Exception)
+            {
+                return null;
+            }
         }
         public void InjcttoolCheck()
         {
