@@ -392,6 +392,16 @@ namespace UWUVCI.Application
             return $"-enc -homebrew {extra}{pass}-iso game.iso";
         }
 
+        public static string BuildWitCopyArgs(string tempBase, string gameIso)
+        {
+            return $"copy \"{tempBase}\" --DEST \"{gameIso}\" -ovv --links --iso";
+        }
+
+        public static string BuildWitExtractArgs(string gameIso, string tiktmdDir)
+        {
+            return $"extract \"{gameIso}\" --psel data --files +tmd.bin --files +ticket.bin --DEST \"{tiktmdDir}\" -vv1";
+        }
+
         private static void ReadFully(Stream stream, byte[] buffer)
         {
             int offset = 0;

@@ -442,7 +442,7 @@ namespace UWUVCI_AIO_WPF
                         wit.StartInfo.WindowStyle = ProcessWindowStyle.Hidden;
 
                     wit.StartInfo.FileName = Path.Combine(toolsPath, "wit.exe");
-                    wit.StartInfo.Arguments = $"copy \"{Path.Combine(tempPath, "TempBase")}\" --DEST \"{Path.Combine(tempPath, "game.iso")}\" -ovv --links --iso";
+                    wit.StartInfo.Arguments = UWUVCI.Application.InjectionOperations.BuildWitCopyArgs(Path.Combine(tempPath, "TempBase"), Path.Combine(tempPath, "game.iso"));
                     wit.Start();
                     wit.WaitForExit();
                 }
@@ -463,15 +463,15 @@ namespace UWUVCI_AIO_WPF
                     extract.StartInfo.WindowStyle = ProcessWindowStyle.Hidden;
 
                 extract.StartInfo.FileName = Path.Combine(toolsPath, "wit.exe");
-                extract.StartInfo.Arguments = $"extract \"{Path.Combine(tempPath, "game.iso")}\" --psel data --files +tmd.bin --files +ticket.bin --DEST \"{Path.Combine(tempPath, "TIKTMD")}\" -vv1";
+                extract.StartInfo.Arguments = UWUVCI.Application.InjectionOperations.BuildWitExtractArgs(Path.Combine(tempPath, "game.iso"), Path.Combine(tempPath, "TIKTMD"));
                 extract.Start();
                 extract.WaitForExit();
             }
             else
             {
                 string[] args = {
-                    $"copy \"{Path.Combine(tempPath, "TempBase")}\" --DEST \"{Path.Combine(tempPath, "game.iso")}\" -ovv --links --iso",
-                    $"extract \"{Path.Combine(tempPath, "game.iso")}\" --psel data --files +tmd.bin --files +ticket.bin --DEST \"{Path.Combine(tempPath, "TIKTMD")}\" -vv1"
+                    UWUVCI.Application.InjectionOperations.BuildWitCopyArgs(Path.Combine(tempPath, "TempBase"), Path.Combine(tempPath, "game.iso")),
+                    UWUVCI.Application.InjectionOperations.BuildWitExtractArgs(Path.Combine(tempPath, "game.iso"), Path.Combine(tempPath, "TIKTMD"))
                 };
 
                 foreach (var arg in args)
