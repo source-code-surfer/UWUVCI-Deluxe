@@ -7,6 +7,7 @@
   </Folder>
   <Project Path="ToolInvocationCapture/ToolInvocationCapture.csproj" />
   <Project Path="UWUVCI.Application/UWUVCI.Application.csproj" />
+  <Project Path="UWUVCI.Cli/UWUVCI.Cli.csproj" />
   <Project Path="UWUVCI.Core/UWUVCI.Core.csproj" />
   <Project Path="UWUVCI.Download/UWUVCI.Download.csproj" />
   <Project Path="UWUVCI.Parity/UWUVCI.Parity.csproj" />
