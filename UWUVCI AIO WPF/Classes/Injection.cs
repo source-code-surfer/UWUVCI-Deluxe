@@ -778,17 +778,20 @@ namespace UWUVCI_AIO_WPF
             {
                 mvvm.msg = "Patching ROM (Force CC)...";
                 Console.WriteLine("Patching the ROM to force Classic Controller input");
-                using Process tik = new Process();
-                tik.StartInfo.FileName = Path.Combine(toolsPath, "GetExtTypePatcher.exe");
-                tik.StartInfo.Arguments = $"\"{Path.Combine(tempPath, "TEMP", "DATA", "sys", "main.dol")}\" -nc";
-                tik.StartInfo.UseShellExecute = false;
-                tik.StartInfo.CreateNoWindow = true;
-                tik.StartInfo.RedirectStandardOutput = true;
-                tik.StartInfo.RedirectStandardInput = true;
-                tik.Start();
-                Thread.Sleep(2000);
-                tik.StandardInput.WriteLine();
-                tik.WaitForExit();
+
+                var tikSteps = new System.Collections.Generic.List<UWUVCI.Application.Ports.InteractiveStep>
+                {
+                    new UWUVCI.Application.Ports.InteractiveStep { Input = string.Empty, SettleMs = 2000 }
+                };
+
+                Context.InteractiveToolRunner.Run(new UWUVCI.Application.Ports.ToolInvocation
+                {
+                    ToolId = "tool-getexttypepatcher",
+                    Executable = Path.Combine(toolsPath, "GetExtTypePatcher.exe"),
+                    Arguments = new[] { "\"" + Path.Combine(tempPath, "TEMP", "DATA", "sys", "main.dol") + "\"", "-nc" },
+                    WorkingDirectory = Directory.GetCurrentDirectory()
+                }, tikSteps, int.MaxValue);
+
                 mvm.Progress = 35;
             }
 
