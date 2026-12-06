@@ -55,3 +55,9 @@ Cross-cutting couplings to resolve in the cut:
 - The cross-platform UI (M5).
 - `psb`/MArchive (blocked on per-title archive seed).
 - Interactive GUI tools (`INICreator`, `NintendontConfig`) — architectural cleanup, separate.
+
+## Progress (2026-12-06)
+- Cut 1 DONE (24173ed): IXmlConfigStore port + adapter + InjectionContext wiring.
+- Cut 3 (in progress): extracted `WriteMetaReservedFlag2`, `BuildNfs2Iso2NfsArgs`, `BuildWitCopyArgs`, `BuildWitExtractArgs` into `InjectionOperations` and wired `SharedWitAndNFS2ISO2NFS` (8bc75bc, 4695c1f).
+- Cut 4 DONE (7d4b562): extracted `BuildWstrtPatchArgs`; the DOL/GCT logic was already in Core (`Dol`, `GctCode`).
+- REMAINING: the WPF-coupled `Process`/`IsNativeWindows`/`MacLinuxHelper`/`ProcessWindowStyle` and dual `mvm`/`mvvm` collapse for `SharedWitAndNFS2ISO2NFS` tail + `WiiForwarder`/`WiiHomebrew` (cut 5) + `WII`/`GC`/`Zesty_GC` with interactive stdin tools (cut 6). These are Windows-CI-verifiable only (WPF won't build on macOS).
