@@ -12,10 +12,10 @@
     },
     {
       "id": "tool-png2tga",
-      "license": "permissive (MIT/Apache-2.0) \u2014 managed reimplementation",
-      "redistribution": "allowed",
+      "license": "unresolved (external exe); managed reimplementation exists",
+      "redistribution": "blocked",
       "evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "notes": "managed reimplementation in UWUVCI.Core; SkiaSharp (MIT) + NLayer (MIT) + clean-room TGA/WAV"
+      "notes": "external exe unresolved; managed reimplementation in UWUVCI.Core (DOC-TOO-0007)"
     },
     {
       "id": "tool-psb",
@@ -33,10 +33,10 @@
     },
     {
       "id": "tool-tga-verify",
-      "license": "permissive (MIT/Apache-2.0) \u2014 managed reimplementation",
-      "redistribution": "allowed",
+      "license": "unresolved (external exe); managed reimplementation exists",
+      "redistribution": "blocked",
       "evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "notes": "managed reimplementation in UWUVCI.Core; SkiaSharp (MIT) + NLayer (MIT) + clean-room TGA/WAV"
+      "notes": "external exe unresolved; managed reimplementation in UWUVCI.Core (DOC-TOO-0007)"
     },
     {
       "id": "tool-wiiurpxtool",
@@ -166,10 +166,10 @@
     },
     {
       "id": "tool-tga2png",
-      "license": "permissive (MIT/Apache-2.0) \u2014 managed reimplementation",
-      "redistribution": "allowed",
+      "license": "unresolved (external exe); managed reimplementation exists",
+      "redistribution": "blocked",
       "evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "notes": "managed reimplementation in UWUVCI.Core; SkiaSharp (MIT) + NLayer (MIT) + clean-room TGA/WAV"
+      "notes": "external exe unresolved; managed reimplementation in UWUVCI.Core (DOC-TOO-0007)"
     },
     {
       "id": "data-icon-tex-tga",
@@ -222,24 +222,24 @@
     },
     {
       "id": "tool-sox",
-      "license": "permissive (MIT/Apache-2.0) \u2014 managed reimplementation",
-      "redistribution": "allowed",
+      "license": "unresolved (external exe); managed reimplementation exists",
+      "redistribution": "blocked",
       "evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "notes": "managed reimplementation in UWUVCI.Core; SkiaSharp (MIT) + NLayer (MIT) + clean-room TGA/WAV"
+      "notes": "external exe unresolved; managed reimplementation in UWUVCI.Core (DOC-TOO-0007)"
     },
     {
       "id": "tool-jpg2tga",
-      "license": "permissive (MIT/Apache-2.0) \u2014 managed reimplementation",
-      "redistribution": "allowed",
+      "license": "unresolved (external exe); managed reimplementation exists",
+      "redistribution": "blocked",
       "evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "notes": "managed reimplementation in UWUVCI.Core; SkiaSharp (MIT) + NLayer (MIT) + clean-room TGA/WAV"
+      "notes": "external exe unresolved; managed reimplementation in UWUVCI.Core (DOC-TOO-0007)"
     },
     {
       "id": "tool-bmp2tga",
-      "license": "permissive (MIT/Apache-2.0) \u2014 managed reimplementation",
-      "redistribution": "allowed",
+      "license": "unresolved (external exe); managed reimplementation exists",
+      "redistribution": "blocked",
       "evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "notes": "managed reimplementation in UWUVCI.Core; SkiaSharp (MIT) + NLayer (MIT) + clean-room TGA/WAV"
+      "notes": "external exe unresolved; managed reimplementation in UWUVCI.Core (DOC-TOO-0007)"
     },
     {
       "id": "tool-converttonkit",

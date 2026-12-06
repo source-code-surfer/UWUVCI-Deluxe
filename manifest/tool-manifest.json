@@ -28,10 +28,7 @@
       "filename": "png2tga.exe",
       "exact_version": null,
       "platforms": [
-        "win32",
-        "osx-arm64",
-        "osx-x64",
-        "linux-x64"
+        "win32"
       ],
       "architecture": [
         "x86"
@@ -39,13 +36,13 @@
       "canonical_upstream": null,
       "immutable_url": null,
       "sha256": null,
-      "license": "permissive (MIT/Apache-2.0: SkiaSharp MIT, NLayer MIT, clean-room TGA/WAV code)",
+      "license": "external exe: unresolved; managed reimpl: MIT (SkiaSharp/NLayer) + clean-room",
       "license_evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": "managed reimplementation (UWUVCI.Core)"
+      "blocked": true,
+      "blocked_reason": "managed reimplementation in UWUVCI.Core (DOC-TOO-0007); external exe has no pinned source/digest"
     },
     {
       "id": "tool-psb",
@@ -94,10 +91,7 @@
       "filename": "tga_verify.exe",
       "exact_version": null,
       "platforms": [
-        "win32",
-        "osx-arm64",
-        "osx-x64",
-        "linux-x64"
+        "win32"
       ],
       "architecture": [
         "x86"
@@ -105,13 +99,13 @@
       "canonical_upstream": null,
       "immutable_url": null,
       "sha256": null,
-      "license": "permissive (MIT/Apache-2.0: SkiaSharp MIT, NLayer MIT, clean-room TGA/WAV code)",
+      "license": "external exe: unresolved; managed reimpl: MIT (SkiaSharp/NLayer) + clean-room",
       "license_evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": "managed reimplementation (UWUVCI.Core)"
+      "blocked": true,
+      "blocked_reason": "managed reimplementation in UWUVCI.Core (DOC-TOO-0007); external exe has no pinned source/digest"
     },
     {
       "id": "tool-wiiurpxtool",
@@ -508,10 +502,7 @@
       "filename": "tga2png.exe",
       "exact_version": null,
       "platforms": [
-        "win32",
-        "osx-arm64",
-        "osx-x64",
-        "linux-x64"
+        "win32"
       ],
       "architecture": [
         "x86"
@@ -519,13 +510,13 @@
       "canonical_upstream": null,
       "immutable_url": null,
       "sha256": null,
-      "license": "permissive (MIT/Apache-2.0: SkiaSharp MIT, NLayer MIT, clean-room TGA/WAV code)",
+      "license": "external exe: unresolved; managed reimpl: MIT (SkiaSharp/NLayer) + clean-room",
       "license_evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": "managed reimplementation (UWUVCI.Core)"
+      "blocked": true,
+      "blocked_reason": "managed reimplementation in UWUVCI.Core (DOC-TOO-0007); external exe has no pinned source/digest"
     },
     {
       "id": "data-icon-tex-tga",
@@ -679,10 +670,7 @@
       "filename": "sox.exe",
       "exact_version": null,
       "platforms": [
-        "win32",
-        "osx-arm64",
-        "osx-x64",
-        "linux-x64"
+        "win32"
       ],
       "architecture": [
         "x86"
@@ -690,23 +678,20 @@
       "canonical_upstream": null,
       "immutable_url": null,
       "sha256": null,
-      "license": "permissive (MIT/Apache-2.0: SkiaSharp MIT, NLayer MIT, clean-room TGA/WAV code)",
+      "license": "external exe: unresolved; managed reimpl: MIT (SkiaSharp/NLayer) + clean-room",
       "license_evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": "managed reimplementation (UWUVCI.Core)"
+      "blocked": true,
+      "blocked_reason": "managed reimplementation in UWUVCI.Core (DOC-TOO-0007); external exe has no pinned source/digest"
     },
     {
       "id": "tool-jpg2tga",
       "filename": "jpg2tga.exe",
       "exact_version": null,
       "platforms": [
-        "win32",
-        "osx-arm64",
-        "osx-x64",
-        "linux-x64"
+        "win32"
       ],
       "architecture": [
         "x86"
@@ -714,23 +699,20 @@
       "canonical_upstream": null,
       "immutable_url": null,
       "sha256": null,
-      "license": "permissive (MIT/Apache-2.0: SkiaSharp MIT, NLayer MIT, clean-room TGA/WAV code)",
+      "license": "external exe: unresolved; managed reimpl: MIT (SkiaSharp/NLayer) + clean-room",
       "license_evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": "managed reimplementation (UWUVCI.Core)"
+      "blocked": true,
+      "blocked_reason": "managed reimplementation in UWUVCI.Core (DOC-TOO-0007); external exe has no pinned source/digest"
     },
     {
       "id": "tool-bmp2tga",
       "filename": "bmp2tga.exe",
       "exact_version": null,
       "platforms": [
-        "win32",
-        "osx-arm64",
-        "osx-x64",
-        "linux-x64"
+        "win32"
       ],
       "architecture": [
         "x86"
@@ -738,13 +720,13 @@
       "canonical_upstream": null,
       "immutable_url": null,
       "sha256": null,
-      "license": "permissive (MIT/Apache-2.0: SkiaSharp MIT, NLayer MIT, clean-room TGA/WAV code)",
+      "license": "external exe: unresolved; managed reimpl: MIT (SkiaSharp/NLayer) + clean-room",
       "license_evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": "managed reimplementation (UWUVCI.Core)"
+      "blocked": true,
+      "blocked_reason": "managed reimplementation in UWUVCI.Core (DOC-TOO-0007); external exe has no pinned source/digest"
     },
     {
       "id": "tool-converttonkit",

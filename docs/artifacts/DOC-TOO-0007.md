@@ -10,6 +10,8 @@
 
 Tier 2 of `PLN-COR-0002` — the shared image/audio converters used across workflows. Resolved by **managed reimplementation**, not by porting the Windows `.exe`s.
 
+**Manifest state:** the reimplemented logic lives in `UWUVCI.Core` (usable cross-platform), but the *external* `.exe`s themselves remain `blocked` in the manifest (no pinned source/digest/license) — matching how the Tier-1 reimplementations (`retroinject`, `changeaspectratio`) are modeled. "Resolved" here means the *workflow* no longer needs the external binary; it does not claim a downloadable artifact exists.
+
 ## Tools resolved
 
 | Tool | Managed equivalent | Dependency |
