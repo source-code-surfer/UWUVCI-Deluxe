@@ -402,6 +402,15 @@ namespace UWUVCI.Application
             return $"extract \"{gameIso}\" --psel data --files +tmd.bin --files +ticket.bin --DEST \"{tiktmdDir}\" -vv1";
         }
 
+        public static string BuildWstrtPatchArgs(string mainDolPath, System.Collections.Generic.IEnumerable<string> gctFiles)
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.Append($"patch \"{mainDolPath}\"");
+            foreach (var gctFile in gctFiles)
+                sb.Append($" --add-section \"{gctFile}\"");
+            return sb.ToString();
+        }
+
         private static void ReadFully(Stream stream, byte[] buffer)
         {
             int offset = 0;

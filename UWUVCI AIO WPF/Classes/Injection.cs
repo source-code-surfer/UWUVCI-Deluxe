@@ -599,12 +599,7 @@ namespace UWUVCI_AIO_WPF
 
             if (consoleName == "Wii")
             {
-                var stringBuilder = new StringBuilder();
-
-                foreach (var gctFile in convertedGctFiles)
-                    stringBuilder.Append($" --add-section \"{gctFile}\"");
-
-                var witArgs = $"patch \"{mainDolPath}\"" + stringBuilder.ToString();
+                var witArgs = UWUVCI.Application.InjectionOperations.BuildWstrtPatchArgs(mainDolPath, convertedGctFiles);
 
                 if (IsNativeWindows)
                 {
