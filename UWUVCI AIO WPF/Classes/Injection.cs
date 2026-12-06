@@ -795,34 +795,26 @@ namespace UWUVCI_AIO_WPF
             if (mvm.Patch)
             {
                 mvm.msg = "Video Patching ROM...";
-                using Process vmc = new Process();
 
-                File.Copy(Path.Combine(toolsPath, "wii-vmc.exe"), Path.Combine(tempPath, "TEMP", "DATA", "sys", "wii-vmc.exe"));
-                Directory.SetCurrentDirectory(Path.Combine(tempPath, "TEMP", "DATA", "sys"));
+                string sysDir = Path.Combine(tempPath, "TEMP", "DATA", "sys");
+                File.Copy(Path.Combine(toolsPath, "wii-vmc.exe"), Path.Combine(sysDir, "wii-vmc.exe"));
 
-                vmc.StartInfo.FileName = "wii-vmc.exe";
-                vmc.StartInfo.Arguments = "main.dol";
-                vmc.StartInfo.UseShellExecute = false;
-                vmc.StartInfo.CreateNoWindow = true;
-                vmc.StartInfo.RedirectStandardOutput = true;
-                vmc.StartInfo.RedirectStandardInput = true;
+                var steps = new System.Collections.Generic.List<UWUVCI.Application.Ports.InteractiveStep>
+                {
+                    new UWUVCI.Application.Ports.InteractiveStep { Input = "a", SettleMs = 1000 },
+                    new UWUVCI.Application.Ports.InteractiveStep { Input = mvm.toPal ? "1" : "2", SettleMs = 2000 },
+                    new UWUVCI.Application.Ports.InteractiveStep { Input = string.Empty, SettleMs = 2000 }
+                };
 
-                vmc.Start();
-                Thread.Sleep(1000);
-                vmc.StandardInput.WriteLine("a");
-                Thread.Sleep(2000);
+                Context.InteractiveToolRunner.Run(new UWUVCI.Application.Ports.ToolInvocation
+                {
+                    ToolId = "tool-wii-vmc",
+                    Executable = "wii-vmc.exe",
+                    Arguments = new[] { "main.dol" },
+                    WorkingDirectory = sysDir
+                }, steps, int.MaxValue);
 
-                if (mvm.toPal)
-                    vmc.StandardInput.WriteLine("1");
-                else
-                    vmc.StandardInput.WriteLine("2");
-
-                Thread.Sleep(2000);
-                vmc.StandardInput.WriteLine();
-                vmc.WaitForExit();
-                File.Delete("wii-vmc.exe");
-
-                Directory.SetCurrentDirectory(savedir);
+                File.Delete(Path.Combine(sysDir, "wii-vmc.exe"));
                 mvm.Progress = 40;
             }
 
