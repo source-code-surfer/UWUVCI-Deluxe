@@ -156,6 +156,33 @@ implement the MSeedGenerator feed + its fold into the field string
 caller to see the raw input. The EU WUP gives a second
 (title, ciphertext) pair for validation.
 
+## Seed hunt round 4 (2026-12-10): last step attempted, still unresolved
+
+Attempted the final mile and it did not close:
+
+- The reference tool never changed: inject_gba_C master + tags v1.0/v1.1/
+  v1.2 all use the same hardcoded 80-byte outer key + `mdf\0` wrapper —
+  the captured WUPs are NOT that (not mdf-headed, hardcoded key misses).
+- The engine ctor (`0x20178b4`) receives the field as r4; its callers
+  form an indirect chain (factory `0x2022f40` -> no direct bl callers),
+  so the field's ultimate source needs a real call-graph tool, not
+  more linear disassembly.
+- Sweeps (all miss): field candidates from app.xml/cos.xml (title_id,
+  os_version, group_id, sdk, version, title_version, argstr) x
+  basenames (alldata.psb.m, m2engage.rpx, m2engage, ...) x separators —
+  checked against the first keystream u32 under the assumption that the
+  psb body at +8 is zero (assumption itself unproven).
+
+Definitive next options (pick one when the work resumes):
+1. Ghidra headless on the rpx (mac) to build the indirect call graph and
+   find the ctor's r4 source in one pass.
+2. Implement the MSeedGenerator feed + accessor from the disassembly and
+   hypothesis-test its output format as the field (tid -> hex string?)
+   against the US+EU ciphertexts.
+3. Recover the keystream empirically via the untemper attack on the MT
+   outputs IF a known-plaintext stretch of the decoded psb can be pinned
+   (needs one fixed plaintext anchor beyond byte 8).
+
 ## Implementation order
 
 1. `MdfCodec` — decompress/compress + XOR obfuscation + MT19937 key (no external crypto deps; SHA/`System.Security.Cryptography.MD5` + own MT19937).
