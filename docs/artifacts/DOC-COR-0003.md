@@ -80,6 +80,43 @@ Next exact steps:
 3. With the exact scheme + basename from (1), brute the remaining unknowns
    (basename case/extension variants) against the outer psb bytes.
 
+## Seed hunt round 2 (2026-12-10, WUP Minish Cap USA rpx)
+
+Traced the MSeedGenerator machinery and the decrypt loop:
+
+- **The outer decode is a plain MT19937 XOR stream**, not MD5-based: the
+  decrypt loop at `0x2294080` XORs data with MT u32s, low byte first
+  (`srw r0,r10,(i&3)<<3; stbx`), fetched via `0x22f74e0` — a classic
+  MT19937 twist+temper with the `mag01` table at `0x10032358`
+  (`[0][0x9908b0df]`). NO MD5/SHA constants exist anywhere in the rpx.
+- `MSeedGenerator` = the seed source: vtable at `0x1003236c`, a feed
+  method at `0x22f799c` (xor of four u16 state words, rotated by a bit
+  counter, mixed into a 1248-u16 entropy table) and a counter-multiply
+  accessor at `0x22f78e4`. Its fetch/temper is MT19937 (`0x22f74e0`).
+- The fixed-seed singleton (`MX8wgGEJ2+M47` string @ `.bss 0x104e84dc`,
+  keyLength 80 @ `.data 0x10041fec`, set by `0x2000608`/`0x2295d94` via
+  `0x228fae8`) is the INNER `.m` crypto config — matches MdfCodec.
+- The decrypt loop is called through a function pointer (no direct `bl`),
+  so the engine object's constructor/static init owns the call; the
+  object is assembled around `0x200db70`.
+- Brute-forced 42 candidate MT seeds (WUP custom tid 000500023f20de2e,
+  its halves BE/LE, GBA base tids, game codes BZME/BZMP/..., small ints,
+  self-keying from the first 4/8 cipher bytes) against an assumed `PSB\0`
+  plaintext head — no match. The outer may skip the first 8 bytes like
+  the inner codec does ("XOR bytes 8..end"), which would invalidate the
+  assumed-head brute.
+
+Next exact steps (round 3):
+1. Locate the engine object's constructor and its static init: trace
+   `0x200db70`'s caller; find the code that calls the feed method
+   `0x22f799c` (vtable slot) and identify its input buffer (title id
+   bytes? file bytes?).
+2. Re-run the seed brute WITHOUT the `PSB\0` head assumption: recover the
+   keystream from a known-plaintext region of the outer psb instead
+   (e.g. after finding any fixed plaintext bytes in the archive header),
+   or instrument the Windows box with the rpx under a PPC emulator
+   (qemu-ppc + GDB) to dump the seeded state directly.
+
 ## Implementation order
 
 1. `MdfCodec` — decompress/compress + XOR obfuscation + MT19937 key (no external crypto deps; SHA/`System.Security.Cryptography.MD5` + own MT19937).
