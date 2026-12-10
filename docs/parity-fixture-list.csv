@@ -1,0 +1,41 @@
+console,base_class,game_name,game_region,base_name,base_region,status,notes
+NDS,typical,New Super Mario Bros.,JP,New Super Mario Bros.,JP,todo,
+NDS,typical,New Super Mario Bros.,US,New Super Mario Bros.,US,captured-wup,"rom+wup .parity-shared/nds; base CONFIRMED NSMB US 0005000010195a00 (manual match, header-touch only)"
+NDS,typical,New Super Mario Bros.,EU,New Super Mario Bros.,EU,captured-wup,"rom+wup .parity-shared/nds; base CONFIRMED NSMB EU 0005000010195b00 (manual match, header-touch only)"
+NDS,edge-single-region,Mario Slam Basketball,EU,Mario Slam Basketball,EU,captured-wup,"rom+wup .parity-shared/nds; base is a US NDS base, NOT Mario Slam EU; NSMB US 10195a00 or WarioWare US 101a1f00 - resolve at parity rebuild"
+NDS,edge,WarioWare: Touched!,US,WarioWare: Touched!,US,captured-wup,"rom+wup .parity-shared/nds; base CONFIRMED WarioWare US 00050000101a1f00 (manual match, header-touch only)"
+N64,typical,Super Mario 64,JP,Super Mario 64,JP,todo,
+N64,typical,Super Mario 64,US,Super Mario 64,US,todo,
+N64,edge-larger-rom,Donkey Kong 64,JP,Donkey Kong 64,JP,todo,
+N64,edge-larger-rom,Donkey Kong 64,US,Donkey Kong 64,US,todo,
+GBA,typical,The Legend of Zelda: The Minish Cap,JP,The Legend of Zelda: The Minish Cap,JP,todo,
+GBA,typical,The Legend of Zelda: The Minish Cap,US,The Legend of Zelda: The Minish Cap,US,captured-wup,"rom .parity-shared/gba/rom; wup .parity-shared/gba/verified-wup; rom sha256=bedc74df62755f705398273de8ed3bc59be610cf55760d0b9aa277f1f5035e73; base 000500001015e400 (Minish Cap US VC, by elimination)"
+GBA,typical,The Legend of Zelda: The Minish Cap,EU,The Legend of Zelda: The Minish Cap,EU,captured-wup,"rom .parity-shared/gba/rom; wup .parity-shared/gba/verified-wup; rom sha256=c84645731952b7677f514ae222683504066334ab2af904e64a8a84ffc1af46c6; base 000500001015e500 (Minish Cap EU VC, same-game pairing)"
+GBA,edge-rtc,Rockman EXE 4.5 Real Operation,JP,Rockman EXE 4.5 Real Operation,JP,captured-rom,rom .parity-shared/gba/rom; rom sha256=588a77da006fb0dca0c8addbcc316d7bd4b1c3a42db24750bcfe17b170ac5ef8
+GBA,edge-rtc,RTC-having GBA title,US,Mario & Luigi: Superstar Saga,US,todo,
+NES,typical,Metroid,JP,Metroid,JP,todo,
+NES,typical,Metroid,US,Metroid,US,todo,
+NES,typical,Metroid,EU,Metroid,EU,todo,
+NES,edge-special-mapper,Metal Slader Glory,JP,Metal Slader Glory,JP,todo,
+NES,edge-jpn-only,MOTHER,JP,MOTHER,JP,todo,
+SNES,typical,Super Mario World,JP,Super Mario World,JP,todo,
+SNES,typical,Super Mario World,US,Super Mario World,US,todo,
+SNES,typical,Super Mario World,EU,Super Mario World,EU,todo,
+SNES,edge,Kirby's Dream Land 3,US,Kirby's Dream Land 3,US,captured-wup,"rom+wup .parity-shared/snes; user captured USA instead of plan's JP; base CONFIRMED DKC US 0005000010109500 (cos.xml WUP-JACE; manual byte-identical)"
+SNES,edge,Super Punch-Out!!,US,Super Punch-Out!!,US,captured-wup,"rom+wup .parity-shared/snes; base CONFIRMED DKC US 0005000010109500 (cos.xml WUP-JACE; manual byte-identical)"
+SNES,edge,Super Punch-Out!!,EU,Super Punch-Out!!,EU,captured-wup,"rom+wup .parity-shared/snes; base CONFIRMED DKC EU 0005000010109600 (cos.xml WUP-JACP; manual byte-identical)"
+SNES,edge,Super Punch-Out!!,JP,Super Punch-Out!!,JP,captured-rom,rom only .parity-shared/snes/rom
+TG16,typical,R-TYPE,JP,R-TYPE,JP,captured-wup,"rom+wup .parity-shared/tg16; base CONFIRMED BOMBERMAN '94 JP 000500001015c900 (manual byte-identical)"
+TG16,typical,R-TYPE,US,R-TYPE,US,captured-wup,"rom+wup .parity-shared/tg16; base CONFIRMED BOMBERMAN '94 US 0005000010166d00 (manual byte-identical)"
+TG16,edge-cd,TurboGrafx-CD image,US,LORDS OF THUNDER,US,todo,
+TG16,edge-cd,PC Engine CD image,JP,LORDS OF THUNDER,JP,todo,
+MSX,typical,Nemesis,JP,NEMESIS3 THE EVE OF DESTRUCTION,JP,todo,
+MSX,edge-msx2,Goemon,JP,Goemon,JP,todo,
+MSX,typical,Castlevania,JP,Castlevania,JP,todo,
+WII,typical,Rhythm Heaven Fever,JP,Rhythm Heaven Fever,JP,todo,
+WII,typical,Rhythm Heaven Fever,US,Rhythm Heaven Fever,US,todo,
+WII,typical,Rhythm Heaven Fever,EU,Rhythm Heaven Fever,EU,todo,
+WII,edge-larger,Xenoblade Chronicles,JP,Xenoblade Chronicles,JP,todo,
+WII,edge-larger,Xenoblade Chronicles,US,Xenoblade Chronicles,US,todo,
+GCN,single-disc,single-disc GC ISO,US,Wii base list + Nintendont,US,todo,
+GCN,two-disc,two-disc GC game,US,Wii base list + Nintendont,US,todo,
