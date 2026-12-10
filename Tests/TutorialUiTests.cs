@@ -15,6 +15,8 @@ using UWUVCI_AIO_WPF.UI.Windows;
 
 namespace UWUVCI.RegressionTests
 {
+    using Application = System.Windows.Application;
+
     internal static partial class Program
     {
         private static void RunTutorialUiTests()

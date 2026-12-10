@@ -315,14 +315,17 @@ namespace UWUVCI.RegressionTests
             var viewModel = (MainViewModel)FormatterServices.GetUninitializedObject(typeof(MainViewModel));
             viewModel.Brightness = brightness;
             viewModel.PixelArtUpscaler = pixelArt;
-            typeof(Injection).GetField("mvvm", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, viewModel);
+            var service = (InjectionService)FormatterServices.GetUninitializedObject(typeof(InjectionService));
+            typeof(InjectionService).GetField("mvvm", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(service, viewModel);
+            typeof(InjectionService).GetField("baseRomPath", BindingFlags.NonPublic | BindingFlags.Instance)
+                .SetValue(service, Path.Combine(artifacts, "bin", "temp", "baserom"));
             string path = Path.Combine(artifacts, "bin", "temp", "baserom", "content", "0010", "configuration_cafe.json");
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             var before = JObject.Parse("{\"configuration\":{\"3DRendering\":{\"RenderScale\":1,\"Other3D\":true}," +
                 "\"Display\":{\"Brightness\":80,\"PixelArtUpscaler\":0,\"Keep\":\"original\"}},\"Untouched\":[1,2,3]}");
             File.WriteAllText(path, before.ToString());
-            typeof(Injection).GetMethod("UpdateConfigurationCafeJson", BindingFlags.NonPublic | BindingFlags.Static)
-                .Invoke(null, null);
+            typeof(InjectionService).GetMethod("UpdateConfigurationCafeJson", BindingFlags.NonPublic | BindingFlags.Instance)
+                .Invoke(service, null);
             var after = JObject.Parse(File.ReadAllText(path));
             Check(JToken.DeepEquals(before["configuration"]["3DRendering"], after["configuration"]["3DRendering"]),
                 "NDS display changes modified rendering settings.");
