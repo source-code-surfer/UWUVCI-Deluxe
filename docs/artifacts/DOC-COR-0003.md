@@ -46,6 +46,40 @@ Empirically verified against the downloaded GBA VC base (Mario & Luigi, `0005000
 
 Consequences: the inner MDF codec (MT19937 + `MX8wgGEJ2+M47` + filename, round-trip tested) is correct for subfiles; the outer archive and therefore the PSB parser/ROM-inject are gated on recovering the per-title seed. That seed is a title-specific secret, not a format constant — a separate reverse-engineering task.
 
+## Seed hunt progress (2026-12-10)
+
+Re-analyzed the captured GBA WUP (`[WUP][GBA] Minish Cap USA`) `code/m2engage.rpx`
+(ELF32 BE PPC, e_machine 0xCAFE; sections zlib-deflated with a BE u32
+uncompressed-size prefix; .text 3623792 B, .rodata 259008 B @ 0x10000000,
+.data 162056 B @ 0x1003f400). It is GCC C++ **with RTTI and export names
+intact** — full class names are recoverable.
+
+Facts found:
+- The fixed seed `MX8wgGEJ2+M47` and the filenames `alldata.bin` +
+  `alldata.psb.m` sit in a .rodata table at `0x10000000`/`0x10000010`/
+  `0x10000020`.
+- Init code at `0x02000608`/`0x0200064C` seeds a SINGLETON crypto object
+  (`.bss` @ `0x104e84dc`) with that seed and keyLength `0x50` (80) via
+  `0x228fae8`/`0x2295d94` (keyLength stored in `.data` @ `0x10041fec`).
+- The class name is `MSeedGenerator` (RTTI name @ `0x1003238c`, typeinfo @
+  `0x1003239c`) — NOT "NX Seed Finder". It is referenced via static-instance
+  slots in .rodata; no direct .text xrefs found yet via lis/ori immediates
+  or RELA resolution, so its methods and input are still unknown.
+- The psb object model is scripted through Sqrat/SQPSBObject classes
+  (Squirrel bindings) — matches the M2 PSB toolchain.
+- Retried the fixed-seed MdfCodec decode on the outer `alldata.psb.m` with
+  basenames `alldata.psb.m`/`alldata.psb`/`alldata`/`psb.m` — all fail
+  (consistent with the blocker).
+
+Next exact steps:
+1. Disassemble `0x228fae8` (seed setter) and `0x231d460` (the psb
+   open/decode helper called from `0x02007b8`) to learn the exact outer
+   crypto transform and which basename string it feeds in.
+2. Resolve the `MSeedGenerator` vtable slots from the rodata RELA entries
+   (r_offset within `0x10032384..0x10032480`) to find its ctor/methods.
+3. With the exact scheme + basename from (1), brute the remaining unknowns
+   (basename case/extension variants) against the outer psb bytes.
+
 ## Implementation order
 
 1. `MdfCodec` — decompress/compress + XOR obfuscation + MT19937 key (no external crypto deps; SHA/`System.Security.Cryptography.MD5` + own MT19937).
