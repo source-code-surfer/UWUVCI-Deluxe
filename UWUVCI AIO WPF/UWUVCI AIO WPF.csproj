@@ -77,6 +77,7 @@
 
   <ItemGroup>
     <Compile Remove="Classes\Dol.cs" />
+    <Compile Remove="Classes\DeflickerDitheringRemover.cs" />
     <Compile Remove="Classes\N64FrameLayoutPatcher.cs" />
     <Compile Remove="Helpers\Logger.cs" />
     <Compile Remove="Models\DolSection.cs" />
@@ -84,6 +85,12 @@
     <Compile Remove="Models\JsonAppSettings.cs" />
     <Compile Remove="Models\TutorialContent.cs" />
     <Compile Remove="Models\TutorialSession.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="uwuvci_installer_creator\app\Readme.txt" Link="Readme.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="GameBaseClassLibrary.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="WiiUDownloaderLibrary.dll" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

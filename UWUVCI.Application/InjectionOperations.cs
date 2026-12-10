@@ -437,6 +437,448 @@ namespace UWUVCI.Application
             ctx.ProgressReporter.ReportProgress(80);
         }
 
+        public static void WII(InjectionContext ctx, string romPath, string baseRomPath, string toolsPath, string tempPath,
+            bool nkitFlag, bool regionfrii, bool regionfriius, bool regionfriijp,
+            bool dontTrim, int index, bool lr, bool patch, bool toPal,
+            bool removeDeflicker, bool removeDithering, bool halfVFilter,
+            string gctPath)
+        {
+            var fs = ctx.FileSystem;
+            var witArgs = "";
+            var dolPatch = removeDeflicker || removeDithering || halfVFilter;
+
+            if (Path.GetExtension(romPath).Contains("iso"))
+            {
+                ctx.ProgressReporter.ReportMessage("Copying ROM...");
+                fs.Copy(romPath, Path.Combine(tempPath, "pre.iso"), true);
+                ctx.ProgressReporter.ReportProgress(15);
+            }
+            else if (nkitFlag || romPath.Contains("nkit") || Path.GetExtension(romPath).Contains("wbfs"))
+            {
+                witArgs = $"copy --source \"{romPath}\" --dest \"{Path.Combine(tempPath, "pre.iso")}\" -I";
+                if (nkitFlag || romPath.Contains("nkit"))
+                    ctx.ProgressReporter.ReportMessage("Converting NKIT to ISO");
+                else
+                    ctx.ProgressReporter.ReportMessage("Converting WBFS to ISO...");
+
+                RunWit(ctx, toolsPath, witArgs);
+
+                if (!Path.GetExtension(romPath).Contains("wbfs"))
+                    if (!fs.FileExists(Path.Combine(toolsPath, "pre.iso")))
+                        throw new Exception("nkit");
+
+                ctx.ProgressReporter.ReportProgress(15);
+            }
+
+            ctx.ProgressReporter.ReportMessage("Trying to change the Manual...");
+            byte[] chars = new byte[4];
+            using (Stream fstrm = fs.OpenRead(Path.Combine(tempPath, "pre.iso")))
+                ReadFully(fstrm, chars);
+            string procod = UWUVCI_AIO_WPF.Helpers.CoreUtilities.ByteArrayToString(chars);
+            string neededformanual = UWUVCI_AIO_WPF.Helpers.CoreUtilities.ToHex(procod);
+            string metaXml = Path.Combine(baseRomPath, "meta", "meta.xml");
+            WriteMetaReservedFlag2(ctx, metaXml, neededformanual);
+            ctx.ProgressReporter.ReportProgress(25);
+
+            if (regionfrii)
+            {
+                byte[] preIsoBytes = fs.ReadAllBytes(Path.Combine(tempPath, "pre.iso"));
+                if (regionfriius)
+                {
+                    preIsoBytes[0x4E003] = 0x01;
+                    Array.Copy(new byte[] { 0x80, 0x06, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80 }, 0, preIsoBytes, 0x4E010, 16);
+                }
+                else if (regionfriijp)
+                {
+                    preIsoBytes[0x4E003] = 0x00;
+                    Array.Copy(new byte[] { 0x00, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80 }, 0, preIsoBytes, 0x4E010, 16);
+                }
+                else
+                {
+                    preIsoBytes[0x4E003] = 0x02;
+                    Array.Copy(new byte[] { 0x80, 0x80, 0x80, 0x00, 0x03, 0x03, 0x04, 0x03, 0x00, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80 }, 0, preIsoBytes, 0x4E010, 16);
+                }
+                fs.WriteAllBytes(Path.Combine(tempPath, "pre.iso"), preIsoBytes);
+            }
+
+            var preIso = Path.Combine(tempPath, "pre.iso");
+
+            if (dontTrim)
+            {
+                witArgs = $"extract \"{preIso}\" --DEST \"{Path.Combine(tempPath, "TEMP")}\" --psel data -vv1";
+                ctx.ProgressReporter.ReportMessage("Prepping ROM...");
+            }
+            else
+            {
+                witArgs = $"extract \"{preIso}\" --DEST \"{Path.Combine(tempPath, "TEMP")}\" --psel WHOLE -vv1";
+                ctx.ProgressReporter.ReportMessage("Trimming ROM...");
+            }
+
+            RunWit(ctx, toolsPath, witArgs);
+            ctx.ProgressReporter.ReportProgress(30);
+
+            PatchDolWii(ctx, toolsPath, tempPath, gctPath);
+
+            if (dolPatch)
+            {
+                ctx.ProgressReporter.ReportMessage("Patching main.dol file");
+                ctx.ProgressReporter.ReportProgress(33);
+
+                var extractionFolder = Path.Combine(tempPath, "TEMP");
+                var mainDolPath = fs.EnumerateFiles(extractionFolder, "main.dol", SearchOption.AllDirectories).FirstOrDefault();
+                var output = Path.Combine(Path.GetDirectoryName(mainDolPath), "patched.dol");
+
+                DeflickerDitheringRemover.ProcessFile(mainDolPath, output, removeDeflicker, removeDithering, halfVFilter);
+
+                fs.DeleteFile(mainDolPath);
+                fs.Copy(output, mainDolPath, true);
+            }
+
+            if (index == 4)
+            {
+                ctx.ProgressReporter.ReportMessage("Patching ROM (Force CC)...");
+
+                var tikSteps = new System.Collections.Generic.List<Ports.InteractiveStep>
+                {
+                    new Ports.InteractiveStep { Input = string.Empty, SettleMs = 2000 }
+                };
+
+                ctx.InteractiveToolRunner.Run(new Ports.ToolInvocation
+                {
+                    ToolId = "tool-getexttypepatcher",
+                    Executable = Path.Combine(toolsPath, "GetExtTypePatcher.exe"),
+                    Arguments = new[] { "\"" + Path.Combine(tempPath, "TEMP", "DATA", "sys", "main.dol") + "\"", "-nc" },
+                    WorkingDirectory = ctx.Environment.CurrentDirectory
+                }, tikSteps, int.MaxValue);
+
+                ctx.ProgressReporter.ReportProgress(35);
+            }
+
+            if (patch)
+            {
+                ctx.ProgressReporter.ReportMessage("Video Patching ROM...");
+
+                string sysDir = Path.Combine(tempPath, "TEMP", "DATA", "sys");
+                fs.Copy(Path.Combine(toolsPath, "wii-vmc.exe"), Path.Combine(sysDir, "wii-vmc.exe"), true);
+
+                var steps = new System.Collections.Generic.List<Ports.InteractiveStep>
+                {
+                    new Ports.InteractiveStep { Input = "a", SettleMs = 1000 },
+                    new Ports.InteractiveStep { Input = toPal ? "1" : "2", SettleMs = 2000 },
+                    new Ports.InteractiveStep { Input = string.Empty, SettleMs = 2000 }
+                };
+
+                ctx.InteractiveToolRunner.Run(new Ports.ToolInvocation
+                {
+                    ToolId = "tool-wii-vmc",
+                    Executable = "wii-vmc.exe",
+                    Arguments = new[] { "main.dol" },
+                    WorkingDirectory = sysDir
+                }, steps, int.MaxValue);
+
+                fs.DeleteFile(Path.Combine(sysDir, "wii-vmc.exe"));
+                ctx.ProgressReporter.ReportProgress(40);
+            }
+
+            var tempFolder = Path.Combine(tempPath, "TEMP");
+
+            if (dontTrim)
+            {
+                ctx.ProgressReporter.ReportMessage("Creating ISO from patched ROM...");
+                witArgs = $"copy \"{tempFolder}\" --DEST \"{Path.Combine(tempPath, "game.iso")}\" -ovv --psel WHOLE --iso";
+            }
+            else
+            {
+                ctx.ProgressReporter.ReportMessage("Creating ISO from trimmed ROM...");
+                witArgs = $"copy \"{tempFolder}\" --DEST \"{Path.Combine(tempPath, "game.iso")}\" -ovv --links --iso";
+            }
+
+            RunWit(ctx, toolsPath, witArgs);
+
+            fs.DeleteDirectory(Path.Combine(tempPath, "TEMP"), true);
+            fs.DeleteFile(Path.Combine(tempPath, "pre.iso"));
+
+            ctx.ProgressReporter.ReportProgress(50);
+            ctx.ProgressReporter.ReportMessage("Replacing TIK and TMD...");
+            var gameIso = Path.Combine(tempPath, "game.iso");
+            witArgs = $"extract \"{gameIso}\" --psel data --files +tmd.bin --files +ticket.bin --DEST \"{Path.Combine(tempPath, "TIKTMD")}\" -vv1";
+
+            RunWit(ctx, toolsPath, witArgs);
+
+            foreach (string sFile in fs.EnumerateFiles(Path.Combine(baseRomPath, "code"), "rvlt.*", SearchOption.TopDirectoryOnly))
+                fs.DeleteFile(sFile);
+
+            fs.Copy(Path.Combine(tempPath, "TIKTMD", "tmd.bin"), Path.Combine(baseRomPath, "code", "rvlt.tmd"), true);
+            fs.Copy(Path.Combine(tempPath, "TIKTMD", "ticket.bin"), Path.Combine(baseRomPath, "code", "rvlt.tik"), true);
+            fs.DeleteDirectory(Path.Combine(tempPath, "TIKTMD"), true);
+
+            ctx.ProgressReporter.ReportProgress(60);
+            ctx.ProgressReporter.ReportMessage("Injecting ROM...");
+
+            foreach (string sFile in fs.EnumerateFiles(Path.Combine(baseRomPath, "content"), "*.nfs", SearchOption.TopDirectoryOnly))
+                fs.DeleteFile(sFile);
+
+            fs.Copy(Path.Combine(tempPath, "game.iso"), Path.Combine(baseRomPath, "content", "game.iso"), true);
+            fs.DeleteFile(Path.Combine(tempPath, "game.iso"));
+            fs.Copy(Path.Combine(toolsPath, "nfs2iso2nfs.exe"), Path.Combine(baseRomPath, "content", "nfs2iso2nfs.exe"), true);
+
+            string extra = BuildWiiExtraFlags(index, lr);
+            RunNfs2Iso2Nfs(ctx, Path.Combine(baseRomPath, "content"), $"-enc {extra}-iso game.iso");
+            fs.DeleteFile(Path.Combine(baseRomPath, "content", "nfs2iso2nfs.exe"));
+            fs.DeleteFile(Path.Combine(baseRomPath, "content", "game.iso"));
+            ctx.ProgressReporter.ReportProgress(80);
+        }
+
+        public static void GCN(InjectionContext ctx, string romPath, string baseRomPath, string toolsPath, string tempPath,
+            bool dontTrim, bool force, string gc2rom)
+        {
+            var fs = ctx.FileSystem;
+            ctx.ProgressReporter.ReportMessage("Extracting Nintendont Base...");
+
+            if (fs.DirectoryExists(Path.Combine(tempPath, "TempBase")))
+                fs.DeleteDirectory(Path.Combine(tempPath, "TempBase"), true);
+
+            fs.CreateDirectory(Path.Combine(tempPath, "TempBase"));
+            ctx.Archive.ExtractToDirectory(Path.Combine(toolsPath, "BASE.zip"), tempPath);
+
+            FileSystemOperations.CopyDirectory(fs, Path.Combine(tempPath, "BASE"), Path.Combine(tempPath, "TempBase"), true);
+            ctx.ProgressReporter.ReportProgress(20);
+            ctx.ProgressReporter.ReportMessage("Applying Nintendont");
+            if (force)
+            {
+                ctx.ProgressReporter.ReportMessage("Applying Nintendont force 4:3...");
+                fs.Copy(Path.Combine(toolsPath, "nintendont_force.dol"), Path.Combine(tempPath, "TempBase", "sys", "main.dol"), true);
+            }
+            else
+            {
+                ctx.ProgressReporter.ReportMessage("Applying Nintendont...");
+                fs.Copy(Path.Combine(toolsPath, "nintendont.dol"), Path.Combine(tempPath, "TempBase", "sys", "main.dol"), true);
+            }
+            ctx.ProgressReporter.ReportProgress(40);
+            ctx.ProgressReporter.ReportMessage("Injecting GameCube Game into NintendontBase...");
+            if (dontTrim)
+            {
+                if (romPath.ToLower().Contains("nkit.iso"))
+                {
+                    RunTool(ctx, "tool-converttoiso", Path.Combine(toolsPath, "ConvertToIso.exe"), new[] { "\"" + romPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                    if (!fs.FileExists(Path.Combine(toolsPath, "out.iso")))
+                    {
+                        throw new Exception("nkit");
+                    }
+                    fs.Copy(Path.Combine(toolsPath, "out.iso"), Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
+                }
+                else
+                {
+                    if (romPath.ToLower().Contains("gcz"))
+                    {
+                        RunTool(ctx, "tool-converttoiso", Path.Combine(toolsPath, "ConvertToIso.exe"), new[] { "\"" + romPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                        if (!fs.FileExists(Path.Combine(toolsPath, "out.iso")))
+                        {
+                            throw new Exception("nkit");
+                        }
+                        fs.Copy(Path.Combine(toolsPath, "out.iso"), Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
+                    }
+                    else
+                    {
+                        fs.Copy(romPath, Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
+                    }
+                }
+            }
+            else
+            {
+                if (romPath.ToLower().Contains("iso") || romPath.ToLower().Contains("gcm"))
+                {
+                    RunTool(ctx, "tool-converttonkit", Path.Combine(toolsPath, "ConvertToNKit.exe"), new[] { "\"" + romPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                    if (!fs.FileExists(Path.Combine(toolsPath, "out.nkit.iso")))
+                    {
+                        throw new Exception("nkit");
+                    }
+                    fs.Copy(Path.Combine(toolsPath, "out.nkit.iso"), Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
+                }
+                else
+                {
+                    if (romPath.ToLower().Contains("gcz"))
+                    {
+                        RunTool(ctx, "tool-converttonkit", Path.Combine(toolsPath, "ConvertToNKit.exe"), new[] { "\"" + romPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                        if (!fs.FileExists(Path.Combine(toolsPath, "out.nkit.iso")))
+                        {
+                            throw new Exception("nkit");
+                        }
+                        fs.Copy(Path.Combine(toolsPath, "out.nkit.iso"), Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
+                    }
+                    else
+                    {
+                        fs.Copy(romPath, Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
+                    }
+                }
+            }
+
+            if (gc2rom != "" && fs.FileExists(gc2rom))
+            {
+                if (dontTrim)
+                {
+                    if (gc2rom.Contains("nkit"))
+                    {
+                        RunTool(ctx, "tool-converttoiso", Path.Combine(toolsPath, "ConvertToIso.exe"), new[] { "\"" + gc2rom + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                        if (!fs.FileExists(Path.Combine(toolsPath, "out(Disc 1).iso")))
+                        {
+                            throw new Exception("nkit");
+                        }
+                        fs.Copy(Path.Combine(toolsPath, "out(Disc 1).iso"), Path.Combine(tempPath, "TempBase", "files", "disc2.iso"), true);
+                    }
+                    else
+                    {
+                        fs.Copy(gc2rom, Path.Combine(tempPath, "TempBase", "files", "disc2.iso"), true);
+                    }
+                }
+                else
+                {
+                    if (gc2rom.ToLower().Contains("iso") || gc2rom.ToLower().Contains("gcm"))
+                    {
+                        RunTool(ctx, "tool-converttonkit", Path.Combine(toolsPath, "ConvertToNKit.exe"), new[] { "\"" + gc2rom + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                        if (!fs.FileExists(Path.Combine(toolsPath, "out(Disc 1).nkit.iso")))
+                        {
+                            throw new Exception("nkit");
+                        }
+                        fs.Copy(Path.Combine(toolsPath, "out(Disc 1).nkit.iso"), Path.Combine(tempPath, "TempBase", "files", "disc2.iso"), true);
+                    }
+                    else
+                    {
+                        if (romPath.ToLower().Contains("gcz"))
+                        {
+                            RunTool(ctx, "tool-converttonkit", Path.Combine(toolsPath, "ConvertToNKit.exe"), new[] { "\"" + romPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                            if (!fs.FileExists(Path.Combine(toolsPath, "out(Disc 1).nkit.iso")))
+                            {
+                                throw new Exception("nkit");
+                            }
+                            fs.Copy(Path.Combine(toolsPath, "out(Disc 1).nkit.iso"), Path.Combine(tempPath, "TempBase", "files", "disc2.iso"), true);
+                        }
+                        else
+                        {
+                            fs.Copy(romPath, Path.Combine(tempPath, "TempBase", "files", "disc2.iso"), true);
+                        }
+                    }
+                }
+            }
+
+            var args = $"copy \"{Path.Combine(tempPath, "TempBase")}\" --DEST \"{Path.Combine(tempPath, "game.iso")}\" -ovv --links --iso";
+            RunWit(ctx, toolsPath, args);
+
+            if (!fs.FileExists(Path.Combine(tempPath, "game.iso")))
+            {
+                throw new Exception("WII: An error occured while Creating the ISO");
+            }
+
+            romPath = Path.Combine(tempPath, "game.iso");
+            ctx.ProgressReporter.ReportProgress(50);
+
+            ctx.ProgressReporter.ReportMessage("Trying to save rom code...");
+            byte[] chars = new byte[4];
+            using (Stream fstrm = fs.OpenRead(Path.Combine(tempPath, "TempBase", "files", "game.iso")))
+                ReadFully(fstrm, chars);
+            string procod = UWUVCI_AIO_WPF.Helpers.CoreUtilities.ByteArrayToString(chars);
+            string metaXml = Path.Combine(baseRomPath, "meta", "meta.xml");
+            WriteMetaReservedFlag2(ctx, metaXml, UWUVCI_AIO_WPF.Helpers.CoreUtilities.ToHex(procod));
+            fs.DeleteDirectory(Path.Combine(tempPath, "TempBase"), true);
+            ctx.ProgressReporter.ReportProgress(55);
+
+            ctx.ProgressReporter.ReportMessage("Replacing TIK and TMD...");
+
+            args = $"extract \"{Path.Combine(tempPath, "game.iso")}\" --psel data --files +tmd.bin --files +ticket.bin --DEST \"{Path.Combine(tempPath, "TIKTMD")}\" -vv1";
+            RunWit(ctx, toolsPath, args);
+
+            foreach (string sFile in fs.EnumerateFiles(Path.Combine(baseRomPath, "code"), "rvlt.*", SearchOption.TopDirectoryOnly))
+            {
+                fs.DeleteFile(sFile);
+            }
+            fs.Copy(Path.Combine(tempPath, "TIKTMD", "tmd.bin"), Path.Combine(baseRomPath, "code", "rvlt.tmd"), true);
+            fs.Copy(Path.Combine(tempPath, "TIKTMD", "ticket.bin"), Path.Combine(baseRomPath, "code", "rvlt.tik"), true);
+            fs.DeleteDirectory(Path.Combine(tempPath, "TIKTMD"), true);
+            ctx.ProgressReporter.ReportProgress(60);
+            ctx.ProgressReporter.ReportMessage("Injecting ROM...");
+            foreach (string sFile in fs.EnumerateFiles(Path.Combine(baseRomPath, "content"), "*.nfs", SearchOption.TopDirectoryOnly))
+            {
+                fs.DeleteFile(sFile);
+            }
+            fs.Copy(Path.Combine(tempPath, "game.iso"), Path.Combine(baseRomPath, "content", "game.iso"), true);
+            fs.DeleteFile(Path.Combine(tempPath, "game.iso"));
+            fs.Copy(Path.Combine(toolsPath, "nfs2iso2nfs.exe"), Path.Combine(baseRomPath, "content", "nfs2iso2nfs.exe"), true);
+
+            RunNfs2Iso2Nfs(ctx, Path.Combine(baseRomPath, "content"), BuildNfs2Iso2NfsArgs(new WiiNfsConfig { PassThrough = true }));
+            fs.DeleteFile(Path.Combine(baseRomPath, "content", "nfs2iso2nfs.exe"));
+            fs.DeleteFile(Path.Combine(baseRomPath, "content", "game.iso"));
+            ctx.ProgressReporter.ReportProgress(80);
+        }
+
+        private static void PatchDolWii(InjectionContext ctx, string toolsPath, string tempPath, string gctPath)
+        {
+            if (string.IsNullOrEmpty(gctPath))
+                return;
+
+            var fs = ctx.FileSystem;
+            var extraction = Path.Combine(tempPath, "temp");
+
+            ctx.ProgressReporter.ReportMessage("Patching main.dol with gct file");
+            ctx.ProgressReporter.ReportProgress(27);
+
+            fs.DeleteFile(Path.Combine(tempPath, "pre.iso"));
+
+            var mainDolPath = fs.EnumerateFiles(extraction, "main.dol", SearchOption.AllDirectories).FirstOrDefault();
+
+            PatchDol(ctx, toolsPath, "Wii", mainDolPath, gctPath);
+        }
+
+        private static void PatchDol(InjectionContext ctx, string toolsPath, string consoleName, string mainDolPath, string gctPath)
+        {
+            var filePaths = gctPath.Split(new[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries);
+            var convertedGctFiles = new System.Collections.Generic.List<string>();
+
+            foreach (var path in filePaths)
+            {
+                string convertedPath = path;
+
+                if (Path.GetExtension(path).Equals(".txt", StringComparison.OrdinalIgnoreCase))
+                {
+                    try
+                    {
+                        var (codes, gameId) = UWUVCI_AIO_WPF.Models.GctCode.ParseOcarinaOrDolphinTxtFile(path);
+                        convertedPath = Path.ChangeExtension(path, ".gct");
+                        UWUVCI_AIO_WPF.Models.GctCode.WriteGctFile(convertedPath, codes, gameId);
+                        UWUVCI_AIO_WPF.Helpers.Logger.Log($"Converted {path} → {convertedPath} (Game ID: {gameId ?? "None"})");
+                    }
+                    catch (Exception ex)
+                    {
+                        UWUVCI_AIO_WPF.Helpers.Logger.Log($"ERROR: Failed to convert {path} - {ex.Message}");
+                        continue;
+                    }
+                }
+
+                convertedGctFiles.Add(convertedPath);
+            }
+
+            if (convertedGctFiles.Count == 0)
+            {
+                UWUVCI_AIO_WPF.Helpers.Logger.Log("ERROR: No valid GCT files available for patching.");
+                return;
+            }
+
+            if (consoleName == "Wii")
+            {
+                var witArgs = BuildWstrtPatchArgs(mainDolPath, convertedGctFiles);
+                RunTool(ctx, "tool-wstrt", Path.Combine(toolsPath, "wstrt.exe"), new[] { witArgs }, ctx.Environment.CurrentDirectory, int.MaxValue);
+            }
+            else
+            {
+                var dol = new UWUVCI_AIO_WPF.Classes.Dol();
+                var allCodes = new System.Collections.Generic.List<UWUVCI_AIO_WPF.Models.GctCode>();
+
+                foreach (var filePath in convertedGctFiles)
+                    allCodes.AddRange(UWUVCI_AIO_WPF.Models.GctCode.LoadFromFile(filePath));
+
+                dol.PatchDolFile(mainDolPath, allCodes);
+            }
+        }
+
         public static void WriteMetaReservedFlag2(InjectionContext ctx, string metaXmlPath, string hexValue)
         {
             ctx.XmlConfigStore.SetElementText(metaXmlPath, "menu/reserved_flag2", hexValue);
