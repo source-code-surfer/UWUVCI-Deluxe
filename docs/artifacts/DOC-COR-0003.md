@@ -117,6 +117,45 @@ Next exact steps (round 3):
    or instrument the Windows box with the rpx under a PPC emulator
    (qemu-ppc + GDB) to dump the seeded state directly.
 
+## Seed hunt round 3 (2026-12-10): the scheme is fully recovered; only the field is left
+
+Facts now complete (rpx static analysis + Morilli/ajd4096 reference sources):
+
+- The rpx hasher (`0x2344170`) IS MD5 — IVs `0x67452301/0xefcdab89/`
+  `0x98badcfe/0x10325476` are built via lis/addi pairs in the ctor.
+- The full runtime scheme (function at `0x2293e2c`):
+  1. take the engine's per-title field (object offset `+0xb8`, set from
+     the engine ctor's r4 via `stw r4,0xb8(r28)` at `0x20178fc`) +
+     the lowercased basename of the seed path (last `\` or `/`; the
+     lowercase transform is the callback `0x228ea84`),
+  2. `MD5(field + lowercased_basename)` → 4 LE u32,
+  3. `MT19937.init_by_array(4)` (`0x22f7348`),
+  4. XOR the file bytes 8..end with the MT stream, u32 low byte first
+     (decrypt loop `0x2294080`); the caller writes its own 8-byte header.
+- The reference `psb.c` (Morilli/inject_gba_C) confirms the sibling
+  scheme for the OLD tool: outer `alldata.psb.m` = `mdf\0` header +
+  a HARDCODED 80-byte key (`3e a2 cb 35 b4 83 46 e9 ...`) XORed from
+  byte 8, inner subfiles = MD5(`MX8wgGEJ2+M47` + basename) key. The
+  captured WUPs are NOT mdf-headed, so they use the newer rpx scheme.
+- rpx code+data is byte-identical between Minish Cap US and EU apart
+  from build-path strings — the field is runtime-derived per title.
+
+Attempted against the US outer (all miss): 228 (field × basename ×
+separator) combos checking for zlib/PSB signatures, then 300+ combos
+over app.xml fields (title_id, os_version, group_id, sdk, version,
+title_version) checking the first keystream u32 against
+`psb[8..12] ^ 0`. Assumption risks: the psb body at +8 may not be zero,
+and the field may itself be the MSeedGenerator's folded output.
+
+Remaining single unknown: the per-title field (engine ctor r4). The
+MSeedGenerator (feed `0x22f799c`: XOR 4 u16s, rotate by a bit counter,
+fold into a 1248-u16 table — i.e. entropy mixing of 8-byte input
+chunks, most likely the title id) almost certainly PRODUCES it. Next:
+implement the MSeedGenerator feed + its fold into the field string
+(the fold/accessor path is still unread), or find the ctor's indirect
+caller to see the raw input. The EU WUP gives a second
+(title, ciphertext) pair for validation.
+
 ## Implementation order
 
 1. `MdfCodec` — decompress/compress + XOR obfuscation + MT19937 key (no external crypto deps; SHA/`System.Security.Cryptography.MD5` + own MT19937).
