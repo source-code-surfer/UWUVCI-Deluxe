@@ -183,6 +183,34 @@ Definitive next options (pick one when the work resumes):
    outputs IF a known-plaintext stretch of the decoded psb can be pinned
    (needs one fixed plaintext anchor beyond byte 8).
 
+## Seed hunt round 5 (2026-12-10): Ghidra call graph up and traced to the app layer
+
+Ghidra 12.2 headless now runs on the mac (user-local JDK 25 +
+user-local Ghidra; NOTE: the mac zip has no arm64 decompiler - the
+linux/win decompiler binaries are absent, so decompile() fails; the
+disassembly + xref APIs work fine). The rpx must be pre-processed
+(decompress the 0x08000000-flagged sections into a fixed ELF) before
+import, since the ELF loader cannot inflate them.
+
+Call-graph findings from the Ghidra passes:
+- The decrypt entry `0x2293e2c` is called directly from `FUN_022950a0`
+  at `0x22952b0`; its r6 (the seed string) = `object+0x24`, the object
+  being the path-splitting object built by `0x2292fcc` (the path parts
+  live at +0x4/+0x24/...). So the MD5 input = engine field (+0xb8) +
+  basename(+0x24), as inferred before.
+- The engine ctor `0x20178b4` (takes the field as r4, five other args)
+  is called only from the factory `FUN_02022f40`; the factory itself has
+  no direct callers - it is dispatched through a rodata table at
+  `0x1002ef40` (entries `0x1002ef1c` -> `FUN_022950a0`). The client
+  `FUN_02295500` builds the 0x60-byte file object (`0x229ea0c`) and
+  stores it in the engine at +0x10; it reads the table slot at
+  `0x0229562c`.
+- Still open: the factory's indirect caller (the code that constructs
+  the engine with the per-title r4). It sits one hop past the table
+  dispatch - likely the app entry or a static initializer. With Ghidra
+  now repeatable (~25s per analysis pass), the next script can simply
+  follow the `0x1002ef40` table base through the .fexports/init path.
+
 ## Implementation order
 
 1. `MdfCodec` — decompress/compress + XOR obfuscation + MT19937 key (no external crypto deps; SHA/`System.Security.Cryptography.MD5` + own MT19937).
