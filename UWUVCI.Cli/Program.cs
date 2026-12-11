@@ -140,7 +140,7 @@ namespace UWUVCI.Cli
 
         private static int Pack(string[] args)
         {
-            string gameName = null, console = null, basePath = null;
+            string gameName = null, console = null, basePath = null, ckey = null;
             for (int i = 1; i < args.Length; i++)
             {
                 switch (args[i])
@@ -148,11 +148,21 @@ namespace UWUVCI.Cli
                     case "--name": gameName = args[++i]; break;
                     case "--console": console = args[++i]; break;
                     case "--base": basePath = args[++i]; break;
+                    case "--ckey": ckey = args[++i]; break;
                 }
             }
 
-            Console.Error.WriteLine("pack is not yet wired (needs a base + known-good fixture).");
-            return 1;
+            if (string.IsNullOrEmpty(console) || string.IsNullOrEmpty(basePath) || string.IsNullOrEmpty(ckey))
+            {
+                Console.Error.WriteLine("usage: uwuvci pack --name <n> --console <c> --base <dir> --ckey <common-key>");
+                return 2;
+            }
+
+            string consoleTag = console == "gc" ? "GCN" : console.ToUpperInvariant();
+            var ctx = CliComposition.CreateContext(Environment.CurrentDirectory, null, ckey, "settings");
+            string outputPath = InjectionOperations.Packing(ctx, gameName ?? "NoName", consoleTag, basePath);
+            Console.WriteLine("packed " + consoleTag + " -> " + outputPath);
+            return 0;
         }
 
         private static void PrintUsage()
@@ -161,7 +171,7 @@ namespace UWUVCI.Cli
             Console.WriteLine("  list");
             Console.WriteLine("  download --title-id <id> --ckey <key> [--tkey <key>]");
             Console.WriteLine("  inject --console <c> --rom <rom> --base <dir>");
-            Console.WriteLine("  pack --name <n> --console <c> --base <dir>");
+            Console.WriteLine("  pack --name <n> --console <c> --base <dir> --ckey <key>");
         }
     }
 }

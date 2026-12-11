@@ -21,7 +21,7 @@ namespace UWUVCI.Cli
                 new CliSettingsProvider(settingsDir, ckey),
                 new UWUVCI.Application.Managed.WiiUDecryptor(),
                 new CliProgressReporter(),
-                new CliPackageRunner(toolsPath),
+                new CliPackageRunner(),
                 new UWUVCI.Application.Managed.WiiUCdnDownloader(),
                 new CliArchive(),
                 new CliJsonConfigStore(),
@@ -148,9 +148,10 @@ namespace UWUVCI.Cli
 
     internal sealed class CliPackageRunner : IPackageRunner
     {
-        private readonly string _toolsPath;
-        public CliPackageRunner(string toolsPath) => _toolsPath = toolsPath;
-        public void Pack(string inputDir, string outputPath, string encryptKey) { }
+        public void Pack(string inputDir, string outputPath, string encryptKey)
+        {
+            CNUSPACKER.Program.Main(new[] { "-in", inputDir, "-out", outputPath, "-encryptKeyWith", encryptKey });
+        }
     }
 
     internal sealed class CliArchive : IArchive
