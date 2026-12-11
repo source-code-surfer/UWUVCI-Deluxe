@@ -519,114 +519,12 @@ namespace UWUVCI_AIO_WPF
         }
 
 
-                private  void ConvertToIso(string sourcePath, string outputFileName, bool debugMode)
-        {
-            using Process process = new Process();
-            if (!debugMode)
-                process.StartInfo.WindowStyle = ProcessWindowStyle.Hidden;
-
-            process.StartInfo.FileName = Path.Combine(toolsPath, "ConvertToIso.exe");
-            process.StartInfo.Arguments = $"\"{sourcePath}\"";
-            process.Start();
-            process.WaitForExit();
-
-            string isoPath = Path.Combine(toolsPath, outputFileName);
-            if (!File.Exists(isoPath))
-                throw new Exception("ISO conversion failed.");
-
-            File.Move(isoPath, Path.Combine(tempPath, "TempBase", "files", "game.iso"));
-        }
-
-        // Function to handle NKit conversion
-        private  void ConvertToNKit(string sourcePath, string outputFileName, bool debugMode)
-        {
-            using Process process = new Process();
-            if (!debugMode)
-                process.StartInfo.WindowStyle = ProcessWindowStyle.Hidden;
-
-            process.StartInfo.FileName = Path.Combine(toolsPath, "ConvertToNKit.exe");
-            process.StartInfo.Arguments = $"\"{sourcePath}\"";
-            process.Start();
-            process.WaitForExit();
-
-            string nkitIsoPath = Path.Combine(toolsPath, outputFileName);
-            if (!File.Exists(nkitIsoPath))
-                throw new Exception("NKit conversion failed.");
-
-            File.Move(nkitIsoPath, Path.Combine(tempPath, "TempBase", "files", outputFileName));
-        }
-
-        
         private  void GC(string romPath, MainViewModel mvm, bool force)
         {
             UWUVCI.Application.InjectionOperations.GCN(Context, romPath, baseRomPath, toolsPath, tempPath, mvm.donttrim, force, mvm.gc2rom);
         }
 
 
-        private  void Zesty_GC(string romPath, MainViewModel mvm, bool force)
-        {
-            string savedir = Directory.GetCurrentDirectory();
-            mvvm.msg = "Extracting Nintendont Base...";
-
-            if (Directory.Exists(Path.Combine(tempPath, "TempBase"))) 
-                Directory.Delete(Path.Combine(tempPath, "TempBase"), true);
-
-            Directory.CreateDirectory(Path.Combine(tempPath, "TempBase"));
-            ZipFile.ExtractToDirectory(Path.Combine(toolsPath, "BASE.zip"), Path.Combine(tempPath));
-
-            DirectoryCopy(Path.Combine(tempPath, "BASE"), Path.Combine(tempPath, "TempBase"), true);
-            mvvm.Progress = 20;
-            mvvm.msg = "Applying Nintendont";
-            if (force)
-            {
-                mvvm.msg += " force 4:3...";
-                File.Copy(Path.Combine(toolsPath, "nintendont_force.dol"), Path.Combine(tempPath, "TempBase", "sys", "main.dol"));
-            }
-            else
-            {
-                mvvm.msg += "...";
-                File.Copy(Path.Combine(toolsPath, "nintendont.dol"), Path.Combine(tempPath, "TempBase", "sys", "main.dol"));
-            }
-            mvm.Progress = 25;
-            mvvm.msg = "Injecting GameCube Game into NintendontBase...";
-
-            var isoPath = Path.Combine(tempPath, "TempBase", "files");
-            if (mvm.donttrim)
-            {
-                if (romPath.ToLower().Contains("nkit.iso") || romPath.ToLower().Contains("gcz"))
-                    ConvertToIso(romPath, "out.iso", mvm.debug);
-                else
-                    File.Copy(romPath, Path.Combine(tempPath, "TempBase", "files", "game.iso"));
-            }
-            else
-            {
-                if (romPath.ToLower().Contains("iso") || romPath.ToLower().Contains("gcm") || romPath.ToLower().Contains("gcz"))
-                    ConvertToNKit(romPath, "out.nkit.iso", mvm.debug);
-                else
-                    File.Copy(romPath, Path.Combine(tempPath, "TempBase", "files", "game.iso"));
-            }
-
-            // Handle the second game (disc2.iso)
-            if (!string.IsNullOrEmpty(mvm.gc2rom) && File.Exists(mvm.gc2rom))
-            {
-                if (mvm.donttrim)
-                {
-                    if (mvm.gc2rom.Contains("nkit"))
-                        ConvertToIso(mvm.gc2rom, "out(Disc 1).iso", mvm.debug);
-                    else
-                        File.Copy(mvm.gc2rom, Path.Combine(tempPath, "TempBase", "files", "disc2.iso"));
-                }
-                else
-                {
-                    if (mvm.gc2rom.ToLower().Contains("iso") || mvm.gc2rom.ToLower().Contains("gcm") || romPath.ToLower().Contains("gcz"))
-                        ConvertToNKit(mvm.gc2rom, "out(Disc 1).nkit.iso", mvm.debug);
-                    else
-                        File.Copy(romPath, Path.Combine(tempPath, "TempBase", "files", "disc2.iso"));
-                }
-            }
-            SharedWitAndNFS2ISO2NFS(savedir, mvm, "GCN");
-        }
-       
         public  void MSX(string injectRomPath)
         {
             UWUVCI.Application.InjectionOperations.MSX(Context, baseRomPath, injectRomPath);
