@@ -183,6 +183,54 @@ Definitive next options (pick one when the work resumes):
    outputs IF a known-plaintext stretch of the decoded psb can be pinned
    (needs one fixed plaintext anchor beyond byte 8).
 
+## Seed hunt round 7 (2026-12-11): the real scheme recovered from the correct bytes
+
+Infrastructure: the Windows box (192.168.1.42) now runs Ghidra 12.2 +
+JDK 25 headless WITH the working decompiler (the mac zip has no arm64
+decompiler). Setup: unzip ghidra.zip + tar -xf the Temurin JDK 25 zip;
+Ghidra 12.2 refuses JDK 21 (wants 25+). The analysis substrate is the
+fully-linked fixed ELF (/tmp/m2engage_fixed.elf, 46k relocations
+applied with the corrected halfword semantics). All claims below come
+from DecompInterface output on that image.
+
+Recovered components (decompiled, so verified):
+- MT19937 with a MODIFIED temper — genrand = FUN_022f74e0:
+      y ^= y >> 11;  y ^= (y & 0x013a58ad) << 7;
+      y ^= (y & 0x0001df8c) << 15;  y ^= y >> 18;
+  The twist is standard (mag01 [0, 0x9908b0df] @ rodata 0x10032358,
+  M=397, N=624); init_by_array (FUN_022f7348) and init_genrand
+  (FUN_022f7124) are the standard MT19937 (1664525 / 1566083941 /
+  19650218 / final mt[0]=0x80000000).
+- MSeedGenerator (RTTI @ rodata 0x1003238c, vtable slots @ 0x10032378+
+  -> 0x22f7954/0x22f79bc, singleton @ .data 0x1003f34c):
+    - FUN_022f799c = feed(): XOR the four u16 halves of a 64-bit
+      OS-random/time value (FUN_0231ba6c), rotate right by a 4-bit
+      counter, XOR into a 1248-u16 entropy table (offset +0xc, index
+      +0x14, counter +0x10, wrap 0x4df). The NON-deterministic write
+      path (new-archive generation), not the read path.
+    - FUN_022f71ac = seed extractor: standard init_by_array-style
+      mixing of the entropy table into a fresh MT state.
+- THE DECRYPT = FUN_02293e2c: calls init_by_array @ 0x2294074 with
+  key_length 4 and genrand @ 0x22940a4. Structure (disassembly):
+    1. build a 16-byte seed buffer: the engine's per-title field
+       (object +0xb8, read via addi r4,r28,0xb8 @ 0x2293fbc) +
+       the basename, concatenated via the string-append FUN_02293838;
+       the lowercase callback 0x0229ea84 is threaded through the
+       string ops;
+    2. init_by_array(MT, the four LE u32 of the 16-byte hash, 4),
+    3. XOR the payload with the MT stream, u32 low byte first
+       (stbx loop @ 0x2294080-0x22940c4; the length comes from
+       object +0xd8).
+- The engine +0xb8 field write `stw r29,0xb8(r28)` @ 0x20178fc — the
+  round-3 address for this store was actually correct (that region of
+  the old ELF was not corrupt).
+
+Still open (one decompile away):
+- The exact 128-bit hash turning (field + lowercased basename) into the
+  16 seed bytes (the decrypt's bl @ 0x2293f68 -> 0x0254c67c is the
+  candidate), and the field's value/derivation (the ctor r4 chain
+  around 0x20178b4).
+
 ## Seed hunt round 6 (2026-12-11): CORRECTION — rounds 2-5 ran on a corrupt binary
 
 The earlier decompression of the rpx sections was buggy: the fixed ELF
