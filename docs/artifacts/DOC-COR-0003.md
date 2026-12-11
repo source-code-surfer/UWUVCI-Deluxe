@@ -225,11 +225,44 @@ Recovered components (decompiled, so verified):
   round-3 address for this store was actually correct (that region of
   the old ELF was not corrupt).
 
-Still open (one decompile away):
-- The exact 128-bit hash turning (field + lowercased basename) into the
-  16 seed bytes (the decrypt's bl @ 0x2293f68 -> 0x0254c67c is the
-  candidate), and the field's value/derivation (the ctor r4 chain
-  around 0x20178b4).
+## Seed hunt round 9 (2026-12-11): PARKED — 64-round table complete, hash pinned to an MD5 variant
+
+Parked by explicit user instruction. State as of the park:
+
+- The compress function is 0x234371c..0x234416c (the real prologue start;
+  the earlier 0x23439a0 boundary was mid-round and excluded the first
+  ~9 rounds — that was the source of the 24/55-round extraction counts).
+- Over the correct range: exactly 64 rotations, and the shift schedule
+  equals the MD5 schedule byte-for-byte:
+  [7,12,17,22]x4, [5,9,14,20]x4, [4,11,16,23]x4, [6,10,15,21]x4
+  (verified programmatically). So the hash IS MD5's skeleton — 64 rounds,
+  MD5's rotation schedule, the F/G/H/I function blocks — with a replaced
+  round-constant table.
+- All 64 round constants (K) are extracted and written to
+  /tmp/hash-rounds.json as {"rot": ..., "k": ...} entries in round order.
+- Key observation for whoever resumes: the custom K values share the LOW
+  16 bits with the standard MD5 T-table — e.g. K0 = 0x5520a478 vs
+  T0 = 0xd76aa478 (low16 a478 identical), K1 = 0x3fffb756 vs 0xe8c7b756
+  (b756), K2 = 0x042070db vs 0x242070db (70db), K3 = 0x4133ceee vs
+  0xc1bdceee (ceee). Only the HIGH halves differ — the modification may
+  be confined to the high 16 bits (worth testing once the IV is known).
+
+Remaining for the resume (all in the same mechanical territory):
+1. Pin the IV (candidate: the rodata block at 0x10036df0 =
+   [0x80000000, 0, 0, 0, ...] — possibly the initial state words
+   a=0x80000000, b=c=d=0; verify against the reset/init function).
+2. Confirm the message byte order (words read sequentially from the state
+   at +0x20..) and the digest window (the 16 seed bytes = the 4 state
+   words at +8..+0x14 packed low-byte-first, per the finalize
+   FUN_023442ac).
+3. Implement MD5 with the custom K table, hash (field + lowercased
+   basename), take digest[0..15] -> 4 LE u32 -> init_by_array(MT, 4) ->
+   XOR from byte 8 low-byte-first; re-run the saved candidate list
+   /tmp/field-candidates.txt against /tmp/alldata.psb.m.
+4. If still no hit, the field's origin is the app-side factory caller
+   (table @ 0x1002ef40, consumers ~0x228f098/0x2295620).
+
+Do not resume without a fresh go from the user.
 
 ## Seed hunt round 8 (2026-12-11): the hash is SHA-1 — the field is the last unknown
 
