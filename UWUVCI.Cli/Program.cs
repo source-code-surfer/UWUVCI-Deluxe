@@ -23,6 +23,8 @@ namespace UWUVCI.Cli
                         return ListConsoles();
                     case "download":
                         return Download(args);
+                    case "decrypt":
+                        return Decrypt(args);
                     case "inject":
                         return Inject(args);
                     case "pack":
@@ -114,6 +116,9 @@ namespace UWUVCI.Cli
                 case "n64":
                     InjectionOperations.InjectRom(ctx, basePath, rom, toolsPath);
                     break;
+                case "nds":
+                    InjectionOperations.NDS(ctx, rom, basePath, toolsPath);
+                    break;
                 case "tg16":
                     InjectionOperations.TG16(ctx, rom, basePath, toolsPath);
                     break;
@@ -165,11 +170,36 @@ namespace UWUVCI.Cli
             return 0;
         }
 
+        private static int Decrypt(string[] args)
+        {
+            string dir = null, ckey = null;
+            for (int i = 1; i < args.Length; i++)
+            {
+                switch (args[i])
+                {
+                    case "--dir": dir = args[++i]; break;
+                    case "--ckey": ckey = args[++i]; break;
+                }
+            }
+
+            if (string.IsNullOrEmpty(dir) || string.IsNullOrEmpty(ckey))
+            {
+                Console.Error.WriteLine("usage: uwuvci decrypt --dir <dir> --ckey <common-key>");
+                return 2;
+            }
+
+            string outDir = dir.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + ".decrypted";
+            new UWUVCI.Application.Managed.WiiUDecryptor().Decrypt(ckey, dir, outDir);
+            Console.WriteLine("decrypted " + dir + " -> " + outDir);
+            return 0;
+        }
+
         private static void PrintUsage()
         {
             Console.WriteLine("uwuvci <command> [options]");
             Console.WriteLine("  list");
             Console.WriteLine("  download --title-id <id> --ckey <key> [--tkey <key>]");
+            Console.WriteLine("  decrypt --dir <dir> --ckey <key>");
             Console.WriteLine("  inject --console <c> --rom <rom> --base <dir>");
             Console.WriteLine("  pack --name <n> --console <c> --base <dir> --ckey <key>");
         }

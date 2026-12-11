@@ -158,13 +158,17 @@ namespace UWUVCI.Cli
     {
         public void ExtractToDirectory(string archivePath, string destinationDir) =>
             System.IO.Compression.ZipFile.ExtractToDirectory(archivePath, destinationDir);
-        public void CreateFromFile(string archivePath, string sourceFile, string entryName) =>
-            System.IO.Compression.ZipFile.CreateFromDirectory(Path.GetDirectoryName(sourceFile) ?? ".", archivePath);
+        public void CreateFromFile(string archivePath, string sourceFile, string entryName)
+        {
+            using var stream = new FileStream(archivePath, FileMode.Create);
+            using var archive = new System.IO.Compression.ZipArchive(stream, System.IO.Compression.ZipArchiveMode.Create);
+            System.IO.Compression.ZipFileExtensions.CreateEntryFromFile(archive, sourceFile, entryName);
+        }
         public string FirstEntryContaining(string archivePath, string substring)
         {
             using var zip = System.IO.Compression.ZipFile.OpenRead(archivePath);
             foreach (var entry in zip.Entries)
-                if (entry.FullName.Contains(substring)) return entry.FullName;
+                if (entry.Name.Contains(substring)) return entry.Name;
             return null;
         }
     }
@@ -180,7 +184,7 @@ namespace UWUVCI.Cli
     {
         public bool DS_Layout => false;
         public bool ST_Layout => false;
-        public int Brightness => 0;
+        public int Brightness => 80;
         public int PixelArtUpscaler => 0;
     }
 

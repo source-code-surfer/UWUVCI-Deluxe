@@ -162,12 +162,13 @@ namespace UWUVCI.Application.Managed
                 int off = ContentBase + (ContentRecordSize * i);
                 string id = ReadHex(data, off, 4);
 
-                // These are TMD fixed-offset fields; see WiiBrew "Title metadata".
-                ushort index = (ushort)((data[off + 8] << 8) | data[off + 9]);
-                ushort type = (ushort)((data[off + 10] << 8) | data[off + 11]);
+                // Content record layout (Wii U TMD, 0x30 stride):
+                //   id u32 @+0, index u16 @+4, type u16 @+6, size u64 @+8, hash[20] @+0x10.
+                ushort index = (ushort)((data[off + 4] << 8) | data[off + 5]);
+                ushort type = (ushort)((data[off + 6] << 8) | data[off + 7]);
 
                 byte[] hash = new byte[0x14];
-                Buffer.BlockCopy(data, off + 0x14, hash, 0, 0x14);
+                Buffer.BlockCopy(data, off + 0x10, hash, 0, 0x14);
 
                 contents.Add(new WiiUContentRecord(id, index, type, hash));
             }

@@ -170,18 +170,16 @@ namespace UWUVCI.Application.Managed
                 byte[] hashTable = new byte[HashTableSize];
                 Buffer.BlockCopy(fullBlock, 0, hashTable, 0, HashTableSize);
 
-                var hashIv = new byte[16];
-                hashIv[0] = (byte)((contentId >> 8) & 0xFF);
-                hashIv[1] = (byte)(contentId & 0xFF);
-                byte[] decHashes = AesCbcDecrypt(titleKey, hashIv, hashTable);
+                // Hash-tree block: the 0x400-byte hash table is AES-CBC decrypted with an
+                // all-zero IV; the data IV is the first 16 bytes of the h0 hash for this
+                // block's slot (h0 index = block index mod 16). No content-id tweak.
+                byte[] decHashes = AesCbcDecrypt(titleKey, new byte[16], hashTable);
 
                 byte[] h0 = new byte[20];
                 Buffer.BlockCopy(decHashes, (int)(20 * blockNumber), h0, 0, 20);
 
                 var dataIv = new byte[16];
                 Buffer.BlockCopy(h0, 0, dataIv, 0, 16);
-                if (blockNumber == 0)
-                    dataIv[1] ^= (byte)contentId;
 
                 byte[] data = new byte[HashDataSize];
                 Buffer.BlockCopy(fullBlock, HashTableSize, data, 0, HashDataSize);

@@ -18,12 +18,12 @@ namespace UWUVCI.RegressionTests
             data[0x1DF] = 0x02;
 
             WriteHexAt(data, 0xB04, "abcd0000");
-            data[0xB04 + 8] = 0x00; data[0xB04 + 9] = 0x01;
-            data[0xB04 + 10] = 0x00; data[0xB04 + 11] = 0x00;
+            data[0xB04 + 4] = 0x00; data[0xB04 + 5] = 0x01;
+            data[0xB04 + 6] = 0x00; data[0xB04 + 7] = 0x00;
 
             WriteHexAt(data, 0xB34, "ef010000");
-            data[0xB34 + 8] = 0x00; data[0xB34 + 9] = 0x02;
-            data[0xB34 + 10] = 0x00; data[0xB34 + 11] = 0x02;
+            data[0xB34 + 4] = 0x00; data[0xB34 + 5] = 0x02;
+            data[0xB34 + 6] = 0x00; data[0xB34 + 7] = 0x02;
 
             var tmd = WiiUTmd.Parse(data);
 
