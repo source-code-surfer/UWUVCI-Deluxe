@@ -172,7 +172,9 @@ namespace UWUVCI.Application
         {
             string mainRomPath = ctx.FileSystem.EnumerateFiles(Path.Combine(baseRomPath, "content", "rom"), "*", SearchOption.TopDirectoryOnly).First();
             ctx.ProgressReporter.ReportMessage("Injecting ROM...");
-            RunTool(ctx, "tool-n64-converter", Path.Combine(toolsPath, "N64Converter.exe"), new[] { "\"" + injectRomPath + "\"", "\"" + mainRomPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+            byte[] rom = ctx.FileSystem.ReadAllBytes(injectRomPath);
+            byte[] normalized = UWUVCI_AIO_WPF.Classes.N64RomConverter.NormalizeToZ64(rom);
+            ctx.FileSystem.WriteAllBytes(mainRomPath, normalized);
             ctx.ProgressReporter.ReportProgress(60);
         }
 
