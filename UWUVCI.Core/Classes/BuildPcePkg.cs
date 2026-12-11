@@ -13,11 +13,15 @@ namespace UWUVCI_AIO_WPF.Classes
                 throw new InvalidDataException("Shorten full ROM name to 64 characters.");
 
             byte[] name = Encoding.ASCII.GetBytes(romName);
-            var rest = new byte[4 + 14 + 32 + 64 + 64 + (4 + 1 + name.Length + romData.Length) * 2];
+            var rest = new byte[4 + 4 + 14 + 32 + 64 + 64 + (4 + 1 + name.Length + romData.Length) * 2];
             int o = 0;
 
             WriteLeU32(rest, 0, (uint)(rest.Length - 4));
             o = 4;
+
+            // pceconfig section size marker (constant 0xA0 in the reference encoder).
+            WriteLeU32(rest, o, 160);
+            o += 4;
 
             byte[] pceconfig = Encoding.ASCII.GetBytes("pceconfig.bin");
             Buffer.BlockCopy(pceconfig, 0, rest, o, pceconfig.Length);

@@ -44,6 +44,7 @@ namespace UWUVCI.RegressionTests
             Run("ChangeAspectRatio applies wide constants", TestChangeAspectRatio);
             Run("ChangeAspectRatio picks NES vs SNES constants", TestChangeAspectRatioNesSnes);
             Run("BuildPcePkg builds documented pce.pkg structure", TestBuildPcePkg);
+            Run("BuildPcePkg matches reference pce.pkg on real TG16 fixture", TestBuildPcePkgRealFixture);
             Run("BuildTurboCdPcePkg builds pce.pkg with referenced files", TestBuildTurboCd);
             Run("WiiU TMD parses content records", TestWiiUTmdParse);
             Run("TGA encode/decode round-trips pixels", TestTgaRoundTrip);
@@ -522,9 +523,24 @@ namespace UWUVCI.RegressionTests
             string name = "game.pce";
             byte[] pkg = BuildPcePkg.Build(rom, name);
 
-            int totalLength = 4 + 14 + 32 + 64 + 64 + (4 + 1 + name.Length + rom.Length) * 2;
+            int totalLength = 4 + 4 + 14 + 32 + 64 + 64 + (4 + 1 + name.Length + rom.Length) * 2;
             Check(pkg.Length == totalLength, "pce.pkg total length is wrong.");
             Check(pkg[0] == (byte)((totalLength - 4) & 0xFF), "pce.pkg total size (LE) is wrong.");
+            Check(pkg[4] == 160 && pkg[5] == 0 && pkg[6] == 0 && pkg[7] == 0, "pce.pkg config-size field (0xA0) is wrong.");
+        }
+
+        private static void TestBuildPcePkgRealFixture()
+        {
+            string romPath = Path.Combine(".parity-shared", "tg16", "rom", "R-Type I (Japan) (En).pce");
+            if (!File.Exists(romPath))
+                return; // optional base fixture, not committed
+
+            byte[] pkg = BuildPcePkg.Build(File.ReadAllBytes(romPath), "R-Type I (Japan) (En).pce");
+            string actual = Sha256(pkg);
+            const string reference = "2400230b68d3c0e55b6bcd37c1d9864787a306d2957b1593d51a7b6ab97073cc";
+            Check(actual == reference,
+                "BuildPcePkg diverged from the reference pce.pkg: expected " + reference + ", got " + actual);
+            recordFixture("tg16-rtype-jp-pcepkg", actual);
         }
 
         private static void TestBuildTurboCd()
