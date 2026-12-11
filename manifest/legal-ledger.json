@@ -26,10 +26,10 @@
     },
     {
       "id": "tool-retroinject",
-      "license": "unresolved",
+      "license": "unresolved (external exe); managed reimplementation exists",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://github.com/Morilli/Retroinject_C",
+      "notes": "external exe is (S)NESInject (original, closed source); Morilli/Retroinject_C is source-available but license:null; managed reimplementation in UWUVCI.Core (RetroInject.cs) byte-parity-verified vs reference exe (SNES+NES) 2026-12-11"
     },
     {
       "id": "tool-tga-verify",
@@ -264,10 +264,10 @@
     },
     {
       "id": "tool-changeaspectratio",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "MIT",
+      "redistribution": "allowed",
+      "evidence_url": "https://github.com/andot/ChangeAspectRatio/blob/master/LICENSE",
+      "notes": "andot/ChangeAspectRatio (Delphi) MIT; prebuilt exe sha256 739fc339e8b9aa93b218e690dde2f898a02bdf461705d71a9b90e5169e4c5970; clean-room managed reimplementation in UWUVCI.Core (ChangeAspectRatio.cs)"
     },
     {
       "id": "data-font2-ttf",

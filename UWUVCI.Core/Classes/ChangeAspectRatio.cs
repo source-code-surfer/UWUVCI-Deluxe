@@ -32,7 +32,7 @@ namespace UWUVCI_AIO_WPF.Classes
                 return;
             }
 
-            bool isNes = data.Length >= 0x714 && data[0x711] == 'N' && data[0x712] == 'E' && data[0x713] == 'S';
+            bool isNes = data.Length >= 0x713 && data[0x710] == 'N' && data[0x711] == 'E' && data[0x712] == 'S';
             if (isNes)
             {
                 Copy(NesTv, data, tvPos);

@@ -75,16 +75,16 @@
       "architecture": [
         "x86"
       ],
-      "canonical_upstream": null,
+      "canonical_upstream": "https://github.com/Morilli/Retroinject_C",
       "immutable_url": null,
       "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "license": "external exe: unresolved (no license); managed reimpl: clean-room (RetroInject.cs)",
+      "license_evidence_url": "https://github.com/Morilli/Retroinject_C",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no authoritative source, license, or native route"
+      "blocked_reason": "external exe unlicensed (Morilli/Retroinject_C license: null); managed reimplementation in UWUVCI.Core (RetroInject.cs)"
     },
     {
       "id": "tool-tga-verify",
@@ -797,23 +797,23 @@
     {
       "id": "tool-changeaspectratio",
       "filename": "ChangeAspectRatio.exe",
-      "exact_version": null,
+      "exact_version": "v0.1",
       "platforms": [
         "win32"
       ],
       "architecture": [
         "x86"
       ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "canonical_upstream": "https://github.com/andot/ChangeAspectRatio",
+      "immutable_url": "https://raw.githubusercontent.com/andot/ChangeAspectRatio/80c821f4c01491e102ec52ea5c7335a9975ac0f1/bin/ChangeAspectRatio.exe",
+      "sha256": "739fc339e8b9aa93b218e690dde2f898a02bdf461705d71a9b90e5169e4c5970",
+      "license": "MIT",
+      "license_evidence_url": "https://github.com/andot/ChangeAspectRatio/blob/master/LICENSE",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no established source or license"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "data-font2-ttf",

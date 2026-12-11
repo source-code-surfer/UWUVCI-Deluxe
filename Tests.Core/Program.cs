@@ -39,7 +39,10 @@ namespace UWUVCI.RegressionTests
             Run("DOL address maps and patches big-endian value", TestDolPatch);
             Run("RetroInject injects ROM at WUP magic", TestRetroInject);
             Run("Rpx deflate round-trips inflated section", TestRpxRoundTrip);
+            Run("Rpx ELF shell decompress/compress round-trips", TestRpxElfShellRoundTrip);
+            Run("Rpx decompress matches reference on real SNES fixture", TestRpxDecompressRealFixture);
             Run("ChangeAspectRatio applies wide constants", TestChangeAspectRatio);
+            Run("ChangeAspectRatio picks NES vs SNES constants", TestChangeAspectRatioNesSnes);
             Run("BuildPcePkg builds documented pce.pkg structure", TestBuildPcePkg);
             Run("BuildTurboCdPcePkg builds pce.pkg with referenced files", TestBuildTurboCd);
             Run("WiiU TMD parses content records", TestWiiUTmdParse);
@@ -395,17 +398,122 @@ namespace UWUVCI.RegressionTests
             Check(roundtrip.SequenceEqual(original), "RPX deflate/inflate round-trip changed bytes.");
         }
 
+        private static void TestRpxElfShellRoundTrip()
+        {
+            var text = Enumerable.Range(0, 5000).Select(i => (byte)(i * 7 % 253)).ToArray();
+            byte[] compressed = RpxCompression.Compress(BuildMinimalRpx(text));
+            byte[] recovered = RpxCompression.Decompress(compressed);
+            byte[] textAfter = ReadSectionContent(recovered, 1);
+            Check(textAfter.SequenceEqual(text), "RPX ELF shell did not preserve .text content across a compress/decompress round-trip.");
+        }
+
+        private static void TestRpxDecompressRealFixture()
+        {
+            string path = Path.Combine("uwuvci-download-0005000010109500", "decrypted", "code", "WUP-JACE.rpx");
+            if (!File.Exists(path))
+                return; // optional base fixture, not committed
+
+            byte[] decompressed = RpxCompression.Decompress(File.ReadAllBytes(path));
+            string actual = Sha256(decompressed);
+            const string reference = "fc95f323e46b091f57d1da2c68a2772d82d0d912666d8493c8d1420328a23410";
+            Check(actual == reference,
+                "RPX decompress diverged from wiiurpxtool -d: expected " + reference + ", got " + actual);
+            recordFixture("snes-base-dkc-us-rpx-decompressed", actual);
+        }
+
+        private static byte[] BuildMinimalRpx(byte[] text)
+        {
+            const int shnum = 3;
+            const int shoff = 64;
+            const int shentsize = 40;
+            int textOffset = shoff + shnum * shentsize;
+            int crcsOffset = AlignUp(textOffset + text.Length, 0x40);
+            int fileSize = crcsOffset + shnum * 4;
+
+            var rpx = new byte[fileSize];
+            rpx[0] = 0x7F; rpx[1] = 0x45; rpx[2] = 0x4C; rpx[3] = 0x46;
+            rpx[4] = 1; rpx[5] = 2;
+            rpx[16] = 0xFE; rpx[17] = 0x01;
+            rpx[18] = 0x00; rpx[19] = 0x14;
+            WriteBe32(rpx, 32, shoff);
+            WriteBe16(rpx, 40, 52);
+            WriteBe16(rpx, 46, shentsize);
+            WriteBe16(rpx, 48, shnum);
+            WriteBe16(rpx, 50, 0);
+
+            WriteSectionHeader(rpx, shoff + shentsize, 1, 0x6u, textOffset, text.Length);
+            WriteSectionHeader(rpx, shoff + 2 * shentsize, 0x80000003u, 0, crcsOffset, shnum * 4);
+
+            Array.Copy(text, 0, rpx, textOffset, text.Length);
+            return rpx;
+        }
+
+        private static byte[] ReadSectionContent(byte[] rpx, int index)
+        {
+            int shoff = (rpx[32] << 24) | (rpx[33] << 16) | (rpx[34] << 8) | rpx[35];
+            int o = shoff + index * 40;
+            int offset = (rpx[o + 16] << 24) | (rpx[o + 17] << 16) | (rpx[o + 18] << 8) | rpx[o + 19];
+            int size = (rpx[o + 20] << 24) | (rpx[o + 21] << 16) | (rpx[o + 22] << 8) | rpx[o + 23];
+            var content = new byte[size];
+            Array.Copy(rpx, offset, content, 0, size);
+            return content;
+        }
+
+        private static void WriteSectionHeader(byte[] rpx, int o, uint type, uint flags, int offset, int size)
+        {
+            WriteBe32(rpx, o + 4, type);
+            WriteBe32(rpx, o + 8, flags);
+            WriteBe32(rpx, o + 16, (uint)offset);
+            WriteBe32(rpx, o + 20, (uint)size);
+            WriteBe32(rpx, o + 32, 0x40);
+        }
+
+        private static int AlignUp(int value, int alignment) => (value + alignment - 1) / alignment * alignment;
+
+        private static void WriteBe16(byte[] b, int o, int v)
+        {
+            b[o] = (byte)(v >> 8);
+            b[o + 1] = (byte)v;
+        }
+
+        private static void WriteBe32(byte[] b, int o, uint v)
+        {
+            b[o] = (byte)(v >> 24);
+            b[o + 1] = (byte)(v >> 16);
+            b[o + 2] = (byte)(v >> 8);
+            b[o + 3] = (byte)v;
+        }
+
         private static void TestChangeAspectRatio()
         {
-            var data = new byte[0x800];
-            data[0x711] = (byte)'N'; data[0x712] = (byte)'E'; data[0x713] = (byte)'S'; // NES marker at 0x711
-            Buffer.BlockCopy(new byte[] { 0x04, 0x38, 0x38, 0xE0, 0x07, 0x80, 0x90 }, 0, data, 0x100, 7); // TV
-            Buffer.BlockCopy(new byte[] { 0x39, 0x20, 0x03, 0x56, 0x38, 0x60 }, 0, data, 0x200, 6); // PAD
+            var data = MakeAspectData();
 
             ChangeAspectRatio.Apply(data, "/w");
 
             Check(data[0x100] == 0x04 && data[0x104] == 0x05 && data[0x105] == 0xA0, "TV_WIDE was not written at the TV position.");
             Check(data[0x200] == 0x39 && data[0x202] == 0x02 && data[0x203] == 0x80, "PAD_WIDE was not written at the PAD position.");
+        }
+
+        private static void TestChangeAspectRatioNesSnes()
+        {
+            var nes = MakeAspectData();
+            nes[0x710] = (byte)'N'; nes[0x711] = (byte)'E'; nes[0x712] = (byte)'S';
+            ChangeAspectRatio.Apply(nes, "");
+            Check(nes[0x100] == 0x04 && nes[0x104] == 0x09 && nes[0x105] == 0x5F, "NES_TV was not written at the TV position.");
+            Check(nes[0x200] == 0x39 && nes[0x202] == 0x04 && nes[0x203] == 0x29, "NES_PAD was not written at the PAD position.");
+
+            var snes = MakeAspectData();
+            ChangeAspectRatio.Apply(snes, "");
+            Check(snes[0x100] == 0x04 && snes[0x104] == 0x08 && snes[0x105] == 0xC0, "SNES_TV was not written at the TV position.");
+            Check(snes[0x200] == 0x39 && snes[0x202] == 0x03 && snes[0x203] == 0xE4, "SNES_PAD was not written at the PAD position.");
+        }
+
+        private static byte[] MakeAspectData()
+        {
+            var data = new byte[0x800];
+            Buffer.BlockCopy(new byte[] { 0x04, 0x38, 0x38, 0xE0, 0x07, 0x80, 0x90 }, 0, data, 0x100, 7); // TV
+            Buffer.BlockCopy(new byte[] { 0x39, 0x20, 0x03, 0x56, 0x38, 0x60 }, 0, data, 0x200, 6); // PAD
+            return data;
         }
 
         private static void TestBuildPcePkg()

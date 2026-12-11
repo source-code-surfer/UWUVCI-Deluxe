@@ -13,7 +13,7 @@ namespace UWUVCI.Parity
             if (args.Length < 2)
             {
                 Console.Error.WriteLine("usage: uwuvci-parity <tool> <input...>");
-                Console.Error.WriteLine("  tool: retroinject | changeaspectratio | rpx-defcom");
+                Console.Error.WriteLine("  tool: retroinject | changeaspectratio | rpx-defcom -d|-c <in> <out>");
                 return 2;
             }
 
@@ -55,7 +55,7 @@ namespace UWUVCI.Parity
         {
             if (args.Length < 4) return Usage();
             var data = File.ReadAllBytes(args[1]);
-            string ratio = args.Length >= 5 ? args[4] : "wide";
+            string ratio = args[3];
             ChangeAspectRatio.Apply(data, ratio == "wide" ? "/w" : "");
             File.WriteAllBytes(args[2], data);
             Console.WriteLine(Hash(data));
@@ -64,10 +64,15 @@ namespace UWUVCI.Parity
 
         private static int RunRpxDefcom(string[] args)
         {
-            // Only the payload-level section deflate/inflate is implemented (no ELF shell yet).
-            if (args.Length != 3) return Usage();
-            Console.Error.WriteLine("rpx-defcom is not implemented: payload-only RpxCompression lacks the ELF shell.");
-            return 3;
+            if (args.Length != 4) return Usage();
+            bool decompress = args[1] == "-d";
+            bool compress = args[1] == "-c";
+            if (!decompress && !compress) return Usage();
+            var input = File.ReadAllBytes(args[2]);
+            byte[] output = decompress ? RpxCompression.Decompress(input) : RpxCompression.Compress(input);
+            File.WriteAllBytes(args[3], output);
+            Console.WriteLine(Hash(output));
+            return 0;
         }
 
         private static int Usage()
