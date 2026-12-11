@@ -231,6 +231,45 @@ Still open (one decompile away):
   candidate), and the field's value/derivation (the ctor r4 chain
   around 0x20178b4).
 
+## Seed hunt round 8 (2026-12-11): the hash is SHA-1 — the field is the last unknown
+
+Decompiled additions on the correct bytes:
+- The hash = SHA-1. FUN_023439a0 = the 80-round compress (the F/G/H/I
+  rounds + the SHA-1 K constants, rendered by the decompiler as
+  e.g. +0x698098d8 / -0x74bb0851 (= +0x8f1bbcdc) etc); FUN_023442ac = the
+  finalize (the 56-byte padding length (0x37 - bits>>3) & 0x3f + 1, the
+  digest = 5 words h0..h4 stored in the state object). The 16 seed bytes
+  = the digest's first 4 words (h0..h3), packed low-byte-first. So:
+      seed16 = SHA1(field + lowercased_basename)[0..15]
+      init_by_array(MT, LE32(seed16[0..3]), 4)
+  (the "getMD5" Sqrat binding name is a red herring — the engine has no
+  MD5 at all).
+- The decrypt FUN_02293e2c (decompiled head): checks obj+0xd8 (length),
+  a vtable call (obj+0xc+100), then find-last of the separator set
+  "\\/" (FUN_02293764 with needle @ rodata 0x1002f258) = basename
+  extraction, then the lowercase transform via the callback
+  DAT_0228ea84 (tolowercb: c + (c >= 'A' && c <= 'Z') * 0x20, confirmed
+  decompiled).
+- The engine ctor FUN_020178b4 stores its r4 (arg2) into obj+0xb8
+  (stw r29,0xb8(r28) @ 0x20178fc); the ctor takes 6 args (r3..r8). The
+  factory FUN_02022f40 calls it and patches obj+0x180..0x184.
+- FUN_0228f098 = the path normalizer (backslash -> slash) that builds the
+  content path from the rodata table @ 0x1002ef48.
+- EMPIRICAL: SHA1(field + "alldata.psb.m")[0..15] -> 4 LE u32 ->
+  init_by_array(4) -> the modified-MT stream XOR from byte 8 was brute
+  tested against both WUPs with ~25 candidate fields (title ids, game
+  codes, fixed seeds, empty string) x basename/order/window/endian
+  variants — no hit. So the FIELD value (the per-title string passed as
+  the ctor's arg2) is the last unknown; the pipeline shape itself is
+  now fixed by the decompiles.
+
+Remaining work: find the app-side code that calls the factory with the
+field (the factory is dispatched through the rodata table @ 0x1002ef40;
+its consumer is around 0x228f098/0x2295620), or instrument the decrypt
+on the Windows box to dump the field string at runtime. After that, the
+MdfCodec/Psb port (MdfCodec inner path is already round-trip tested)
+can be extended with the outer scheme.
+
 ## Seed hunt round 6 (2026-12-11): CORRECTION — rounds 2-5 ran on a corrupt binary
 
 The earlier decompression of the rpx sections was buggy: the fixed ELF
