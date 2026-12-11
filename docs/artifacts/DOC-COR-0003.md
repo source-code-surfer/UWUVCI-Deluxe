@@ -183,6 +183,60 @@ Definitive next options (pick one when the work resumes):
    outputs IF a known-plaintext stretch of the decoded psb can be pinned
    (needs one fixed plaintext anchor beyond byte 8).
 
+## Seed hunt round 6 (2026-12-11): CORRECTION — rounds 2-5 ran on a corrupt binary
+
+The earlier decompression of the rpx sections was buggy: the fixed ELF
+used by the round 2-5 Ghidra analysis had garbage bytes in large regions
+(e.g. the .text at vaddr `0x020178e0` and `0x022952a0` differs between the
+old fixed ELF and a fresh zlib decompress of the same section). Every
+address- and byte-level claim from rounds 2-5 is therefore VOID until
+re-verified on the correctly decompressed binary. This includes the
+"scheme is fully recovered" conclusion of round 3.
+
+Verified corrections (fresh decompress + fresh scans):
+- The rpx IS a plain ELF32 BE PPC (magic `7f454c46`, e_machine 20,
+e_type 0xFE01, entry `0x0205f160`, 31 section headers at 0x40). The
+"e_machine 0xCAFE" claim was a misparse of the ELF ident padding.
+- Section payloads are `[BE32 uncompressed-size][zlib stream]`; the
+compressed flag is `0x08000000` in sh_flags. .text @ `0x02000020`
+(3623792 B), .rodata @ `0x10000000` (259008 B), .data @ `0x1003f400`
+(162056 B), .sdata raw @ `0x10066d20`, .bss NOBITS @ `0x10066e00`
+(0x472B60), plus four 12-byte-entry RELA tables (types 1/4/5/6/10,
+syms 1-5 = the sections).
+- On the correctly decompressed .text there are NO MD5 IV constants and
+NO MT19937 twist constants as literals OR lis/addi/ori immediate pairs —
+the round-3 "MD5 IVs in ctor 0x2344170" claim was an artifact of the
+corrupt bytes. The crypto primitives must be re-identified.
+- Still real: the strings `getMD5` (0x10004c62), `getCrypted`
+(0x10020d46), `setTitleId`/`getTitleId` (0x10020aa6/0x10020ab2),
+`setSramCrypted` (0x100034ee), `setVirtualTitleID` (0x10008fae),
+`alldata.psb.m`/`alldata.bin` (0x10000b8e/0x10000b82).
+- The MT mask `0x9908b0df` exists ONLY as a rodata constant at
+`0x10032eca`, reached through rodata pointer slots (`0x10032c90/c98/
+cd8/cf0`, filled by the RELA type-1 patches) from ~40 code sites in the
+`0x2307xxx..0x231axxx` range — a statically-seeded, heavily-inlined MT
+PRNG family. A .data slot at `0x100420ac` -> `0x10032ca0` holds what
+appears to be its state pointer.
+- `alldata.psb.m` is referenced from functions at ~`0x2003d28` and
+~`0x2003dac` via RELA-patched immediates (type 6/4 at `0x2003d72`/
+`0x2003df6`).
+
+Tooling fixes (keep for the next round):
+- The rpx's section table lives in the ELF section headers (shoff 0x40),
+NOT at a fixed offset; each compressed section is `[BE32 size][zlib]`.
+- The 4 RELA tables are 12-byte entries `[r_offset][r_info][addend]`;
+r_info = (sym << 8) | type; type 1 = patch a BE32 slot with
+sym_base + addend, type 4/5/6 = patch the low 16 bits of the word at
+r_offset with `val&0xffff`, `val>>16`, `(val+0x8000)>>16`; syms 1..5 =
+.text/.rodata/.data/.sdata/.bss base addresses. Applying all 16047
+type-1 slots + the immediate patches yields a fully-linked image.
+- The mac Ghidra 12.2 zip has no arm64 decompiler binary (decompile()
+fails); the listing/xref APIs work. Hand-built ELFs for Ghidra must use
+e_type ET_EXEC, page-aligned PT_LOAD segments (p_vaddr congruent with
+p_offset mod 0x1000 — pad sections down to the page), and correct 16-bit
+e_phnum; otherwise the importer maps everything as one `unallocated_0`
+block.
+
 ## Seed hunt round 5 (2026-12-10): Ghidra call graph up and traced to the app layer
 
 Ghidra 12.2 headless now runs on the mac (user-local JDK 25 +
