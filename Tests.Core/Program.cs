@@ -55,6 +55,7 @@ namespace UWUVCI.RegressionTests
             Run("MDF key derivation deterministic and filename-dependent", TestMdfKeyDeterminism);
             Run("MDF encode/decode round-trips", TestMdfRoundTrip);
             Run("MDF decodes real alldata.psb.m fixture", TestMdfRealFixtureDecode);
+            Run("captured GBA fixture hashes match the parity catalog", TestGbaFixtureHashes);
             Run("nfs2iso2nfs args built from Wii config", TestBuildNfs2Iso2NfsArgs);
             Run("Application CopyDirectory runs against an in-memory IFileSystem fake", TestCopyDirectoryThroughFileSystemFake);
 
