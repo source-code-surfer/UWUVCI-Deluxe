@@ -112,8 +112,8 @@
       "id": "tool-getexttypepatcher",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/GetExtTypePatcher.exe",
+      "notes": "pinned sha256 c4308b4f.. from NicoAICP/UWUVCI-Tools@cd578d6; no upstream/license identified"
     },
     {
       "id": "tool-wit",
@@ -138,24 +138,24 @@
     },
     {
       "id": "lib-cygz",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "Zlib",
+      "redistribution": "allowed",
+      "evidence_url": "https://zlib.net/zlib_license.html",
+      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 4771b156.."
     },
     {
       "id": "lib-cyggcc-s",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "GPL-3.0-with-GCC-exception",
+      "redistribution": "allowed",
+      "evidence_url": "https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html",
+      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 d9c55d45.."
     },
     {
       "id": "tool-nintendont-config",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/NintendontConfig.exe",
+      "notes": "pinned sha256 472a97d2.. from NicoAICP/UWUVCI-Tools@cd578d6; no upstream/license identified"
     },
     {
       "id": "data-base-zip",
@@ -182,8 +182,8 @@
       "id": "tool-wii-vmc",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/wii-vmc.exe",
+      "notes": "pinned sha256 d24a750a.. from NicoAICP/UWUVCI-Tools@cd578d6; no upstream/license identified"
     },
     {
       "id": "data-boottvtex-png",
@@ -196,29 +196,29 @@
       "id": "tool-converttoiso",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/ConvertToISO.exe",
+      "notes": "pinned sha256 fd105206.. from NicoAICP/UWUVCI-Tools@cd578d6; no upstream/license identified"
     },
     {
       "id": "lib-nkit",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "MIT",
+      "redistribution": "allowed",
+      "evidence_url": "https://github.com/Nanook/NKit",
+      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 44999f43.."
     },
     {
       "id": "lib-sharpcompress",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "MIT",
+      "redistribution": "allowed",
+      "evidence_url": "https://github.com/adamhathcock/sharpcompress",
+      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 f34b49fb.."
     },
     {
       "id": "lib-nkit-config",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "MIT",
+      "redistribution": "allowed",
+      "evidence_url": "https://github.com/Nanook/NKit",
+      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 4d099575.."
     },
     {
       "id": "tool-sox",
@@ -245,15 +245,15 @@
       "id": "tool-converttonkit",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/ConvertToNKit.exe",
+      "notes": "pinned sha256 af7e2aec.. from NicoAICP/UWUVCI-Tools@cd578d6; no upstream/license identified"
     },
     {
       "id": "tool-wglp",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/wglp.exe",
+      "notes": "pinned sha256 d3369628.. from NicoAICP/UWUVCI-Tools@cd578d6; no upstream/license identified"
     },
     {
       "id": "data-font-otf",
@@ -301,8 +301,8 @@
       "id": "tool-c2w-patcher",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/c2w_patcher.exe",
+      "notes": "pinned sha256 82e12e78.. from NicoAICP/UWUVCI-Tools@cd578d6; no upstream/license identified"
     },
     {
       "id": "archive-dslayoutscreens",
@@ -313,17 +313,17 @@
     },
     {
       "id": "lib-cygcrypto",
-      "license": "Apache-2.0",
+      "license": "OpenSSL",
       "redistribution": "allowed",
       "evidence_url": "https://www.openssl.org/source/license.html",
-      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 09fcab7c.."
+      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 075da7d3.."
     },
     {
       "id": "lib-cygncursesw",
       "license": "MIT",
       "redistribution": "allowed",
       "evidence_url": "https://invisible-island.net/ncurses/ncurses-license.html",
-      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 09fcab7c.."
+      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 e7b75f5c.."
     },
     {
       "id": "tool-nuspacker",

@@ -333,15 +333,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/GetExtTypePatcher.exe",
+      "sha256": "c4308b4f2303c29052ddc867b9300201a4f0483f02454f0dd4b6f0a16da3833d",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); no upstream/license identified"
     },
     {
       "id": "tool-wit",
@@ -420,15 +420,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/cygz.dll",
+      "sha256": "4771b156375b267ff7b50a9c24e520ecfb5dde4fcd6588de12ce9e745aa37332",
+      "license": "Zlib",
+      "license_evidence_url": "https://zlib.net/zlib_license.html",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "lib-cyggcc-s",
@@ -441,15 +441,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/cyggcc_s-1.dll",
+      "sha256": "d9c55d45f88cfe8680f00b910e464f1146fe8a1828a44e8c04bae045465894bd",
+      "license": "GPL-3.0-with-GCC-exception",
+      "license_evidence_url": "https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "tool-nintendont-config",
@@ -462,15 +462,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/NintendontConfig.exe",
+      "sha256": "472a97d2073b691c9763d506bee179fcfc61ca9dbf3e0e90c91d0bdd045b983f",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); no upstream/license identified"
     },
     {
       "id": "data-base-zip",
@@ -553,15 +553,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/wii-vmc.exe",
+      "sha256": "d24a750a6f05ca381655a7461f698b75ed07646cb26dd260ce02c543dbc2bb81",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); no upstream/license identified"
     },
     {
       "id": "data-boottvtex-png",
@@ -595,15 +595,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/ConvertToISO.exe",
+      "sha256": "fd10520630e3374378904299016265d30aac9a0f750779bb7a48b00d51f85ade",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); no upstream/license identified"
     },
     {
       "id": "lib-nkit",
@@ -616,15 +616,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/NKit.dll",
+      "sha256": "44999f43ee892f7d9a803ad8d2c002295adfdee832124f0d0ae6642fb0012df0",
+      "license": "MIT",
+      "license_evidence_url": "https://github.com/Nanook/NKit",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "lib-sharpcompress",
@@ -637,15 +637,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/SharpCompress.dll",
+      "sha256": "f34b49fb0700a18e1d8ea9398830b89efa59d93d1a29ca04637dd575bbe69cfe",
+      "license": "MIT",
+      "license_evidence_url": "https://github.com/adamhathcock/sharpcompress",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "lib-nkit-config",
@@ -658,15 +658,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/NKit.dll.config",
+      "sha256": "4d0995753af9d99c788879d83adcabdb1c9fdc92bb09fe3c317095ee46bb30c7",
+      "license": "MIT",
+      "license_evidence_url": "https://github.com/Nanook/NKit",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "tool-sox",
@@ -742,15 +742,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/ConvertToNKit.exe",
+      "sha256": "af7e2aec8432c532fde31b03fa89eba051690ebff1785565e9f79f02020d9dd1",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); no upstream/license identified"
     },
     {
       "id": "tool-wglp",
@@ -763,15 +763,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/wglp.exe",
+      "sha256": "d3369628c933f5647acf405c868ed41da1a1b8bcda190f7e51ae694c24ef7281",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "executable-only evidence; no source or license"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); no upstream/license identified"
     },
     {
       "id": "data-font-otf",
@@ -924,15 +924,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/c2w_patcher.exe",
+      "sha256": "82e12e7805eafa8ebe13c8a78fd3eb08ebe221e5afb4cbdcf96374f01e2d1937",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); no upstream/license identified"
     },
     {
       "id": "archive-dslayoutscreens",
@@ -969,9 +969,9 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/wstrt.zip",
-      "sha256": "09fcab7c6ede7a4467d0a8ab964936e000bd074eae8931aa4470a2ff68197537",
-      "license": "Apache-2.0",
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/cygcrypto-1.1.dll",
+      "sha256": "075da7d3b5939a095ce27e7369696ce895d7c98cdd6a4af3b9004f86da0e8810",
+      "license": "OpenSSL",
       "license_evidence_url": "https://www.openssl.org/source/license.html",
       "signature": null,
       "archive_members": [],
@@ -990,8 +990,8 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/wstrt.zip",
-      "sha256": "09fcab7c6ede7a4467d0a8ab964936e000bd074eae8931aa4470a2ff68197537",
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/cygncursesw-10.dll",
+      "sha256": "e7b75f5cec875c1f27e6dad8832e97bebe9a189237dbae4ebc62d4d42cda390a",
       "license": "MIT",
       "license_evidence_url": "https://invisible-island.net/ncurses/ncurses-license.html",
       "signature": null,
