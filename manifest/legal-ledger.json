@@ -4,13 +4,6 @@
   "rule": "An artifact is distributable only when license is resolved AND license_evidence_url is present. unresolved / unknown blocks distribution.",
   "entries": [
     {
-      "id": "tool-psb",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
-    },
-    {
       "id": "data-goomba-gba",
       "license": "GPL-2.0",
       "redistribution": "allowed",

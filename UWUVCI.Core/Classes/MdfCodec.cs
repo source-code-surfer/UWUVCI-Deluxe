@@ -21,18 +21,23 @@ namespace UWUVCI_AIO_WPF.Classes
 
         public void InitByArray(uint[] initKey)
         {
-            for (int i = 0; i < N; i++) _mt[i] = 0;
             _mt[0] = 19650218;
+            for (int i = 1; i < N; i++)
+            {
+                uint x = _mt[i - 1];
+                _mt[i] = (uint)((1812433253UL * (x ^ (x >> 30)) + (uint)i) & 0xFFFFFFFF);
+            }
+
             int k = 1, keyLength = initKey.Length;
             for (int i = N > keyLength ? N : keyLength, ki = 0; i > 0; i--, ki = (ki + 1) % keyLength)
             {
-                _mt[k] = (_mt[k] ^ ((_mt[k - 1] ^ (_mt[k - 1] >> 30)) * 1664525)) + initKey[ki] + (uint)k;
+                _mt[k] = (uint)((_mt[k] ^ ((_mt[k - 1] ^ (_mt[k - 1] >> 30)) * 1664525)) + initKey[ki] + (uint)ki);
                 k++;
                 if (k >= N) { _mt[0] = _mt[N - 1]; k = 1; }
             }
-            for (int i = N - 1, ki = 0; i > 0; i--, ki = (ki + 1) % keyLength)
+            for (int i = N - 1; i > 0; i--)
             {
-                _mt[k] = (_mt[k] ^ ((_mt[k - 1] ^ (_mt[k - 1] >> 30)) * 1566083941)) - (uint)k;
+                _mt[k] = (uint)((_mt[k] ^ ((_mt[k - 1] ^ (_mt[k - 1] >> 30)) * 1566083941)) - (uint)k);
                 k++;
                 if (k >= N) { _mt[0] = _mt[N - 1]; k = 1; }
             }
@@ -135,10 +140,9 @@ namespace UWUVCI_AIO_WPF.Classes
         {
             byte[] body;
             using (var mem = new MemoryStream())
-            using (var zlib = new System.IO.Compression.ZLibStream(mem, System.IO.Compression.CompressionLevel.Optimal, leaveOpen: true))
+            using (var zlib = new System.IO.Compression.ZLibStream(mem, System.IO.Compression.CompressionLevel.SmallestSize, leaveOpen: true))
             {
                 zlib.Write(clearData, 0, clearData.Length);
-                zlib.Flush();
                 zlib.Close();
                 body = mem.ToArray();
             }

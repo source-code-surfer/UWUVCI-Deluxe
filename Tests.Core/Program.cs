@@ -66,6 +66,7 @@ namespace UWUVCI.RegressionTests
             Run("GC disc system files extract from raw disc", GcDiscSystemFilesTests.Run);
             Run("wii-vmc SMART video mode patch flips NTSC<->PAL", WiiVideoModePatcherTests.Run);
             Run("nincfg.bin generator matches NintendontConfig layout", NintendontConfigGeneratorTests.Run);
+            Run("GBA alldata PSB injector matches inject_gba reference", GbaPsbInjectorTests.Run);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
             if (args.Length > 0)

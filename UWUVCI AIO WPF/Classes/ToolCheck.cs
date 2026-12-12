@@ -14,7 +14,6 @@ namespace UWUVCI_AIO_WPF.Classes
         static Dictionary<string, string> knownGoodSha256 = LoadKnownGoodSha256();
         public static string[] ToolNames =
         {
-            "psb.exe",
             "goomba.gba",
             "nfs2iso2nfs.exe",
             "nintendont.dol",

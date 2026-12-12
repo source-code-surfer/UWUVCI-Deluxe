@@ -3,27 +3,6 @@
   "generated_at": "2026-12-04T21:52:54.790Z",
   "tools": [
     {
-      "id": "tool-psb",
-      "filename": "psb.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "source-available but exact binary provenance, license, and build unresolved"
-    },
-    {
       "id": "data-goomba-gba",
       "filename": "goomba.gba",
       "exact_version": null,

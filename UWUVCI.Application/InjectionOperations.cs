@@ -262,7 +262,15 @@ namespace UWUVCI.Application
                 ctx.ProgressReporter.ReportProgress(50);
             }
 
-            RunTool(ctx, "tool-psb", Path.Combine(toolsPath, "psb.exe"), new[] { "\"" + Path.Combine(baseRomPath, "content", "alldata.psb.m") + "\"", "\"" + injectRomPath + "\"", "\"" + Path.Combine(baseRomPath, "content", "alldata.psb.m") + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+            string alldataPsbM = Path.Combine(baseRomPath, "content", "alldata.psb.m");
+            string alldataBin = Path.Combine(baseRomPath, "content", "alldata.bin");
+            (byte[] newPsbM, byte[] newBin) = UWUVCI_AIO_WPF.Classes.GbaPsbInjector.Inject(
+                ctx.FileSystem.ReadAllBytes(alldataPsbM),
+                "alldata.psb.m",
+                ctx.FileSystem.ReadAllBytes(alldataBin),
+                ctx.FileSystem.ReadAllBytes(injectRomPath));
+            ctx.FileSystem.WriteAllBytes(alldataPsbM, newPsbM);
+            ctx.FileSystem.WriteAllBytes(alldataBin, newBin);
             ctx.ProgressReporter.ReportProgress(50);
 
             if (darkFilterOff)
