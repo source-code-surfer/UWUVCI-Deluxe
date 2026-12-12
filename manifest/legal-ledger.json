@@ -110,10 +110,10 @@
     },
     {
       "id": "tool-getexttypepatcher",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/GetExtTypePatcher.exe",
-      "notes": "pinned sha256 c4308b4f.. from NicoAICP/UWUVCI-Tools@cd578d6; no upstream/license identified"
+      "license": "MIT",
+      "redistribution": "allowed",
+      "evidence_url": "https://github.com/FIX94/GetExtTypePatcher",
+      "notes": "MIT (FIX94); exe sha pinned from NicoAICP/UWUVCI-Tools"
     },
     {
       "id": "tool-wit",
@@ -155,7 +155,7 @@
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/NintendontConfig.exe",
-      "notes": "pinned sha256 472a97d2.. from NicoAICP/UWUVCI-Tools@cd578d6; no upstream/license identified"
+      "notes": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
     },
     {
       "id": "data-base-zip",
@@ -183,7 +183,7 @@
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/wii-vmc.exe",
-      "notes": "pinned sha256 d24a750a.. from NicoAICP/UWUVCI-Tools@cd578d6; no upstream/license identified"
+      "notes": "bundled in TeconmoonWiiVCInjector (unlicensed repo); sha pinned from NicoAICP/UWUVCI-Tools"
     },
     {
       "id": "data-boottvtex-png",
@@ -197,7 +197,7 @@
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/ConvertToISO.exe",
-      "notes": "pinned sha256 fd105206.. from NicoAICP/UWUVCI-Tools@cd578d6; no upstream/license identified"
+      "notes": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
     },
     {
       "id": "lib-nkit",
@@ -246,14 +246,14 @@
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/ConvertToNKit.exe",
-      "notes": "pinned sha256 af7e2aec.. from NicoAICP/UWUVCI-Tools@cd578d6; no upstream/license identified"
+      "notes": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
     },
     {
       "id": "tool-wglp",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/wglp.exe",
-      "notes": "pinned sha256 d3369628.. from NicoAICP/UWUVCI-Tools@cd578d6; no upstream/license identified"
+      "notes": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
     },
     {
       "id": "data-font-otf",
@@ -299,10 +299,10 @@
     },
     {
       "id": "tool-c2w-patcher",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/c2w_patcher.exe",
-      "notes": "pinned sha256 82e12e78.. from NicoAICP/UWUVCI-Tools@cd578d6; no upstream/license identified"
+      "license": "MIT",
+      "redistribution": "allowed",
+      "evidence_url": "https://github.com/FIX94/c2w_patcher",
+      "notes": "MIT (FIX94); exe sha pinned from NicoAICP/UWUVCI-Tools"
     },
     {
       "id": "archive-dslayoutscreens",

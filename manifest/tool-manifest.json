@@ -332,16 +332,16 @@
       "architecture": [
         "x86"
       ],
-      "canonical_upstream": null,
+      "canonical_upstream": "https://github.com/FIX94/GetExtTypePatcher",
       "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/GetExtTypePatcher.exe",
       "sha256": "c4308b4f2303c29052ddc867b9300201a4f0483f02454f0dd4b6f0a16da3833d",
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "license": "MIT",
+      "license_evidence_url": "https://github.com/FIX94/GetExtTypePatcher",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); no upstream/license identified"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "tool-wit",
@@ -470,7 +470,7 @@
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); no upstream/license identified"
+      "blocked_reason": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
     },
     {
       "id": "data-base-zip",
@@ -561,7 +561,7 @@
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); no upstream/license identified"
+      "blocked_reason": "bundled in TeconmoonWiiVCInjector (unlicensed repo); sha pinned from NicoAICP/UWUVCI-Tools"
     },
     {
       "id": "data-boottvtex-png",
@@ -603,7 +603,7 @@
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); no upstream/license identified"
+      "blocked_reason": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
     },
     {
       "id": "lib-nkit",
@@ -750,7 +750,7 @@
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); no upstream/license identified"
+      "blocked_reason": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
     },
     {
       "id": "tool-wglp",
@@ -771,7 +771,7 @@
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); no upstream/license identified"
+      "blocked_reason": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
     },
     {
       "id": "data-font-otf",
@@ -923,16 +923,16 @@
       "architecture": [
         "x86"
       ],
-      "canonical_upstream": null,
+      "canonical_upstream": "https://github.com/FIX94/c2w_patcher",
       "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/c2w_patcher.exe",
       "sha256": "82e12e7805eafa8ebe13c8a78fd3eb08ebe221e5afb4cbdcf96374f01e2d1937",
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "license": "MIT",
+      "license_evidence_url": "https://github.com/FIX94/c2w_patcher",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); no upstream/license identified"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "archive-dslayoutscreens",
