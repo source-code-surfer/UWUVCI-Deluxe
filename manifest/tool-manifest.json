@@ -100,27 +100,6 @@
       }
     },
     {
-      "id": "tool-wstrt",
-      "filename": "wstrt.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/wstrt.exe",
-      "sha256": "cf2cc9406c0253c54978b831d9d881d4f640bd7bc58276830360eca734f607c0",
-      "license": "GPL-2.0-only",
-      "license_evidence_url": "https://wit.wiimm.de",
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
-    },
-    {
       "id": "lib-cygwin1",
       "filename": "cygwin1.dll",
       "exact_version": null,

@@ -799,8 +799,12 @@ namespace UWUVCI.Application
 
             if (consoleName == "Wii")
             {
-                var witArgs = BuildWstrtPatchArgs(mainDolPath, convertedGctFiles);
-                RunTool(ctx, "tool-wstrt", Path.Combine(toolsPath, ctx.Environment.IsNativeWindows ? "wstrt.exe" : "wstrt"), new[] { witArgs }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                // wstrt --add-section (combine GCT files with an internal Gecko code handler,
+                // append as a DOL section, init the VBI hook) is CUT pending a managed port:
+                // the Wiimms SZS Tools macOS binary was unavailable to pin (szs.wiimm.de 404).
+                // See notes/facts/m4-tool-triage.md bucket E for the reimplement spec.
+                UWUVCI_AIO_WPF.Helpers.Logger.Log("Wii cheat-code injection disabled: wstrt removed, pending a managed port.");
+                return;
             }
             else
             {
@@ -849,15 +853,6 @@ namespace UWUVCI.Application
         public static string BuildWitExtractArgs(string gameIso, string tiktmdDir)
         {
             return $"extract \"{gameIso}\" --psel data --files +tmd.bin --files +ticket.bin --DEST \"{tiktmdDir}\" -vv1";
-        }
-
-        public static string BuildWstrtPatchArgs(string mainDolPath, System.Collections.Generic.IEnumerable<string> gctFiles)
-        {
-            var sb = new System.Text.StringBuilder();
-            sb.Append($"patch \"{mainDolPath}\"");
-            foreach (var gctFile in gctFiles)
-                sb.Append($" --add-section \"{gctFile}\"");
-            return sb.ToString();
         }
 
         private static void ReadFully(Stream stream, byte[] buffer)

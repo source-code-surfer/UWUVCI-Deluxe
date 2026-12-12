@@ -18,7 +18,6 @@ namespace UWUVCI_AIO_WPF.Classes
             "nintendont.dol",
             "nintendont_force.dol",
             "wit.exe",
-            "wstrt.exe",
             "cygwin1.dll",
             "cygz.dll",
             "cyggcc_s-1.dll",

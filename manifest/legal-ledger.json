@@ -32,13 +32,6 @@
       "notes": "wit v3.05a-r8638; win64 bin/wit.exe sha256 46026c65..5e3e83; mac native baa9abf6..1ceaf7; linux x86_64 1f508098..a67bd; linux i386 a0bcd5da..4952e"
     },
     {
-      "id": "tool-wstrt",
-      "license": "GPL-2.0-only",
-      "redistribution": "allowed",
-      "evidence_url": "https://wit.wiimm.de",
-      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 cf2cc940.."
-    },
-    {
       "id": "lib-cygwin1",
       "license": "LGPL-3.0-only",
       "redistribution": "allowed",
