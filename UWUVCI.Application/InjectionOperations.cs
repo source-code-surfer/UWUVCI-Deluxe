@@ -104,13 +104,13 @@ namespace UWUVCI.Application
 
         public static void RunWit(InjectionContext ctx, string toolsPath, string args)
         {
-            string witExe = Path.Combine(toolsPath, "wit.exe");
+            string witExe = Path.Combine(toolsPath, ctx.Environment.IsNativeWindows ? "wit.exe" : "wit");
             RunTool(ctx, "tool-wit", witExe, new[] { args }, ctx.Environment.CurrentDirectory, int.MaxValue);
         }
 
         public static void RunWitCopy(InjectionContext ctx, string toolsPath, string tempBase, string gameIso)
         {
-            string witExe = Path.Combine(toolsPath, "wit.exe");
+            string witExe = Path.Combine(toolsPath, ctx.Environment.IsNativeWindows ? "wit.exe" : "wit");
             RunTool(ctx, "tool-wit", witExe,
                 new[] { BuildWitCopyArgs(tempBase, gameIso) },
                 ctx.Environment.CurrentDirectory, int.MaxValue);
@@ -118,7 +118,7 @@ namespace UWUVCI.Application
 
         public static void RunWitExtract(InjectionContext ctx, string toolsPath, string gameIso, string tiktmdDir)
         {
-            string witExe = Path.Combine(toolsPath, "wit.exe");
+            string witExe = Path.Combine(toolsPath, ctx.Environment.IsNativeWindows ? "wit.exe" : "wit");
             RunTool(ctx, "tool-wit", witExe,
                 new[] { BuildWitExtractArgs(gameIso, tiktmdDir) },
                 ctx.Environment.CurrentDirectory, int.MaxValue);
@@ -800,7 +800,7 @@ namespace UWUVCI.Application
             if (consoleName == "Wii")
             {
                 var witArgs = BuildWstrtPatchArgs(mainDolPath, convertedGctFiles);
-                RunTool(ctx, "tool-wstrt", Path.Combine(toolsPath, "wstrt.exe"), new[] { witArgs }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                RunTool(ctx, "tool-wstrt", Path.Combine(toolsPath, ctx.Environment.IsNativeWindows ? "wstrt.exe" : "wstrt"), new[] { witArgs }, ctx.Environment.CurrentDirectory, int.MaxValue);
             }
             else
             {

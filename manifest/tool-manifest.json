@@ -87,7 +87,17 @@
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": false,
-      "blocked_reason": null
+      "blocked_reason": null,
+      "platform_artifacts": {
+        "osx": {
+          "filename": "wit",
+          "immutable_url": "https://wit.wiimm.de/download/wit-v3.05a-r8638-mac.tar.gz",
+          "sha256": "670fd1920eb0390ecdc2553942df71f0ced43c63c8e83588a23705b569d25213",
+          "archive_members": [
+            "wit-v3.05a-r8638-mac/bin/wit"
+          ]
+        }
+      }
     },
     {
       "id": "tool-wstrt",

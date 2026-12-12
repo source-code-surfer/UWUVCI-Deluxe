@@ -84,7 +84,38 @@ namespace UWUVCI.Cli
 
     internal sealed class CliDownloader : IDownloader
     {
-        public string ResolveUrl(string toolId) => null;
+        public string ResolveUrl(string toolId)
+        {
+            string manifestPath = FindManifest();
+            if (manifestPath == null)
+                return null;
+
+            using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(manifestPath));
+            foreach (var tool in doc.RootElement.GetProperty("tools").EnumerateArray())
+            {
+                if (tool.GetProperty("id").GetString() != toolId)
+                    continue;
+
+                string platform = OperatingSystem.IsWindows() ? "win32" : (OperatingSystem.IsMacOS() ? "osx" : "linux-x64");
+                if (tool.TryGetProperty("platform_artifacts", out var artifacts) &&
+                    artifacts.TryGetProperty(platform, out var artifact))
+                    return artifact.GetProperty("immutable_url").GetString();
+
+                return tool.GetProperty("immutable_url").GetString();
+            }
+            return null;
+        }
+
+        private static string FindManifest()
+        {
+            foreach (string dir in new[] { AppContext.BaseDirectory, Directory.GetCurrentDirectory() })
+            {
+                string candidate = Path.Combine(dir, "manifest", "tool-manifest.json");
+                if (File.Exists(candidate))
+                    return candidate;
+            }
+            return null;
+        }
         public void DownloadFile(string url, string destinationPath, IProgress<double> progress = null)
         {
             using var http = new System.Net.Http.HttpClient();

@@ -32,6 +32,20 @@
         "license_evidence_url": { "type": ["string", "null"], "format": "uri" },
         "signature": { "type": ["string", "null"] },
         "archive_members": { "type": "array", "items": { "type": "string" } },
+        "platform_artifacts": {
+          "type": ["object", "null"],
+          "additionalProperties": {
+            "type": "object",
+            "required": ["filename", "immutable_url", "sha256"],
+            "additionalProperties": false,
+            "properties": {
+              "filename": { "type": "string" },
+              "immutable_url": { "type": "string", "format": "uri" },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "archive_members": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
         "invocation_contract_version": { "type": ["integer", "null"] },
         "blocked": { "type": "boolean" },
         "blocked_reason": { "type": ["string", "null"] }
