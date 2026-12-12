@@ -467,7 +467,6 @@ namespace UWUVCI_AIO_WPF
                 File.Delete(sFile);
 
             File.Move(Path.Combine(tempPath, "game.iso"), Path.Combine(baseRomPath, "content", "game.iso"));
-            File.Copy(Path.Combine(toolsPath, "nfs2iso2nfs.exe"), Path.Combine(baseRomPath, "content", "nfs2iso2nfs.exe"));
 
             string nfsArgs;
             if (functionName != "GCN")
@@ -484,7 +483,6 @@ namespace UWUVCI_AIO_WPF
                 nfsArgs = "-enc -homebrew -passthrough -iso game.iso";
 
             UWUVCI.Application.InjectionOperations.RunNfs2Iso2Nfs(Context, Path.Combine(baseRomPath, "content"), nfsArgs);
-            File.Delete(Path.Combine(baseRomPath, "content", "nfs2iso2nfs.exe"));
             File.Delete(Path.Combine(baseRomPath, "content", "game.iso"));
             mvm.Progress = 80;
         }

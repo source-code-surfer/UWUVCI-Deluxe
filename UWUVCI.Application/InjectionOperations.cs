@@ -126,8 +126,17 @@ namespace UWUVCI.Application
 
         public static void RunNfs2Iso2Nfs(InjectionContext ctx, string contentDir, string args)
         {
-            string exe = Path.Combine(contentDir, "nfs2iso2nfs.exe");
-            RunTool(ctx, "tool-nfs2iso2nfs", exe, new[] { args }, contentDir, int.MaxValue);
+            string[] argsArray = args.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            string originalCwd = Directory.GetCurrentDirectory();
+            Directory.SetCurrentDirectory(contentDir);
+            try
+            {
+                new nfs2iso2nfs.Pack().Convert(argsArray).GetAwaiter().GetResult();
+            }
+            finally
+            {
+                Directory.SetCurrentDirectory(originalCwd);
+            }
         }
 
         public static void WiiForwarderPrepare(InjectionContext ctx, string romPath, string toolPath, string tempPath, string sourceDiscPath, string forwarderDolName)
@@ -437,7 +446,9 @@ namespace UWUVCI.Application
             if (pixelPerfect)
             {
                 ctx.ProgressReporter.ReportMessage("Applying Pixel Perfect Patches...");
-                RunTool(ctx, "tool-changeaspectratio", Path.Combine(toolsPath, "ChangeAspectRatio.exe"), new[] { "\"" + rpxFile + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                byte[] aspectRpx = ctx.FileSystem.ReadAllBytes(rpxFile);
+                UWUVCI_AIO_WPF.Classes.ChangeAspectRatio.Apply(aspectRpx, string.Empty);
+                ctx.FileSystem.WriteAllBytes(rpxFile, aspectRpx);
                 ctx.ProgressReporter.ReportProgress(30);
             }
 
@@ -631,11 +642,8 @@ namespace UWUVCI.Application
 
             fs.Copy(Path.Combine(tempPath, "game.iso"), Path.Combine(baseRomPath, "content", "game.iso"), true);
             fs.DeleteFile(Path.Combine(tempPath, "game.iso"));
-            fs.Copy(Path.Combine(toolsPath, "nfs2iso2nfs.exe"), Path.Combine(baseRomPath, "content", "nfs2iso2nfs.exe"), true);
-
             string extra = BuildWiiExtraFlags(index, lr);
             RunNfs2Iso2Nfs(ctx, Path.Combine(baseRomPath, "content"), $"-enc {extra}-iso game.iso");
-            fs.DeleteFile(Path.Combine(baseRomPath, "content", "nfs2iso2nfs.exe"));
             fs.DeleteFile(Path.Combine(baseRomPath, "content", "game.iso"));
             ctx.ProgressReporter.ReportProgress(80);
         }
@@ -740,10 +748,7 @@ namespace UWUVCI.Application
             }
             fs.Copy(Path.Combine(tempPath, "game.iso"), Path.Combine(baseRomPath, "content", "game.iso"), true);
             fs.DeleteFile(Path.Combine(tempPath, "game.iso"));
-            fs.Copy(Path.Combine(toolsPath, "nfs2iso2nfs.exe"), Path.Combine(baseRomPath, "content", "nfs2iso2nfs.exe"), true);
-
             RunNfs2Iso2Nfs(ctx, Path.Combine(baseRomPath, "content"), BuildNfs2Iso2NfsArgs(new WiiNfsConfig { PassThrough = true }));
-            fs.DeleteFile(Path.Combine(baseRomPath, "content", "nfs2iso2nfs.exe"));
             fs.DeleteFile(Path.Combine(baseRomPath, "content", "game.iso"));
             ctx.ProgressReporter.ReportProgress(80);
         }

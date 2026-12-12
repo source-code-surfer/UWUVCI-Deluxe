@@ -15,7 +15,6 @@ namespace UWUVCI_AIO_WPF.Classes
         public static string[] ToolNames =
         {
             "goomba.gba",
-            "nfs2iso2nfs.exe",
             "nintendont.dol",
             "nintendont_force.dol",
             "GetExtTypePatcher.exe",
@@ -27,7 +26,6 @@ namespace UWUVCI_AIO_WPF.Classes
             "iconTex.tga",
             "bootTvTex.png",
             "font.otf",
-            "ChangeAspectRatio.exe",
             "font2.ttf",
             "forwarder.dol",
             "gba1.zip",

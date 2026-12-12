@@ -24,31 +24,6 @@
       "blocked_reason": null
     },
     {
-      "id": "tool-nfs2iso2nfs",
-      "filename": "nfs2iso2nfs.exe",
-      "exact_version": "1.0.1",
-      "platforms": [
-        "win32",
-        "linux",
-        "osx"
-      ],
-      "architecture": [
-        "x86",
-        "x64",
-        "arm64"
-      ],
-      "canonical_upstream": "https://www.nuget.org/packages/nfs2iso2nfs/1.0.1",
-      "immutable_url": "https://api.nuget.org/v3-flatcontainer/nfs2iso2nfs/1.0.1/nfs2iso2nfs.1.0.1.nupkg",
-      "sha256": "8698e5f8458f70e39c35c4d9253bf24f48af31d8be47fc42523d8009c3f00303",
-      "license": "GPL-3.0-only",
-      "license_evidence_url": "https://www.nuget.org/packages/nfs2iso2nfs/1.0.1/license",
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
-    },
-    {
       "id": "data-nintendont-dol",
       "filename": "nintendont.dol",
       "exact_version": null,
@@ -281,27 +256,6 @@
       "invocation_contract_version": null,
       "blocked": true,
       "blocked_reason": "commercial Fontworks font; to be replaced with an open-source font"
-    },
-    {
-      "id": "tool-changeaspectratio",
-      "filename": "ChangeAspectRatio.exe",
-      "exact_version": "v0.1",
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": "https://github.com/andot/ChangeAspectRatio",
-      "immutable_url": "https://raw.githubusercontent.com/andot/ChangeAspectRatio/80c821f4c01491e102ec52ea5c7335a9975ac0f1/bin/ChangeAspectRatio.exe",
-      "sha256": "739fc339e8b9aa93b218e690dde2f898a02bdf461705d71a9b90e5169e4c5970",
-      "license": "MIT",
-      "license_evidence_url": "https://github.com/andot/ChangeAspectRatio/blob/master/LICENSE",
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
     },
     {
       "id": "data-font2-ttf",

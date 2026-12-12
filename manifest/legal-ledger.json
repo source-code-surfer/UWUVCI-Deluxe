@@ -11,13 +11,6 @@
       "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 831859a3.."
     },
     {
-      "id": "tool-nfs2iso2nfs",
-      "license": "GPL-3.0-only",
-      "redistribution": "external-spawn",
-      "evidence_url": "https://www.nuget.org/packages/nfs2iso2nfs/1.0.1/license",
-      "notes": "NuGet nfs2iso2nfs 1.0.1 (ZestyTS) GPLv3; standalone console wrapper built from it, invoked as separate process only. Do not link in-process into UWUVCI."
-    },
-    {
       "id": "data-nintendont-dol",
       "license": "GPL-2.0",
       "redistribution": "allowed",
@@ -93,13 +86,6 @@
       "redistribution": "blocked",
       "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/font.otf",
       "notes": "commercial Fontworks font; to be replaced with an open-source font"
-    },
-    {
-      "id": "tool-changeaspectratio",
-      "license": "MIT",
-      "redistribution": "allowed",
-      "evidence_url": "https://github.com/andot/ChangeAspectRatio/blob/master/LICENSE",
-      "notes": "andot/ChangeAspectRatio (Delphi) MIT; prebuilt exe sha256 739fc339e8b9aa93b218e690dde2f898a02bdf461705d71a9b90e5169e4c5970; clean-room managed reimplementation in UWUVCI.Core (ChangeAspectRatio.cs)"
     },
     {
       "id": "data-font2-ttf",

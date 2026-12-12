@@ -13,6 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="..\UWUVCI.Core\UWUVCI.Core.csproj" />
     <ProjectReference Include="..\external\NKit\NKit\NKit.csproj" />
+    <PackageReference Include="nfs2iso2nfs" Version="1.0.1" />
   </ItemGroup>
 
 </Project>
