@@ -81,13 +81,6 @@
       "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 d9c55d45.."
     },
     {
-      "id": "tool-nintendont-config",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/NintendontConfig.exe",
-      "notes": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
-    },
-    {
       "id": "data-icon-tex-tga",
       "license": "unresolved",
       "redistribution": "blocked",

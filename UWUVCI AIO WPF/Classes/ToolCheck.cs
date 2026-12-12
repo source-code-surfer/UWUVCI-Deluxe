@@ -25,7 +25,6 @@ namespace UWUVCI_AIO_WPF.Classes
             "cygwin1.dll",
             "cygz.dll",
             "cyggcc_s-1.dll",
-            "NintendontConfig.exe",
             "iconTex.tga",
             "bootTvTex.png",
             "font.otf",

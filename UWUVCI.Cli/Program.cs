@@ -29,6 +29,8 @@ namespace UWUVCI.Cli
                         return Inject(args);
                     case "pack":
                         return Pack(args);
+                    case "nintendont-config":
+                        return NintendontConfigCui.Run(args);
                     case "help":
                         PrintUsage();
                         return 0;
@@ -202,6 +204,7 @@ namespace UWUVCI.Cli
             Console.WriteLine("  decrypt --dir <dir> --ckey <key>");
             Console.WriteLine("  inject --console <c> --rom <rom> --base <dir>");
             Console.WriteLine("  pack --name <n> --console <c> --base <dir> --ckey <key>");
+            Console.WriteLine("  nintendont-config [--out <dir>]");
         }
     }
 }

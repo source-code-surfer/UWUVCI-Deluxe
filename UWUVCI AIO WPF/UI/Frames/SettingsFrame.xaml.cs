@@ -86,12 +86,12 @@ namespace UWUVCI_AIO_WPF.UI.Frames
 
         private void Button_Click_9(object sender, RoutedEventArgs e)
         {
-            Process[] pname = Process.GetProcessesByName("NintendontConfig");
-            if (pname.Length == 0)
+            Process.Start(new ProcessStartInfo
             {
-                Process.Start(@"bin\Tools\NintendontConfig.exe");
-            }
-                
+                FileName = "uwuvci",
+                Arguments = "nintendont-config",
+                UseShellExecute = true
+            });
         }
 
         private void Button_Click_10(object sender, RoutedEventArgs e)

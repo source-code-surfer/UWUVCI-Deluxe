@@ -65,6 +65,7 @@ namespace UWUVCI.RegressionTests
             Run("Application CopyDirectory runs against an in-memory IFileSystem fake", TestCopyDirectoryThroughFileSystemFake);
             Run("GC disc system files extract from raw disc", GcDiscSystemFilesTests.Run);
             Run("wii-vmc SMART video mode patch flips NTSC<->PAL", WiiVideoModePatcherTests.Run);
+            Run("nincfg.bin generator matches NintendontConfig layout", NintendontConfigGeneratorTests.Run);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
             if (args.Length > 0)

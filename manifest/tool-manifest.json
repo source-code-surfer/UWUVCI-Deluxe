@@ -241,27 +241,6 @@
       "blocked_reason": null
     },
     {
-      "id": "tool-nintendont-config",
-      "filename": "NintendontConfig.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/NintendontConfig.exe",
-      "sha256": "472a97d2073b691c9763d506bee179fcfc61ca9dbf3e0e90c91d0bdd045b983f",
-      "license": "unresolved",
-      "license_evidence_url": null,
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
-    },
-    {
       "id": "data-icon-tex-tga",
       "filename": "iconTex.tga",
       "exact_version": null,
