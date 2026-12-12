@@ -370,7 +370,10 @@ namespace UWUVCI.Application
             if (iniBin == null)
             {
                 ctx.FileSystem.DeleteFile(mainIni);
-                ctx.FileSystem.Copy(iniPath ?? Path.Combine(toolsPath, "blank.ini"), mainIni, true);
+                if (iniPath != null)
+                    ctx.FileSystem.Copy(iniPath, mainIni, true);
+                else
+                    ctx.FileSystem.WriteAllBytes(mainIni, new byte[0]);
             }
             else
             {

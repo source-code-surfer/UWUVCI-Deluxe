@@ -15,7 +15,6 @@ namespace UWUVCI_AIO_WPF.Classes
         public static string[] ToolNames =
         {
             "psb.exe",
-            "blank.ini",
             "goomba.gba",
             "nfs2iso2nfs.exe",
             "nintendont.dol",

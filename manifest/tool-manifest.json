@@ -24,27 +24,6 @@
       "blocked_reason": "source-available but exact binary provenance, license, and build unresolved"
     },
     {
-      "id": "data-blank-ini",
-      "filename": "blank.ini",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/blank.ini",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "license": "unresolved",
-      "license_evidence_url": null,
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
-    },
-    {
       "id": "data-goomba-gba",
       "filename": "goomba.gba",
       "exact_version": null,
@@ -308,7 +287,7 @@
       ],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
+      "blocked_reason": "Nintendo Wii disc firmware (apploader.img/boot.bin/bi2.bin); user-supplied, not redistributable"
     },
     {
       "id": "data-icon-tex-tga",
@@ -329,7 +308,7 @@
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
+      "blocked_reason": "to be replaced with our own icon template (blank placeholder now, art in a later milestone)"
     },
     {
       "id": "tool-wii-vmc",
@@ -371,7 +350,7 @@
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
+      "blocked_reason": "to be replaced with our own boot-TV template (blank placeholder now, art in a later milestone)"
     },
     {
       "id": "tool-converttoiso",
@@ -518,7 +497,7 @@
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
+      "blocked_reason": "commercial Fontworks font; to be replaced with an open-source font"
     },
     {
       "id": "tool-changeaspectratio",
@@ -560,7 +539,7 @@
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
+      "blocked_reason": "fan Nintendo-lookalike font; to be replaced with an open-source font"
     },
     {
       "id": "data-forwarder-dol",
@@ -575,13 +554,13 @@
       "canonical_upstream": null,
       "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/forwarder.dol",
       "sha256": "862e77a088f1313eb106e3fc7bf44f0ba307d6cf7b9c6ee55fa68171bf77dde0",
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "license": "GPL-3.0",
+      "license_evidence_url": "https://github.com/source-code-surfer/UWUVCI-Deluxe",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "archive-gba1",
@@ -596,8 +575,8 @@
       "canonical_upstream": null,
       "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/gba1.zip",
       "sha256": "0d4c0183bdf67bdcd705e603cf673deae38fb3a08b6100517c25020f682ba27d",
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "license": "GPL-3.0",
+      "license_evidence_url": "https://github.com/GMWare/GMWare.M2",
       "signature": null,
       "archive_members": [
         "MArchiveBatchTool.exe",
@@ -610,8 +589,8 @@
         "McMaster.Extensions.CommandLineUtils.dll"
       ],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "archive-gba2",
@@ -626,8 +605,8 @@
       "canonical_upstream": null,
       "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/gba2.zip",
       "sha256": "94839801ac4894120767e5a24a85356ea7b3edade0c96ec02de1cae2f13915a1",
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "license": "GPL-3.0",
+      "license_evidence_url": "https://github.com/GMWare/GMWare.M2",
       "signature": null,
       "archive_members": [
         "ucrtbase.dll",
@@ -636,8 +615,8 @@
         "System.* framework assemblies"
       ],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "tool-c2w-patcher",
@@ -682,7 +661,7 @@
       ],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
+      "blocked_reason": "Nintendo NDS VC presentation art; replace with our own layout screens in a later milestone"
     },
     {
       "id": "lib-cygcrypto",
@@ -758,15 +737,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/gba1.zip",
+      "sha256": "0d4c0183bdf67bdcd705e603cf673deae38fb3a08b6100517c25020f682ba27d",
+      "license": "GPL-3.0",
+      "license_evidence_url": "https://github.com/GMWare/GMWare.M2",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "archived binary not bound to audited source"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "lib-ucrtbase",
@@ -781,13 +760,13 @@
       "canonical_upstream": null,
       "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/gba2.zip",
       "sha256": "94839801ac4894120767e5a24a85356ea7b3edade0c96ec02de1cae2f13915a1",
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "license": "MS-UCRT",
+      "license_evidence_url": "https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
+      "blocked": false,
+      "blocked_reason": null
     }
   ]
 }

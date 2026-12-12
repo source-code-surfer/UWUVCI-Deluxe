@@ -11,13 +11,6 @@
       "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
-      "id": "data-blank-ini",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/blank.ini",
-      "notes": "pinned sha256 e3b0c442.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
-    },
-    {
       "id": "data-goomba-gba",
       "license": "GPL-2.0",
       "redistribution": "allowed",
@@ -99,14 +92,14 @@
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/BASE.zip",
-      "notes": "pinned sha256 c493e489.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
+      "notes": "Nintendo Wii disc firmware (apploader.img/boot.bin/bi2.bin); user-supplied, not redistributable"
     },
     {
       "id": "data-icon-tex-tga",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/iconTex.tga",
-      "notes": "pinned sha256 524dc147.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
+      "notes": "to be replaced with our own icon template (blank placeholder now, art in a later milestone)"
     },
     {
       "id": "tool-wii-vmc",
@@ -120,7 +113,7 @@
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/bootTvTex.png",
-      "notes": "pinned sha256 0615577b.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
+      "notes": "to be replaced with our own boot-TV template (blank placeholder now, art in a later milestone)"
     },
     {
       "id": "tool-converttoiso",
@@ -169,7 +162,7 @@
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/font.otf",
-      "notes": "pinned sha256 a6824893.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
+      "notes": "commercial Fontworks font; to be replaced with an open-source font"
     },
     {
       "id": "tool-changeaspectratio",
@@ -183,28 +176,28 @@
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/font2.ttf",
-      "notes": "pinned sha256 efd66129.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
+      "notes": "fan Nintendo-lookalike font; to be replaced with an open-source font"
     },
     {
       "id": "data-forwarder-dol",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/forwarder.dol",
-      "notes": "pinned sha256 862e77a0.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
+      "license": "GPL-3.0",
+      "redistribution": "allowed",
+      "evidence_url": "https://github.com/source-code-surfer/UWUVCI-Deluxe",
+      "notes": "attributed to NicoAICP (UWUVCI author); same license as UWUVCI (GPL-3.0)"
     },
     {
       "id": "archive-gba1",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/gba1.zip",
-      "notes": "pinned sha256 0d4c0183.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
+      "license": "GPL-3.0",
+      "redistribution": "allowed",
+      "evidence_url": "https://github.com/GMWare/GMWare.M2",
+      "notes": ".NET Core runtime (MIT) + MArchiveBatchTool (GPL-3.0)"
     },
     {
       "id": "archive-gba2",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/gba2.zip",
-      "notes": "pinned sha256 94839801.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
+      "license": "GPL-3.0",
+      "redistribution": "allowed",
+      "evidence_url": "https://github.com/GMWare/GMWare.M2",
+      "notes": ".NET Core runtime (MIT) + MArchiveBatchTool (GPL-3.0) + ucrtbase (Microsoft)"
     },
     {
       "id": "tool-c2w-patcher",
@@ -218,7 +211,7 @@
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/DSLayoutScreens.zip",
-      "notes": "pinned sha256 f8e685e5.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
+      "notes": "Nintendo NDS VC presentation art; replace with our own layout screens in a later milestone"
     },
     {
       "id": "lib-cygcrypto",
@@ -243,17 +236,17 @@
     },
     {
       "id": "tool-marchive-batch",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "GPL-3.0",
+      "redistribution": "allowed",
+      "evidence_url": "https://github.com/GMWare/GMWare.M2",
+      "notes": "user-stated GPL-3.0"
     },
     {
       "id": "lib-ucrtbase",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/gba2.zip",
-      "notes": "pinned sha256 94839801.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
+      "license": "MS-UCRT",
+      "redistribution": "allowed",
+      "evidence_url": "https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution",
+      "notes": "Microsoft UCRT; redistribution per VS/SDK terms"
     }
   ]
 }
