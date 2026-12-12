@@ -22,6 +22,25 @@ namespace UWUVCI_AIO_WPF.Classes
             byte[] newBin = doc.JoinBin();
             return (MdfCodec.Encode(doc.Pack(), psbMName), newBin);
         }
+
+        public static byte[] ExtractRom(byte[] psbM, string psbMName, byte[] bin)
+        {
+            byte[] psb = MdfCodec.Decode(psbM, psbMName);
+            var doc = PsbDocument.Parse(psb);
+            doc.LoadBin(bin);
+            return doc.ExtractRom();
+        }
+
+        public static string[] ListSubfiles(byte[] psbM, string psbMName, byte[] bin)
+        {
+            byte[] psb = MdfCodec.Decode(psbM, psbMName);
+            var doc = PsbDocument.Parse(psb);
+            doc.LoadBin(bin);
+            var names = new string[doc.FileInfoCount];
+            for (int i = 0; i < names.Length; i++)
+                names[i] = doc.FileInfoName(i) + " [" + doc.FileInfoLength(i) + "]";
+            return names;
+        }
     }
 
     internal sealed class PsbDocument
@@ -136,6 +155,22 @@ namespace UWUVCI_AIO_WPF.Classes
             }
             throw new InvalidDataException("No system/roms entry in alldata PSB.");
         }
+
+        public byte[] ExtractRom()
+        {
+            for (int i = 0; i < _fileInfo.Count; i++)
+            {
+                if (_names[_fileInfo[i].NameIndex].Contains("system/roms"))
+                    return MdfCodec.Decode(_subfiles[i], _names[_fileInfo[i].NameIndex]);
+            }
+            throw new InvalidDataException("No system/roms entry in alldata PSB.");
+        }
+
+        public int FileInfoCount => _fileInfo.Count;
+
+        public string FileInfoName(int i) => _names[_fileInfo[i].NameIndex];
+
+        public long FileInfoLength(int i) => _fileInfo[i].Length;
 
         public byte[] Pack()
         {
