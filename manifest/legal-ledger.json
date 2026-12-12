@@ -25,13 +25,6 @@
       "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 38315d78.."
     },
     {
-      "id": "tool-getexttypepatcher",
-      "license": "MIT",
-      "redistribution": "allowed",
-      "evidence_url": "https://github.com/FIX94/GetExtTypePatcher",
-      "notes": "MIT (FIX94); exe sha pinned from NicoAICP/UWUVCI-Tools"
-    },
-    {
       "id": "tool-wit",
       "license": "GPL-2.0-only",
       "redistribution": "allowed",

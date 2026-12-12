@@ -66,27 +66,6 @@
       "blocked_reason": null
     },
     {
-      "id": "tool-getexttypepatcher",
-      "filename": "GetExtTypePatcher.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": "https://github.com/FIX94/GetExtTypePatcher",
-      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/GetExtTypePatcher.exe",
-      "sha256": "c4308b4f2303c29052ddc867b9300201a4f0483f02454f0dd4b6f0a16da3833d",
-      "license": "MIT",
-      "license_evidence_url": "https://github.com/FIX94/GetExtTypePatcher",
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
-    },
-    {
       "id": "tool-wit",
       "filename": "wit.exe",
       "exact_version": "v3.05a-r8638",

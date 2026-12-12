@@ -17,7 +17,6 @@ namespace UWUVCI_AIO_WPF.Classes
             "goomba.gba",
             "nintendont.dol",
             "nintendont_force.dol",
-            "GetExtTypePatcher.exe",
             "wit.exe",
             "wstrt.exe",
             "cygwin1.dll",

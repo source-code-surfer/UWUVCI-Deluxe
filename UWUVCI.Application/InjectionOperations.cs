@@ -571,18 +571,10 @@ namespace UWUVCI.Application
             {
                 ctx.ProgressReporter.ReportMessage("Patching ROM (Force CC)...");
 
-                var tikSteps = new System.Collections.Generic.List<Ports.InteractiveStep>
-                {
-                    new Ports.InteractiveStep { Input = string.Empty, SettleMs = 2000 }
-                };
-
-                ctx.InteractiveToolRunner.Run(new Ports.ToolInvocation
-                {
-                    ToolId = "tool-getexttypepatcher",
-                    Executable = Path.Combine(toolsPath, "GetExtTypePatcher.exe"),
-                    Arguments = new[] { "\"" + Path.Combine(tempPath, "TEMP", "DATA", "sys", "main.dol") + "\"", "-nc" },
-                    WorkingDirectory = ctx.Environment.CurrentDirectory
-                }, tikSteps, int.MaxValue);
+                string getExtDol = Path.Combine(tempPath, "TEMP", "DATA", "sys", "main.dol");
+                byte[] dolData = ctx.FileSystem.ReadAllBytes(getExtDol);
+                UWUVCI_AIO_WPF.Classes.GetExtTypePatcher.Patch(dolData);
+                ctx.FileSystem.WriteAllBytes(getExtDol, dolData);
 
                 ctx.ProgressReporter.ReportProgress(35);
             }

@@ -67,6 +67,7 @@ namespace UWUVCI.RegressionTests
             Run("wii-vmc SMART video mode patch flips NTSC<->PAL", WiiVideoModePatcherTests.Run);
             Run("nincfg.bin generator matches NintendontConfig layout", NintendontConfigGeneratorTests.Run);
             Run("GBA alldata PSB injector matches inject_gba reference", GbaPsbInjectorTests.Run);
+            Run("GetExtTypePatcher patches GetExtType function in main.dol", GetExtTypePatcherTests.Run);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
             if (args.Length > 0)
