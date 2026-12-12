@@ -29,7 +29,6 @@ namespace UWUVCI_AIO_WPF.UI.Frames.InjectFrames.Configurations
             else if (mvm.GameConfiguration.Console == GameConsoles.NDS)
             {
                 nds.Visibility = Visibility.Visible;
-                ndsLayout.Visibility = Visibility.Visible;
             }
         }
 
@@ -466,25 +465,5 @@ namespace UWUVCI_AIO_WPF.UI.Frames.InjectFrames.Configurations
             throw new NotImplementedException();
         }
 
-        private void STLayoutFalse_Checked(object sender, RoutedEventArgs e)
-        {
-            if (mvm != null)
-                mvm.STLayout = false;
-        }
-
-        private void STLayoutTrue_Checked(object sender, RoutedEventArgs e)
-        {
-            mvm.STLayout = true;
-        }
-        private void DSLayoutFalse_Checked(object sender, RoutedEventArgs e)
-        {
-            if (mvm != null)
-                mvm.DSLayout = false;
-        }
-
-        private void DSLayoutTrue_Checked(object sender, RoutedEventArgs e)
-        {
-            mvm.DSLayout = true;
-        }
     }
 }

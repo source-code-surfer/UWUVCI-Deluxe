@@ -199,14 +199,6 @@ namespace UWUVCI.Application
                 ctx.FileSystem.DeleteFile(zipLocation);
             ctx.FileSystem.Copy(injectRomPath, romPath, true);
 
-            if (ctx.InjectionConfig.DS_Layout)
-            {
-                ctx.ProgressReporter.ReportMessage("Adding additional DS layout screens...");
-                string screensDir = Path.Combine(ctx.Environment.CurrentDirectory, "bin", "temp", "DSLayoutScreens");
-                ctx.Archive.ExtractToDirectory(Path.Combine(toolsPath, "DSLayoutScreens.zip"), screensDir);
-                FileSystemOperations.CopyDirectory(ctx.FileSystem, Path.Combine(screensDir, ctx.InjectionConfig.ST_Layout ? "Phatnom Hourglass" : "All"), baseRomPath, true);
-            }
-
             if (ctx.InjectionConfig.Brightness != 80 || ctx.InjectionConfig.PixelArtUpscaler != 0)
             {
                 ctx.ProgressReporter.ReportMessage("Updating configuration_cafe.json...");

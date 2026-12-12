@@ -219,7 +219,6 @@ namespace UWUVCI_AIO_WPF
             mvm.RemoveDithering = false;
             mvm.HalfVFilter = false;
             mvm.PixelArtUpscaler = 0;
-            mvm.DSLayout = false;
 
             mvm.RemoveCreatedIMG();
             mvm.isDoneMW();

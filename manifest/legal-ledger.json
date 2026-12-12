@@ -207,13 +207,6 @@
       "notes": "MIT (FIX94); exe sha pinned from NicoAICP/UWUVCI-Tools"
     },
     {
-      "id": "archive-dslayoutscreens",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/DSLayoutScreens.zip",
-      "notes": "Nintendo NDS VC presentation art; replace with our own layout screens in a later milestone"
-    },
-    {
       "id": "lib-cygcrypto",
       "license": "OpenSSL",
       "redistribution": "allowed",

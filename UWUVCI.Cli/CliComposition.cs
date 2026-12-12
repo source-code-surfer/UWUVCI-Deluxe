@@ -182,8 +182,6 @@ namespace UWUVCI.Cli
 
     internal sealed class CliInjectionConfigReader : IInjectionConfigReader
     {
-        public bool DS_Layout => false;
-        public bool ST_Layout => false;
         public int Brightness => 80;
         public int PixelArtUpscaler => 0;
     }

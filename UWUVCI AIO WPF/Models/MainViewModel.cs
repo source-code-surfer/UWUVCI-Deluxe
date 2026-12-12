@@ -333,27 +333,7 @@ namespace UWUVCI_AIO_WPF
 
         private int brightness = 80;
         private int pixelArtUpscaler = 0;
-        private bool dsLayout = false;
-        private bool stLayout = false;
 
-        public bool DSLayout
-        {
-            get { return dsLayout; }
-            set
-            {
-                dsLayout = value;
-                OnPropertyChanged();
-            }
-        }
-        public bool STLayout
-        {
-            get { return stLayout; }
-            set
-            {
-                stLayout = value;
-                OnPropertyChanged();
-            }
-        }
         public int Brightness
         {
             get { return brightness; }

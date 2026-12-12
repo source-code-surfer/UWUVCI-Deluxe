@@ -640,30 +640,6 @@
       "blocked_reason": null
     },
     {
-      "id": "archive-dslayoutscreens",
-      "filename": "DSLayoutScreens.zip",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/DSLayoutScreens.zip",
-      "sha256": "f8e685e5afca769db1088ae316b70da08dc42b616316308fd52a344e5fa03cd3",
-      "license": "unresolved",
-      "license_evidence_url": null,
-      "signature": null,
-      "archive_members": [
-        "Phatnom Hourglass/ content textures + config + strings",
-        "All/ content textures + config + strings"
-      ],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "Nintendo NDS VC presentation art; replace with our own layout screens in a later milestone"
-    },
-    {
       "id": "lib-cygcrypto",
       "filename": "cygcrypto-1.1.dll",
       "exact_version": null,

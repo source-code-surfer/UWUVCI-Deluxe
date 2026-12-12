@@ -199,8 +199,6 @@ namespace UWUVCI_AIO_WPF.Adapters
     {
         private readonly UWUVCI_AIO_WPF.MainViewModel viewModel;
         public InjectionConfigReaderAdapter(UWUVCI_AIO_WPF.MainViewModel viewModel) { this.viewModel = viewModel; }
-        public bool DS_Layout => viewModel.DSLayout;
-        public bool ST_Layout => viewModel.STLayout;
         public int Brightness => viewModel.Brightness;
         public int PixelArtUpscaler => viewModel.PixelArtUpscaler;
     }

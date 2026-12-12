@@ -43,7 +43,6 @@ namespace UWUVCI_AIO_WPF.Classes
             "gba1.zip",
             "gba2.zip",
             "c2w_patcher.exe",
-            "DSLayoutScreens.zip",
             "cygcrypto-1.1.dll",
             "cygncursesw-10.dll"
         };
