@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\UWUVCI.Core\UWUVCI.Core.csproj" />
+    <ProjectReference Include="..\external\NKit\NKit\NKit.csproj" />
   </ItemGroup>
 
 </Project>

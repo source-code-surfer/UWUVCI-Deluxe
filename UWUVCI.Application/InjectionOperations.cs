@@ -651,12 +651,7 @@ namespace UWUVCI.Application
 
             string firmwareSource = sourceDiscPath;
             if (sourceDiscPath.ToLower().Contains("nkit") || sourceDiscPath.ToLower().Contains("gcz"))
-            {
-                RunTool(ctx, "tool-converttoiso", Path.Combine(toolsPath, "ConvertToIso.exe"), new[] { "\"" + sourceDiscPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
-                firmwareSource = Path.Combine(ctx.Environment.CurrentDirectory, "out.iso");
-                if (!fs.FileExists(firmwareSource))
-                    throw new Exception("nkit");
-            }
+                firmwareSource = NKitConverter.ConvertToIso(sourceDiscPath, tempPath);
             PrepareGcBase(ctx, firmwareSource, tempPath);
             ctx.ProgressReporter.ReportProgress(20);
             ctx.ProgressReporter.ReportMessage("Applying Nintendont");
@@ -674,59 +669,17 @@ namespace UWUVCI.Application
             ctx.ProgressReporter.ReportMessage("Injecting GameCube Game into NintendontBase...");
             if (dontTrim)
             {
-                if (romPath.ToLower().Contains("nkit.iso"))
-                {
-                    RunTool(ctx, "tool-converttoiso", Path.Combine(toolsPath, "ConvertToIso.exe"), new[] { "\"" + romPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
-                    if (!fs.FileExists(Path.Combine(toolsPath, "out.iso")))
-                    {
-                        throw new Exception("nkit");
-                    }
-                    fs.Copy(Path.Combine(toolsPath, "out.iso"), Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
-                }
+                if (romPath.ToLower().Contains("nkit.iso") || romPath.ToLower().Contains("gcz"))
+                    fs.Copy(NKitConverter.ConvertToIso(romPath, tempPath), Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
                 else
-                {
-                    if (romPath.ToLower().Contains("gcz"))
-                    {
-                        RunTool(ctx, "tool-converttoiso", Path.Combine(toolsPath, "ConvertToIso.exe"), new[] { "\"" + romPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
-                        if (!fs.FileExists(Path.Combine(toolsPath, "out.iso")))
-                        {
-                            throw new Exception("nkit");
-                        }
-                        fs.Copy(Path.Combine(toolsPath, "out.iso"), Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
-                    }
-                    else
-                    {
-                        fs.Copy(romPath, Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
-                    }
-                }
+                    fs.Copy(romPath, Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
             }
             else
             {
-                if (romPath.ToLower().Contains("iso") || romPath.ToLower().Contains("gcm"))
-                {
-                    RunTool(ctx, "tool-converttonkit", Path.Combine(toolsPath, "ConvertToNKit.exe"), new[] { "\"" + romPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
-                    if (!fs.FileExists(Path.Combine(toolsPath, "out.nkit.iso")))
-                    {
-                        throw new Exception("nkit");
-                    }
-                    fs.Copy(Path.Combine(toolsPath, "out.nkit.iso"), Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
-                }
+                if (romPath.ToLower().Contains("iso") || romPath.ToLower().Contains("gcm") || romPath.ToLower().Contains("gcz"))
+                    fs.Copy(NKitConverter.ConvertToNkit(romPath, tempPath, true), Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
                 else
-                {
-                    if (romPath.ToLower().Contains("gcz"))
-                    {
-                        RunTool(ctx, "tool-converttonkit", Path.Combine(toolsPath, "ConvertToNKit.exe"), new[] { "\"" + romPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
-                        if (!fs.FileExists(Path.Combine(toolsPath, "out.nkit.iso")))
-                        {
-                            throw new Exception("nkit");
-                        }
-                        fs.Copy(Path.Combine(toolsPath, "out.nkit.iso"), Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
-                    }
-                    else
-                    {
-                        fs.Copy(romPath, Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
-                    }
-                }
+                    fs.Copy(romPath, Path.Combine(tempPath, "TempBase", "files", "game.iso"), true);
             }
 
             if (gc2rom != "" && fs.FileExists(gc2rom))
@@ -734,46 +687,18 @@ namespace UWUVCI.Application
                 if (dontTrim)
                 {
                     if (gc2rom.Contains("nkit"))
-                    {
-                        RunTool(ctx, "tool-converttoiso", Path.Combine(toolsPath, "ConvertToIso.exe"), new[] { "\"" + gc2rom + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
-                        if (!fs.FileExists(Path.Combine(toolsPath, "out(Disc 1).iso")))
-                        {
-                            throw new Exception("nkit");
-                        }
-                        fs.Copy(Path.Combine(toolsPath, "out(Disc 1).iso"), Path.Combine(tempPath, "TempBase", "files", "disc2.iso"), true);
-                    }
+                        fs.Copy(NKitConverter.ConvertToIso(gc2rom, tempPath), Path.Combine(tempPath, "TempBase", "files", "disc2.iso"), true);
                     else
-                    {
                         fs.Copy(gc2rom, Path.Combine(tempPath, "TempBase", "files", "disc2.iso"), true);
-                    }
                 }
                 else
                 {
                     if (gc2rom.ToLower().Contains("iso") || gc2rom.ToLower().Contains("gcm"))
-                    {
-                        RunTool(ctx, "tool-converttonkit", Path.Combine(toolsPath, "ConvertToNKit.exe"), new[] { "\"" + gc2rom + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
-                        if (!fs.FileExists(Path.Combine(toolsPath, "out(Disc 1).nkit.iso")))
-                        {
-                            throw new Exception("nkit");
-                        }
-                        fs.Copy(Path.Combine(toolsPath, "out(Disc 1).nkit.iso"), Path.Combine(tempPath, "TempBase", "files", "disc2.iso"), true);
-                    }
+                        fs.Copy(NKitConverter.ConvertToNkit(gc2rom, tempPath, true), Path.Combine(tempPath, "TempBase", "files", "disc2.iso"), true);
+                    else if (romPath.ToLower().Contains("gcz"))
+                        fs.Copy(NKitConverter.ConvertToNkit(romPath, tempPath, true), Path.Combine(tempPath, "TempBase", "files", "disc2.iso"), true);
                     else
-                    {
-                        if (romPath.ToLower().Contains("gcz"))
-                        {
-                            RunTool(ctx, "tool-converttonkit", Path.Combine(toolsPath, "ConvertToNKit.exe"), new[] { "\"" + romPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
-                            if (!fs.FileExists(Path.Combine(toolsPath, "out(Disc 1).nkit.iso")))
-                            {
-                                throw new Exception("nkit");
-                            }
-                            fs.Copy(Path.Combine(toolsPath, "out(Disc 1).nkit.iso"), Path.Combine(tempPath, "TempBase", "files", "disc2.iso"), true);
-                        }
-                        else
-                        {
-                            fs.Copy(romPath, Path.Combine(tempPath, "TempBase", "files", "disc2.iso"), true);
-                        }
-                    }
+                        fs.Copy(romPath, Path.Combine(tempPath, "TempBase", "files", "disc2.iso"), true);
                 }
             }
 
