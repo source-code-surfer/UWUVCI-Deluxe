@@ -396,7 +396,8 @@ namespace UWUVCI_AIO_WPF
             string savedir = Directory.GetCurrentDirectory();
             mvvm.msg = "Extracting Forwarder Base...";
 
-            UWUVCI.Application.InjectionOperations.WiiForwarderPrepare(Context, romPath, toolsPath, tempPath, "BASE.zip", "forwarder.dol");
+            mvm.GetDonorDiscPath();
+            UWUVCI.Application.InjectionOperations.WiiForwarderPrepare(Context, romPath, toolsPath, tempPath, mvm.DonorDiscPath, "forwarder.dol");
 
             mvvm.Progress = 20;
             mvvm.msg = "Setting up Forwarder...";
@@ -493,7 +494,8 @@ namespace UWUVCI_AIO_WPF
             string savedir = Directory.GetCurrentDirectory();
             mvvm.msg = "Extracting Homebrew Base...";
 
-            UWUVCI.Application.InjectionOperations.WiiHomebrewPrepare(Context, romPath, toolsPath, tempPath, "BASE.zip");
+            mvm.GetDonorDiscPath();
+            UWUVCI.Application.InjectionOperations.WiiHomebrewPrepare(Context, romPath, toolsPath, tempPath, mvm.DonorDiscPath);
 
             mvvm.Progress = 20;
             mvvm.msg = "Injecting DOL...";
@@ -1010,7 +1012,6 @@ namespace UWUVCI_AIO_WPF
                         File.Delete(Path.Combine(baseRomPath, "meta", "bootLogoTex.tga"));
                         File.Move(Path.Combine(imgPath, "bootLogoTex.tga"), Path.Combine(baseRomPath, "meta", "bootLogoTex.tga"));
                     }
-                }
             }
             catch (Exception e)
             {

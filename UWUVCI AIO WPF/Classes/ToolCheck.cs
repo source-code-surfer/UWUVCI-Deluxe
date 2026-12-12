@@ -26,7 +26,6 @@ namespace UWUVCI_AIO_WPF.Classes
             "cygz.dll",
             "cyggcc_s-1.dll",
             "NintendontConfig.exe",
-            "BASE.zip",
             "iconTex.tga",
             "wii-vmc.exe",
             "bootTvTex.png",

@@ -63,6 +63,7 @@ namespace UWUVCI.RegressionTests
             Run("verified WUP install hashes match the parity catalog", TestGbaWupFixtureHashes);
             Run("nfs2iso2nfs args built from Wii config", TestBuildNfs2Iso2NfsArgs);
             Run("Application CopyDirectory runs against an in-memory IFileSystem fake", TestCopyDirectoryThroughFileSystemFake);
+            Run("GC disc system files extract from raw disc", GcDiscSystemFilesTests.Run);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
             if (args.Length > 0)

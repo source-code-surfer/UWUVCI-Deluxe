@@ -88,13 +88,6 @@
       "notes": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
     },
     {
-      "id": "data-base-zip",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/BASE.zip",
-      "notes": "Nintendo Wii disc firmware (apploader.img/boot.bin/bi2.bin); user-supplied, not redistributable"
-    },
-    {
       "id": "data-icon-tex-tga",
       "license": "unresolved",
       "redistribution": "blocked",

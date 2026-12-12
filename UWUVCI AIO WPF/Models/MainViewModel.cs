@@ -74,6 +74,20 @@ namespace UWUVCI_AIO_WPF
             }
         }
 
+        public string DonorDiscPath { get; set; }
+
+        public void GetDonorDiscPath()
+        {
+            if (!string.IsNullOrEmpty(DonorDiscPath) && System.IO.File.Exists(DonorDiscPath))
+                return;
+            using (var dialog = new System.Windows.Forms.OpenFileDialog())
+            {
+                dialog.Filter = "GameCube/Wii Disc (*.iso; *.gcm) | *.iso;*.gcm";
+                if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+                    DonorDiscPath = dialog.FileName;
+            }
+        }
+
         public bool jppatch = false;
         public bool pixelperfect = false;
 

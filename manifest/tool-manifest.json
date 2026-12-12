@@ -262,34 +262,6 @@
       "blocked_reason": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
     },
     {
-      "id": "data-base-zip",
-      "filename": "BASE.zip",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/BASE.zip",
-      "sha256": "c493e4899d4a569d8008e55aece676b4ee66e9bec0a115e855e7233820c8d613",
-      "license": "unresolved",
-      "license_evidence_url": null,
-      "signature": null,
-      "archive_members": [
-        "BASE/disc/header.bin",
-        "BASE/disc/region.bin",
-        "BASE/setup.txt",
-        "BASE/sys/apploader.img",
-        "BASE/sys/bi2.bin",
-        "BASE/sys/boot.bin"
-      ],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "Nintendo Wii disc firmware (apploader.img/boot.bin/bi2.bin); user-supplied, not redistributable"
-    },
-    {
       "id": "data-icon-tex-tga",
       "filename": "iconTex.tga",
       "exact_version": null,

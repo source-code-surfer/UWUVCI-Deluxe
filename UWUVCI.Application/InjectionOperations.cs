@@ -130,9 +130,9 @@ namespace UWUVCI.Application
             RunTool(ctx, "tool-nfs2iso2nfs", exe, new[] { args }, contentDir, int.MaxValue);
         }
 
-        public static void WiiForwarderPrepare(InjectionContext ctx, string romPath, string toolPath, string tempPath, string baseZipName, string forwarderDolName)
+        public static void WiiForwarderPrepare(InjectionContext ctx, string romPath, string toolPath, string tempPath, string sourceDiscPath, string forwarderDolName)
         {
-            PrepareWiiBase(ctx, toolPath, tempPath, baseZipName);
+            PrepareGcBase(ctx, sourceDiscPath, tempPath);
 
             string dst = Path.Combine(tempPath, "TempBase");
             byte[] header = new byte[4];
@@ -146,26 +146,34 @@ namespace UWUVCI.Application
             ctx.FileSystem.Copy(Path.Combine(toolPath, forwarderDolName), Path.Combine(dst, "sys", "main.dol"), true);
         }
 
-        public static void WiiHomebrewPrepare(InjectionContext ctx, string romPath, string toolPath, string tempPath, string baseZipName)
+        public static void WiiHomebrewPrepare(InjectionContext ctx, string romPath, string toolPath, string tempPath, string sourceDiscPath)
         {
-            PrepareWiiBase(ctx, toolPath, tempPath, baseZipName);
+            PrepareGcBase(ctx, sourceDiscPath, tempPath);
             string dst = Path.Combine(tempPath, "TempBase");
             ctx.FileSystem.Copy(romPath, Path.Combine(dst, "sys", "main.dol"), true);
         }
 
-        private static void PrepareWiiBase(InjectionContext ctx, string toolPath, string tempPath, string baseZipName)
+        private static void PrepareGcBase(InjectionContext ctx, string sourceDiscPath, string tempPath)
         {
             var fs = ctx.FileSystem;
-            string zipLocation = Path.Combine(toolPath, baseZipName);
-            ctx.Archive.ExtractToDirectory(zipLocation, tempPath);
-
-            string src = Path.Combine(tempPath, "BASE");
             string dst = Path.Combine(tempPath, "TempBase");
-            foreach (string file in fs.EnumerateFiles(src, "*", SearchOption.AllDirectories))
+            if (fs.DirectoryExists(dst))
+                fs.DeleteDirectory(dst, true);
+            fs.CreateDirectory(Path.Combine(dst, "sys"));
+            fs.CreateDirectory(Path.Combine(dst, "files"));
+            fs.CreateDirectory(Path.Combine(dst, "disc"));
+
+            using (Stream disc = fs.OpenRead(sourceDiscPath))
             {
-                string rel = file.Substring(src.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-                fs.Copy(file, Path.Combine(dst, rel), true);
+                UWUVCI_AIO_WPF.Classes.GcDiscSystemFiles.Extract(disc, out byte[] bootBin, out byte[] bi2Bin,
+                    out byte[] apploader, out byte[] headerBin, out byte[] regionBin);
+                fs.WriteAllBytes(Path.Combine(dst, "sys", "boot.bin"), bootBin);
+                fs.WriteAllBytes(Path.Combine(dst, "sys", "bi2.bin"), bi2Bin);
+                fs.WriteAllBytes(Path.Combine(dst, "sys", "apploader.img"), apploader);
+                fs.WriteAllBytes(Path.Combine(dst, "disc", "header.bin"), headerBin);
+                fs.WriteAllBytes(Path.Combine(dst, "disc", "region.bin"), regionBin);
             }
+            fs.WriteAllBytes(Path.Combine(dst, "setup.txt"), UWUVCI_AIO_WPF.Classes.GcDiscSystemFiles.ReadSetupTxt());
         }
 
         public static void InjectRom(InjectionContext ctx, string baseRomPath, string injectRomPath, string toolsPath)
@@ -641,13 +649,15 @@ namespace UWUVCI.Application
             var fs = ctx.FileSystem;
             ctx.ProgressReporter.ReportMessage("Extracting Nintendont Base...");
 
-            if (fs.DirectoryExists(Path.Combine(tempPath, "TempBase")))
-                fs.DeleteDirectory(Path.Combine(tempPath, "TempBase"), true);
-
-            fs.CreateDirectory(Path.Combine(tempPath, "TempBase"));
-            ctx.Archive.ExtractToDirectory(Path.Combine(toolsPath, "BASE.zip"), tempPath);
-
-            FileSystemOperations.CopyDirectory(fs, Path.Combine(tempPath, "BASE"), Path.Combine(tempPath, "TempBase"), true);
+            string firmwareSource = romPath;
+            if (romPath.ToLower().Contains("nkit") || romPath.ToLower().Contains("gcz"))
+            {
+                RunTool(ctx, "tool-converttoiso", Path.Combine(toolsPath, "ConvertToIso.exe"), new[] { "\"" + romPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                firmwareSource = Path.Combine(ctx.Environment.CurrentDirectory, "out.iso");
+                if (!fs.FileExists(firmwareSource))
+                    throw new Exception("nkit");
+            }
+            PrepareGcBase(ctx, firmwareSource, tempPath);
             ctx.ProgressReporter.ReportProgress(20);
             ctx.ProgressReporter.ReportMessage("Applying Nintendont");
             if (force)
