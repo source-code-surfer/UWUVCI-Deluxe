@@ -64,6 +64,7 @@ namespace UWUVCI.RegressionTests
             Run("nfs2iso2nfs args built from Wii config", TestBuildNfs2Iso2NfsArgs);
             Run("Application CopyDirectory runs against an in-memory IFileSystem fake", TestCopyDirectoryThroughFileSystemFake);
             Run("GC disc system files extract from raw disc", GcDiscSystemFilesTests.Run);
+            Run("wii-vmc SMART video mode patch flips NTSC<->PAL", WiiVideoModePatcherTests.Run);
 
             Console.WriteLine($"{passed} passed; {failed} failed.");
             if (args.Length > 0)

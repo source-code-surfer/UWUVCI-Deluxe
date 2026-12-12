@@ -27,7 +27,6 @@ namespace UWUVCI_AIO_WPF.Classes
             "cyggcc_s-1.dll",
             "NintendontConfig.exe",
             "iconTex.tga",
-            "wii-vmc.exe",
             "bootTvTex.png",
             "font.otf",
             "ChangeAspectRatio.exe",

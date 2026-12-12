@@ -572,25 +572,14 @@ namespace UWUVCI.Application
             {
                 ctx.ProgressReporter.ReportMessage("Video Patching ROM...");
 
-                string sysDir = Path.Combine(tempPath, "TEMP", "DATA", "sys");
-                fs.Copy(Path.Combine(toolsPath, "wii-vmc.exe"), Path.Combine(sysDir, "wii-vmc.exe"), true);
+                string mainDolPath = Path.Combine(tempPath, "TEMP", "DATA", "sys", "main.dol");
+                byte[] dol = fs.ReadAllBytes(mainDolPath);
+                if (toPal)
+                    UWUVCI_AIO_WPF.Classes.WiiVideoModePatcher.PatchNtscToPal(dol);
+                else
+                    UWUVCI_AIO_WPF.Classes.WiiVideoModePatcher.PatchPalToNtsc(dol);
+                fs.WriteAllBytes(mainDolPath, dol);
 
-                var steps = new System.Collections.Generic.List<Ports.InteractiveStep>
-                {
-                    new Ports.InteractiveStep { Input = "a", SettleMs = 1000 },
-                    new Ports.InteractiveStep { Input = toPal ? "1" : "2", SettleMs = 2000 },
-                    new Ports.InteractiveStep { Input = string.Empty, SettleMs = 2000 }
-                };
-
-                ctx.InteractiveToolRunner.Run(new Ports.ToolInvocation
-                {
-                    ToolId = "tool-wii-vmc",
-                    Executable = "wii-vmc.exe",
-                    Arguments = new[] { "main.dol" },
-                    WorkingDirectory = sysDir
-                }, steps, int.MaxValue);
-
-                fs.DeleteFile(Path.Combine(sysDir, "wii-vmc.exe"));
                 ctx.ProgressReporter.ReportProgress(40);
             }
 

@@ -95,13 +95,6 @@
       "notes": "to be replaced with our own icon template (blank placeholder now, art in a later milestone)"
     },
     {
-      "id": "tool-wii-vmc",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/wii-vmc.exe",
-      "notes": "bundled in TeconmoonWiiVCInjector (unlicensed repo); sha pinned from NicoAICP/UWUVCI-Tools"
-    },
-    {
       "id": "data-boottvtex-png",
       "license": "unresolved",
       "redistribution": "blocked",
