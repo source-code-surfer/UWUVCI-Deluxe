@@ -515,7 +515,8 @@ namespace UWUVCI_AIO_WPF
 
         private  void GC(string romPath, MainViewModel mvm, bool force)
         {
-            UWUVCI.Application.InjectionOperations.GCN(Context, romPath, baseRomPath, toolsPath, tempPath, mvm.donttrim, force, mvm.gc2rom);
+            mvm.GetDonorDiscPath();
+            UWUVCI.Application.InjectionOperations.GCN(Context, romPath, baseRomPath, toolsPath, tempPath, mvm.DonorDiscPath, mvm.donttrim, force, mvm.gc2rom);
         }
 
 

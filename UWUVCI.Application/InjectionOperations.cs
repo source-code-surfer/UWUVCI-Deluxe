@@ -643,16 +643,16 @@ namespace UWUVCI.Application
             ctx.ProgressReporter.ReportProgress(80);
         }
 
-        public static void GCN(InjectionContext ctx, string romPath, string baseRomPath, string toolsPath, string tempPath,
+        public static void GCN(InjectionContext ctx, string romPath, string baseRomPath, string toolsPath, string tempPath, string sourceDiscPath,
             bool dontTrim, bool force, string gc2rom)
         {
             var fs = ctx.FileSystem;
             ctx.ProgressReporter.ReportMessage("Extracting Nintendont Base...");
 
-            string firmwareSource = romPath;
-            if (romPath.ToLower().Contains("nkit") || romPath.ToLower().Contains("gcz"))
+            string firmwareSource = sourceDiscPath;
+            if (sourceDiscPath.ToLower().Contains("nkit") || sourceDiscPath.ToLower().Contains("gcz"))
             {
-                RunTool(ctx, "tool-converttoiso", Path.Combine(toolsPath, "ConvertToIso.exe"), new[] { "\"" + romPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                RunTool(ctx, "tool-converttoiso", Path.Combine(toolsPath, "ConvertToIso.exe"), new[] { "\"" + sourceDiscPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
                 firmwareSource = Path.Combine(ctx.Environment.CurrentDirectory, "out.iso");
                 if (!fs.FileExists(firmwareSource))
                     throw new Exception("nkit");

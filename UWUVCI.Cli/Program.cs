@@ -133,7 +133,7 @@ namespace UWUVCI.Cli
                         gctPath);
                     break;
                 case "gc":
-                    InjectionOperations.GCN(ctx, rom, basePath, toolsPath, tempPath,
+                    InjectionOperations.GCN(ctx, rom, basePath, toolsPath, tempPath, rom,
                         dontTrim: false, force43, gc2rom);
                     break;
                 default:
