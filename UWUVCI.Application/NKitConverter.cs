@@ -29,7 +29,7 @@ namespace UWUVCI.Application
             {
                 ["in"] = inputPath,
                 ["task"] = "convert",
-                ["out"] = outputDirectory,
+                ["out"] = outputDir,
                 ["convert"] = format,
             });
 
@@ -37,7 +37,7 @@ namespace UWUVCI.Application
 
             using (CancellationTokenSource cancel = new CancellationTokenSource())
             {
-                SourceFile file = SourceFiles.Scan(settings.In, settings.R, settings.Arc, validOnly: true, log: log, cancel: cancel.Token).FirstOrDefault();
+                SourceFile file = SourceFiles.ScanGrouped(settings.In, settings.R, settings.Arc, true, log, cancel.Token, allowRealFolderFormat: true).FirstOrDefault();
                 if (file == null)
                     throw new InvalidOperationException("NKit could not open the disc image: " + inputPath);
 
@@ -46,9 +46,12 @@ namespace UWUVCI.Application
                     throw new InvalidOperationException("NKit convert failed: " + results.ErrorMsg);
             }
 
-            string extension = format.Split(':')[0].TrimStart('.');
-            return Directory.GetFiles(outputDir, "*." + extension, SearchOption.TopDirectoryOnly)
-                .FirstOrDefault() ?? throw new InvalidOperationException("NKit produced no ." + extension + " output for " + inputPath);
+            string suffix = format == "iso" ? ".iso" : format == "nkitiso" ? ".nkit.iso" : "." + format;
+            string produced = Directory.GetFiles(outputDir, "*", SearchOption.AllDirectories)
+                .FirstOrDefault(f => f.EndsWith(suffix, StringComparison.OrdinalIgnoreCase));
+            if (produced == null)
+                throw new InvalidOperationException("NKit produced no " + suffix + " output for " + inputPath + ". Output dir files: [" + string.Join(", ", Directory.GetFiles(outputDir, "*", SearchOption.AllDirectories)) + "]");
+            return produced;
         }
     }
 }
