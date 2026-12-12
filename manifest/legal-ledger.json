@@ -144,13 +144,6 @@
       "notes": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
     },
     {
-      "id": "tool-wglp",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/wglp.exe",
-      "notes": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
-    },
-    {
       "id": "data-font-otf",
       "license": "unresolved",
       "redistribution": "blocked",

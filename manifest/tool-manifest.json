@@ -430,27 +430,6 @@
       "blocked_reason": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
     },
     {
-      "id": "tool-wglp",
-      "filename": "wglp.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/wglp.exe",
-      "sha256": "d3369628c933f5647acf405c868ed41da1a1b8bcda190f7e51ae694c24ef7281",
-      "license": "unresolved",
-      "license_evidence_url": null,
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "sha pinned (NicoAICP, byte-identical to user Downloads); no upstream/license identified"
-    },
-    {
       "id": "data-font-otf",
       "filename": "font.otf",
       "exact_version": null,

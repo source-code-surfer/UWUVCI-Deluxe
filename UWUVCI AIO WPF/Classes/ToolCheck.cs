@@ -34,7 +34,6 @@ namespace UWUVCI_AIO_WPF.Classes
             "SharpCompress.dll",
             "NKit.dll.config",
             "ConvertToNKit.exe",
-            "wglp.exe",
             "font.otf",
             "ChangeAspectRatio.exe",
             "font2.ttf",
