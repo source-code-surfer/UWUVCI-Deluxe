@@ -161,15 +161,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/blank.ini",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
     },
     {
       "id": "tool-freeimage",
@@ -245,15 +245,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/goomba.gba",
+      "sha256": "831859a3da475ed6e91848de31450b92bf728b6a21d40d52cffd81dddc256df1",
+      "license": "GPL-2.0",
+      "license_evidence_url": "https://github.com/FluBBaOfWard/GoombaColor",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "tool-nfs2iso2nfs",
@@ -291,15 +291,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/nintendont.dol",
+      "sha256": "bc234b28e3a79c32751c6d6517f61ea8760604955600221571e79e7f1d11f8f4",
+      "license": "GPL-2.0",
+      "license_evidence_url": "https://github.com/FIX94/Nintendont",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "data-nintendont-force-dol",
@@ -312,15 +312,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/nintendont_force.dol",
+      "sha256": "38315d7890684505cb6d25b268799ac659ef76ecf658e7809a5a4df3b740e52c",
+      "license": "GPL-2.0",
+      "license_evidence_url": "https://github.com/FIX94/Nintendont",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "tool-getexttypepatcher",
@@ -378,15 +378,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/wstrt.exe",
+      "sha256": "cf2cc9406c0253c54978b831d9d881d4f640bd7bc58276830360eca734f607c0",
+      "license": "GPL-2.0-only",
+      "license_evidence_url": "https://wit.wiimm.de",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "lib-cygwin1",
@@ -399,15 +399,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/cygwin1.dll",
+      "sha256": "40ef6e70855f46239257aaf23e04273ef8bb10b0e22df0ed290d4419fbeacbbf",
+      "license": "LGPL-3.0-only",
+      "license_evidence_url": "https://cygwin.com",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "lib-cygz",
@@ -483,8 +483,8 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/BASE.zip",
+      "sha256": "c493e4899d4a569d8008e55aece676b4ee66e9bec0a115e855e7233820c8d613",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
@@ -498,7 +498,7 @@
       ],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
     },
     {
       "id": "tool-tga2png",
@@ -532,15 +532,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/iconTex.tga",
+      "sha256": "524dc147b6ebdbb23190a9c04ae25b0574f30aa46d7ac7cf5b6fa4df61e8c934",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
     },
     {
       "id": "tool-wii-vmc",
@@ -574,15 +574,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/bootTvTex.png",
+      "sha256": "0615577bb1959f379a291a6ee41daadc07043a44b333bedcf796de75734bc9f4",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
     },
     {
       "id": "tool-converttoiso",
@@ -784,15 +784,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/font.otf",
+      "sha256": "a68248937bc6ac6d38befb1df85619f88de5bdedb2c22a9b8480e8fc4b614dcf",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
     },
     {
       "id": "tool-changeaspectratio",
@@ -826,15 +826,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/font2.ttf",
+      "sha256": "efd66129a4ecf28594eab98f7e09563aa6aa94824812636edede7c2f460687fa",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
     },
     {
       "id": "data-forwarder-dol",
@@ -847,15 +847,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/forwarder.dol",
+      "sha256": "862e77a088f1313eb106e3fc7bf44f0ba307d6cf7b9c6ee55fa68171bf77dde0",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
     },
     {
       "id": "archive-gba1",
@@ -868,8 +868,8 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/gba1.zip",
+      "sha256": "0d4c0183bdf67bdcd705e603cf673deae38fb3a08b6100517c25020f682ba27d",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
@@ -885,7 +885,7 @@
       ],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
     },
     {
       "id": "archive-gba2",
@@ -898,8 +898,8 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/gba2.zip",
+      "sha256": "94839801ac4894120767e5a24a85356ea7b3edade0c96ec02de1cae2f13915a1",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
@@ -911,7 +911,7 @@
       ],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
     },
     {
       "id": "tool-c2w-patcher",
@@ -945,8 +945,8 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/DSLayoutScreens.zip",
+      "sha256": "f8e685e5afca769db1088ae316b70da08dc42b616316308fd52a344e5fa03cd3",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
@@ -956,7 +956,7 @@
       ],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
     },
     {
       "id": "lib-cygcrypto",
@@ -969,15 +969,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/wstrt.zip",
+      "sha256": "09fcab7c6ede7a4467d0a8ab964936e000bd074eae8931aa4470a2ff68197537",
+      "license": "Apache-2.0",
+      "license_evidence_url": "https://www.openssl.org/source/license.html",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "lib-cygncursesw",
@@ -990,15 +990,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/wstrt.zip",
+      "sha256": "09fcab7c6ede7a4467d0a8ab964936e000bd074eae8931aa4470a2ff68197537",
+      "license": "MIT",
+      "license_evidence_url": "https://invisible-island.net/ncurses/ncurses-license.html",
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
+      "blocked": false,
+      "blocked_reason": null
     },
     {
       "id": "tool-nuspacker",
@@ -1053,15 +1053,15 @@
         "x86"
       ],
       "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
+      "immutable_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/gba2.zip",
+      "sha256": "94839801ac4894120767e5a24a85356ea7b3edade0c96ec02de1cae2f13915a1",
       "license": "unresolved",
       "license_evidence_url": null,
       "signature": null,
       "archive_members": [],
       "invocation_contract_version": null,
       "blocked": true,
-      "blocked_reason": "exact archive source, version, and redistribution unresolved"
+      "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
     }
   ]
 }

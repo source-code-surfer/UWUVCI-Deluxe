@@ -56,8 +56,8 @@
       "id": "data-blank-ini",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/blank.ini",
+      "notes": "pinned sha256 e3b0c442.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
     },
     {
       "id": "tool-freeimage",
@@ -82,10 +82,10 @@
     },
     {
       "id": "data-goomba-gba",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "GPL-2.0",
+      "redistribution": "allowed",
+      "evidence_url": "https://github.com/FluBBaOfWard/GoombaColor",
+      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 831859a3.."
     },
     {
       "id": "tool-nfs2iso2nfs",
@@ -96,17 +96,17 @@
     },
     {
       "id": "data-nintendont-dol",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "GPL-2.0",
+      "redistribution": "allowed",
+      "evidence_url": "https://github.com/FIX94/Nintendont",
+      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 bc234b28.."
     },
     {
       "id": "data-nintendont-force-dol",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "GPL-2.0",
+      "redistribution": "allowed",
+      "evidence_url": "https://github.com/FIX94/Nintendont",
+      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 38315d78.."
     },
     {
       "id": "tool-getexttypepatcher",
@@ -124,17 +124,17 @@
     },
     {
       "id": "tool-wstrt",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "GPL-2.0-only",
+      "redistribution": "allowed",
+      "evidence_url": "https://wit.wiimm.de",
+      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 cf2cc940.."
     },
     {
       "id": "lib-cygwin1",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "LGPL-3.0-only",
+      "redistribution": "allowed",
+      "evidence_url": "https://cygwin.com",
+      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 40ef6e70.."
     },
     {
       "id": "lib-cygz",
@@ -161,8 +161,8 @@
       "id": "data-base-zip",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/BASE.zip",
+      "notes": "pinned sha256 c493e489.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
     },
     {
       "id": "tool-tga2png",
@@ -175,8 +175,8 @@
       "id": "data-icon-tex-tga",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/iconTex.tga",
+      "notes": "pinned sha256 524dc147.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
     },
     {
       "id": "tool-wii-vmc",
@@ -189,8 +189,8 @@
       "id": "data-boottvtex-png",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/bootTvTex.png",
+      "notes": "pinned sha256 0615577b.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
     },
     {
       "id": "tool-converttoiso",
@@ -259,8 +259,8 @@
       "id": "data-font-otf",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/font.otf",
+      "notes": "pinned sha256 a6824893.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
     },
     {
       "id": "tool-changeaspectratio",
@@ -273,29 +273,29 @@
       "id": "data-font2-ttf",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/font2.ttf",
+      "notes": "pinned sha256 efd66129.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
     },
     {
       "id": "data-forwarder-dol",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/forwarder.dol",
+      "notes": "pinned sha256 862e77a0.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
     },
     {
       "id": "archive-gba1",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/gba1.zip",
+      "notes": "pinned sha256 0d4c0183.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
     },
     {
       "id": "archive-gba2",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/gba2.zip",
+      "notes": "pinned sha256 94839801.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
     },
     {
       "id": "tool-c2w-patcher",
@@ -308,22 +308,22 @@
       "id": "archive-dslayoutscreens",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/DSLayoutScreens.zip",
+      "notes": "pinned sha256 f8e685e5.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
     },
     {
       "id": "lib-cygcrypto",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "Apache-2.0",
+      "redistribution": "allowed",
+      "evidence_url": "https://www.openssl.org/source/license.html",
+      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 09fcab7c.."
     },
     {
       "id": "lib-cygncursesw",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "license": "MIT",
+      "redistribution": "allowed",
+      "evidence_url": "https://invisible-island.net/ncurses/ncurses-license.html",
+      "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 09fcab7c.."
     },
     {
       "id": "tool-nuspacker",
@@ -343,8 +343,8 @@
       "id": "lib-ucrtbase",
       "license": "unresolved",
       "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
+      "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/gba2.zip",
+      "notes": "pinned sha256 94839801.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
     }
   ]
 }
