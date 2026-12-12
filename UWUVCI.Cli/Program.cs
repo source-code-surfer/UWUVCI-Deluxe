@@ -118,6 +118,9 @@ namespace UWUVCI.Cli
                 case "n64":
                     InjectionOperations.InjectRom(ctx, basePath, rom, toolsPath);
                     break;
+                case "gba":
+                    InjectionOperations.GBA(ctx, rom, basePath, toolsPath, pokePatch: false, darkFilterOff: false);
+                    break;
                 case "nds":
                     InjectionOperations.NDS(ctx, rom, basePath, toolsPath);
                     break;
