@@ -615,13 +615,6 @@ namespace UWUVCI_AIO_WPF
                 new UWUVCI_AIO_WPF.Adapters.InteractiveToolRunnerAdapter());
             Injection = new UWUVCI_AIO_WPF.InjectionService(context);
 
-            if (!Environment.Is64BitOperatingSystem)
-            {
-                List<string> Tools = ToolCheck.ToolNames.ToList();
-                Tools.Add("NUSPacker.jar");
-                ToolCheck.ToolNames = Tools.ToArray();
-            }
-
             // Clean up unnecessary folders
             CleanUpFolders();
 

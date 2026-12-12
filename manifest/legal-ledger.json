@@ -158,13 +158,6 @@
       "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 e7b75f5c.."
     },
     {
-      "id": "tool-nuspacker",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
-    },
-    {
       "id": "tool-marchive-batch",
       "license": "GPL-3.0",
       "redistribution": "allowed",

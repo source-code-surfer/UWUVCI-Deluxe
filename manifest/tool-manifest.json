@@ -486,27 +486,6 @@
       "blocked_reason": null
     },
     {
-      "id": "tool-nuspacker",
-      "filename": "NUSPacker.jar",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "source candidate exists; runtime integration and license unresolved"
-    },
-    {
       "id": "tool-marchive-batch",
       "filename": "MArchiveBatchTool.exe",
       "exact_version": null,
