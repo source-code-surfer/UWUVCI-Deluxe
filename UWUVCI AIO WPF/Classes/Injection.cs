@@ -315,15 +315,7 @@ namespace UWUVCI_AIO_WPF
             if (soundFile.Extension.Contains("mp3") || soundFile.Extension.Contains("wav"))
             {
                 // Convert input file to 6 second .wav
-                using (Process sox = new Process())
-                {
-                    sox.StartInfo.UseShellExecute = false;
-                    sox.StartInfo.CreateNoWindow = true;
-                    sox.StartInfo.FileName = Path.Combine(toolsPath, "sox.exe");
-                    sox.StartInfo.Arguments = $"\"{sound}\" -b 16 \"{Path.Combine(tempPath, "bootSound.wav")}\" channels 2 rate 48k trim 0 6";
-                    sox.Start();
-                    sox.WaitForExit();
-                }
+                UWUVCI_AIO_WPF.Classes.BootSoundConverter.Convert(sound, Path.Combine(tempPath, "bootSound.wav"));
                 //convert to btsnd
                 wav2btsnd(Path.Combine(tempPath, "bootSound.wav"), btsndPath);
                 File.Delete(Path.Combine(tempPath, "bootSound.wav"));
@@ -919,42 +911,25 @@ namespace UWUVCI_AIO_WPF
                     {
                         if (Images[1])
                         {
-                            using Process conv = new Process();
-
-                            if (!mvvm.debug)
-                            {
-                                conv.StartInfo.UseShellExecute = false;
-                                conv.StartInfo.CreateNoWindow = true;
-                            }
                             if (usetemp)
+                            {
                                 File.Copy(Path.Combine(toolsPath, "bootTvTex.png"), Path.Combine(tempPath, "bootDrcTex.png"));
+                            }
                             else
                             {
-                                conv.StartInfo.FileName = Path.Combine(toolsPath, "tga2png.exe");
                                 if (!readbin)
-                                    conv.StartInfo.Arguments = $"-i \"{config.TGATv.ImgPath}\" -o \"{Path.Combine(tempPath)}\"";
+                                    UWUVCI_AIO_WPF.Classes.ImageConverters.TgaToPng(config.TGATv.ImgPath, Path.Combine(tempPath, "bootTvTex.png"));
+                                else if (config.TGATv.extension.Contains("tga"))
+                                {
+                                    ReadFileFromBin(config.TGATv.ImgBin, $"bootTvTex.{config.TGATv.extension}");
+                                    UWUVCI_AIO_WPF.Classes.ImageConverters.TgaToPng($"bootTvTex.{config.TGATv.extension}", Path.Combine(tempPath, "bootTvTex.png"));
+                                }
                                 else
-                                {
-                                    if (config.TGATv.extension.Contains("tga"))
-                                    {
-                                        ReadFileFromBin(config.TGATv.ImgBin, $"bootTvTex.{config.TGATv.extension}");
-                                        conv.StartInfo.Arguments = $"-i \"bootTvTex.{config.TGATv.extension}\" -o \"{Path.Combine(tempPath)}\"";
-                                    }
-                                    else
-                                        ReadFileFromBin(config.TGATv.ImgBin, Path.Combine(tempPath, "bootTvTex.png"));
-                                }
-
-                                if (!readbin || config.TGATv.extension.Contains("tga"))
-                                {
-                                    conv.Start();
-                                    conv.WaitForExit();
-                                }
+                                    ReadFileFromBin(config.TGATv.ImgBin, Path.Combine(tempPath, "bootTvTex.png"));
 
                                 File.Copy(Path.Combine(tempPath, "bootTvTex.png"), Path.Combine(tempPath, "bootDrcTex.png"));
-
                                 if (File.Exists(Path.Combine(tempPath, "bootTvTex.png")))
                                     File.Delete(Path.Combine(tempPath, "bootTvTex.png"));
-
                                 if (File.Exists($"bootTvTex.{config.TGATv.extension}"))
                                     File.Delete($"bootTvTex.{config.TGATv.extension}");
                             }
@@ -997,41 +972,23 @@ namespace UWUVCI_AIO_WPF
                 //Fixing Images + Injecting them
                 if (Images[0] || Images[1] || Images[2] || Images[3])
                 {
-                    using (Process checkIfIssue = new Process())
+                    foreach (string tgaFile in Directory.EnumerateFiles(imgPath, "*.tga"))
                     {
-                        checkIfIssue.StartInfo.UseShellExecute = false;
-                        checkIfIssue.StartInfo.CreateNoWindow = false;
-                        checkIfIssue.StartInfo.RedirectStandardOutput = true;
-                        checkIfIssue.StartInfo.RedirectStandardError = true;
-                        checkIfIssue.StartInfo.FileName = $"{Path.Combine(toolsPath, "tga_verify.exe")}";
-                        Console.WriteLine(Directory.GetCurrentDirectory());
-                        checkIfIssue.StartInfo.Arguments = $"\"{imgPath}\"";
-                        checkIfIssue.Start();
-                        checkIfIssue.WaitForExit();
-                        var s = checkIfIssue.StandardOutput.ReadToEnd();
-
-                        if (s.Contains("width") || s.Contains("height") || s.Contains("depth"))
-                            throw new Exception("Size");
-
-                        var e = checkIfIssue.StandardError.ReadToEnd();
-
-                        if (e.Contains("width") || e.Contains("height") || e.Contains("depth"))
-                            throw new Exception("Size");
-
-                        if (e.Contains("TRUEVISION") || s.Contains("TRUEVISION"))
+                        byte[] tgaData = File.ReadAllBytes(tgaFile);
+                        string issue = UWUVCI_AIO_WPF.Classes.Tga.Validate(tgaData);
+                        if (!string.IsNullOrEmpty(issue))
                         {
-                            checkIfIssue.StartInfo.UseShellExecute = false;
-                            checkIfIssue.StartInfo.CreateNoWindow = false;
-                            checkIfIssue.StartInfo.RedirectStandardOutput = true;
-                            checkIfIssue.StartInfo.RedirectStandardError = true;
-                            checkIfIssue.StartInfo.FileName = $"{Path.Combine(toolsPath, "tga_verify.exe")}";
-                            Console.WriteLine(Directory.GetCurrentDirectory());
-                            checkIfIssue.StartInfo.Arguments = $"--fixup \"{imgPath}\"";
-                            checkIfIssue.Start();
-                            checkIfIssue.WaitForExit();
+                            if (issue.Contains("width"))
+                                throw new Exception("Size");
+
+                            byte[] fixedTga = UWUVCI_AIO_WPF.Classes.Tga.Fixup(tgaData);
+                            File.WriteAllBytes(tgaFile, fixedTga);
+                            string still = UWUVCI_AIO_WPF.Classes.Tga.Validate(fixedTga);
+                            if (!string.IsNullOrEmpty(still) && still.Contains("width"))
+                                throw new Exception("Size");
                         }
-                        // Console.ReadLine();
                     }
+                }
 
                     if (Images[1])
                     {
@@ -1129,20 +1086,11 @@ namespace UWUVCI_AIO_WPF
             string tempFilePath = Path.Combine(tempPath, "bootDrcTex.png");
 
             if (config.TGATv.extension.Contains("tga"))
-                using (var process = new Process())
-                {
-                    if (!mvvm.debug)
-                    {
-                        process.StartInfo.UseShellExecute = false;
-                        process.StartInfo.CreateNoWindow = true;
-                    }
-
-                    ReadFileFromBin(config.TGATv.ImgBin, $"bootTvTex.{config.TGATv.extension}");
-                    process.StartInfo.Arguments = $"-i \"bootTvTex.{config.TGATv.extension}\" -o \"{tempFilePath}\"";
-
-                    process.Start();
-                    process.WaitForExit();
-                }
+            {
+                ReadFileFromBin(config.TGATv.ImgBin, $"bootTvTex.{config.TGATv.extension}");
+                UWUVCI_AIO_WPF.Classes.ImageConverters.TgaToPng($"bootTvTex.{config.TGATv.extension}", tempFilePath);
+                File.Delete($"bootTvTex.{config.TGATv.extension}");
+            }
             else
                 ReadFileFromBin(config.TGATv.ImgBin, Path.Combine(tempPath, "bootTvTex.png"));
 
@@ -1151,31 +1099,20 @@ namespace UWUVCI_AIO_WPF
 
         private  void VerifyAndInjectImages(bool hasIconImage, bool hasTvImage, bool hasDrcImage, bool hasLogoImage)
         {
-            using (Process checkIfIssue = new Process())
+            foreach (string tgaFile in Directory.EnumerateFiles(imgPath, "*.tga"))
             {
-                checkIfIssue.StartInfo.UseShellExecute = false;
-                checkIfIssue.StartInfo.CreateNoWindow = true;
-                checkIfIssue.StartInfo.RedirectStandardOutput = true;
-                checkIfIssue.StartInfo.RedirectStandardError = true;
-                checkIfIssue.StartInfo.FileName = $"{Path.Combine(toolsPath, "tga_verify.exe")}";
-                checkIfIssue.StartInfo.Arguments = $"\"{imgPath}\"";
-                checkIfIssue.Start();
-                checkIfIssue.WaitForExit();
-
-                string output = checkIfIssue.StandardOutput.ReadToEnd();
-                string error = checkIfIssue.StandardError.ReadToEnd();
-
-                if (output.Contains("width") || output.Contains("height") || output.Contains("depth") ||
-                    error.Contains("width") || error.Contains("height") || error.Contains("depth"))
+                byte[] tgaData = File.ReadAllBytes(tgaFile);
+                string issue = UWUVCI_AIO_WPF.Classes.Tga.Validate(tgaData);
+                if (!string.IsNullOrEmpty(issue))
                 {
-                    throw new Exception("Size");
-                }
+                    if (issue.Contains("width"))
+                        throw new Exception("Size");
 
-                if (output.Contains("TRUEVISION") || error.Contains("TRUEVISION"))
-                {
-                    checkIfIssue.StartInfo.Arguments = $"--fixup \"{imgPath}\"";
-                    checkIfIssue.Start();
-                    checkIfIssue.WaitForExit();
+                    byte[] fixedTga = UWUVCI_AIO_WPF.Classes.Tga.Fixup(tgaData);
+                    File.WriteAllBytes(tgaFile, fixedTga);
+                    string still = UWUVCI_AIO_WPF.Classes.Tga.Validate(fixedTga);
+                    if (!string.IsNullOrEmpty(still) && still.Contains("width"))
+                        throw new Exception("Size");
                 }
             }
 
@@ -1227,33 +1164,12 @@ namespace UWUVCI_AIO_WPF
 
         private  void CopyAndConvertImage(string inputPath, string outputPath, bool delete, int widht, int height, int bit, string newname)
         {
+            string target = Path.Combine(outputPath, newname);
             if (inputPath.EndsWith(".tga"))
-                File.Copy(inputPath, Path.Combine(outputPath,newname));
+                File.Copy(inputPath, target);
             else
-            {
-                using (Process png2tga = new Process())
-                {
-                    png2tga.StartInfo.UseShellExecute = false;
-                    png2tga.StartInfo.CreateNoWindow = true;
-                    var extension = new FileInfo(inputPath).Extension;
+                UWUVCI_AIO_WPF.Classes.ImageConverters.ToTga(inputPath, target, widht, height, bit);
 
-                    if (extension.Contains("png"))
-                        png2tga.StartInfo.FileName = Path.Combine(toolsPath, "png2tga.exe");
-                    else if (extension.Contains("jpg") || extension.Contains("jpeg"))
-                        png2tga.StartInfo.FileName = Path.Combine(toolsPath, "jpg2tga.exe");
-                    else if (extension.Contains("bmp"))
-                        png2tga.StartInfo.FileName = Path.Combine(toolsPath, "bmp2tga.exe");
-                    
-                    png2tga.StartInfo.Arguments = $"-i \"{inputPath}\" -o \"{outputPath}\" --width={widht} --height={height} --tga-bpp={bit} --tga-compression=none";
-
-                    png2tga.Start();
-                    png2tga.WaitForExit();
-                }
-                string name = Path.GetFileNameWithoutExtension(inputPath);
-
-                if(File.Exists(Path.Combine(outputPath , name + ".tga")))
-                    File.Move(Path.Combine(outputPath, name + ".tga"), Path.Combine(outputPath, newname));
-            }
             if (delete)
                 File.Delete(inputPath);
         }

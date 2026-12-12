@@ -50,12 +50,6 @@ namespace UWUVCI_AIO_WPF.UI.Frames
 
         private void Button_Click_4(object sender, RoutedEventArgs e)
         {
-            Process[] pname = Process.GetProcessesByName("INICreator");
-            if (pname.Length == 0)
-            {
-                Process.Start(@"bin\Tools\INICreator.exe");
-            }
-                
         }
 
         private void Button_Click_5(object sender, RoutedEventArgs e)

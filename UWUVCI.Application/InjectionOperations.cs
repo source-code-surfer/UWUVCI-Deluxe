@@ -180,8 +180,9 @@ namespace UWUVCI.Application
 
         public static void RPXCompOrDecomp(InjectionContext ctx, string rpxpath, bool comp, string toolsPath)
         {
-            string prefix = comp ? "-c" : "-d";
-            RunTool(ctx, "tool-wiiurpxtool", Path.Combine(toolsPath, "wiiurpxtool.exe"), new[] { prefix, "\"" + rpxpath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+            byte[] data = ctx.FileSystem.ReadAllBytes(rpxpath);
+            byte[] output = comp ? UWUVCI_AIO_WPF.Classes.RpxCompression.Compress(data) : UWUVCI_AIO_WPF.Classes.RpxCompression.Decompress(data);
+            ctx.FileSystem.WriteAllBytes(rpxpath, output);
         }
 
         public static void NDS(InjectionContext ctx, string injectRomPath, string baseRomPath, string toolsPath)
@@ -381,27 +382,37 @@ namespace UWUVCI.Application
 
         public static void TG16(InjectionContext ctx, string injectRomPath, string baseRomPath, string toolsPath)
         {
+            string pcePkg = Path.Combine(baseRomPath, "content", "pceemu", "pce.pkg");
+            byte[] pkg;
             ctx.ProgressReporter.ReportMessage("Checking TG16 input...");
             if (ctx.FileSystem.DirectoryExists(injectRomPath))
             {
-                FileSystemOperations.CopyDirectory(ctx.FileSystem, injectRomPath, "test", true);
                 ctx.ProgressReporter.ReportMessage("Creating TurboCD Pkg...");
-                RunTool(ctx, "tool-buildturbocdpcepkg", Path.Combine(toolsPath, "BuildTurboCDPcePkg.exe"), new[] { "test" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                var files = new System.Collections.Generic.Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+                string hcdFileName = null;
+                foreach (string f in ctx.FileSystem.EnumerateFiles(injectRomPath, "*", SearchOption.TopDirectoryOnly))
+                {
+                    string name = Path.GetFileName(f);
+                    files[name] = ctx.FileSystem.ReadAllBytes(f);
+                    if (hcdFileName == null && name.EndsWith(".hcd", StringComparison.OrdinalIgnoreCase))
+                        hcdFileName = name;
+                }
+                if (hcdFileName == null)
+                    throw new InvalidDataException("No .hcd file present.");
+                string hcdText = System.Text.Encoding.ASCII.GetString(files[hcdFileName]);
+                pkg = UWUVCI_AIO_WPF.Classes.BuildTurboCdPcePkg.Build(injectRomPath, files, hcdFileName, hcdText);
                 ctx.ProgressReporter.ReportProgress(70);
-                ctx.FileSystem.DeleteDirectory("test", true);
             }
             else
             {
                 ctx.ProgressReporter.ReportMessage("Creating Turbo16 Pkg...");
-                RunTool(ctx, "tool-buildpcepkg", Path.Combine(toolsPath, "BuildPcePkg.exe"), new[] { "\"" + injectRomPath + "\"" }, ctx.Environment.CurrentDirectory, int.MaxValue);
+                byte[] romData = ctx.FileSystem.ReadAllBytes(injectRomPath);
+                pkg = UWUVCI_AIO_WPF.Classes.BuildPcePkg.Build(romData, Path.GetFileName(injectRomPath));
                 ctx.ProgressReporter.ReportProgress(70);
             }
 
             ctx.ProgressReporter.ReportMessage("Injecting ROM...");
-            string pcePkg = Path.Combine(baseRomPath, "content", "pceemu", "pce.pkg");
-            ctx.FileSystem.DeleteFile(pcePkg);
-            ctx.FileSystem.Copy("pce.pkg", pcePkg, true);
-            ctx.FileSystem.DeleteFile("pce.pkg");
+            ctx.FileSystem.WriteAllBytes(pcePkg, pkg);
             ctx.ProgressReporter.ReportProgress(80);
         }
 
@@ -420,15 +431,13 @@ namespace UWUVCI.Application
             }
 
             ctx.ProgressReporter.ReportMessage("Injecting ROM...");
-            var result = ctx.ToolRunner.Run(new Ports.ToolInvocation
+            try
             {
-                ToolId = "tool-retroinject",
-                Executable = Path.Combine(toolsPath, "retroinject.exe"),
-                Arguments = new[] { "\"" + rpxFile + "\"", "\"" + injectRomPath + "\"", "\"" + rpxFile + "\"" },
-                WorkingDirectory = ctx.Environment.CurrentDirectory
-            }, int.MaxValue);
-
-            if (result.StandardError.Contains("is too large") || result.StandardOutput.Contains("is too large"))
+                byte[] rpx = ctx.FileSystem.ReadAllBytes(rpxFile);
+                byte[] rom = ctx.FileSystem.ReadAllBytes(injectRomPath);
+                ctx.FileSystem.WriteAllBytes(rpxFile, UWUVCI_AIO_WPF.Classes.RetroInject.Inject(rpx, rom));
+            }
+            catch (InvalidDataException ex) when (ex.Message.Contains("too large"))
             {
                 ctx.ProgressReporter.ReportProgress(100);
                 throw new InvalidOperationException("retro");

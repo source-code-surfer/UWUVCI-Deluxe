@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
@@ -42,24 +42,8 @@ namespace UWUVCI_AIO_WPF.UI.Windows
             }
             if (new FileInfo(pat).Extension.Contains("tga"))
             {
-                using (Process conv = new Process())
-                {
+                                UWUVCI_AIO_WPF.Classes.ImageConverters.TgaToPng(pat, Path.Combine(tempPath, "image", Path.GetFileNameWithoutExtension(pat) + ".png"));
 
-                    conv.StartInfo.UseShellExecute = false;
-                    conv.StartInfo.CreateNoWindow = true;
-
-
-                    conv.StartInfo.FileName = Path.Combine(toolsPath, "tga2png.exe");
-                    conv.StartInfo.Arguments = $"-i \"{pat}\" -o \"{Path.Combine(tempPath, "image")}\"";
-
-                    conv.Start();
-                    conv.WaitForExit();
-
-                    foreach (string sFile in Directory.GetFiles(Path.Combine(tempPath, "image"), "*.png"))
-                    {
-                        copy = sFile;
-                    }
-                }
             }
             else
             {

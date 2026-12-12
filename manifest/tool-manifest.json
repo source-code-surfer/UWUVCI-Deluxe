@@ -3,48 +3,6 @@
   "generated_at": "2026-12-04T21:52:54.790Z",
   "tools": [
     {
-      "id": "tool-n64-converter",
-      "filename": "N64Converter.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "external exe: unresolved; managed reimpl: clean-room (public N64 ROM byte-order spec)",
-      "license_evidence_url": "https://docs.rs/n64romconvert",
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "managed reimplementation in UWUVCI.Core (DOC-TOO-0008); external exe has no pinned source/digest"
-    },
-    {
-      "id": "tool-png2tga",
-      "filename": "png2tga.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "external exe: unresolved; managed reimpl: MIT (SkiaSharp/NLayer) + clean-room",
-      "license_evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "managed reimplementation in UWUVCI.Core (DOC-TOO-0007); external exe has no pinned source/digest"
-    },
-    {
       "id": "tool-psb",
       "filename": "psb.exe",
       "exact_version": null,
@@ -66,91 +24,6 @@
       "blocked_reason": "source-available but exact binary provenance, license, and build unresolved"
     },
     {
-      "id": "tool-retroinject",
-      "filename": "RetroInject.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": "https://github.com/Morilli/Retroinject_C",
-      "immutable_url": null,
-      "sha256": null,
-      "license": "external exe: unresolved (no license); managed reimpl: clean-room (RetroInject.cs)",
-      "license_evidence_url": "https://github.com/Morilli/Retroinject_C",
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "external exe unlicensed (Morilli/Retroinject_C license: null); managed reimplementation in UWUVCI.Core (RetroInject.cs)"
-    },
-    {
-      "id": "tool-tga-verify",
-      "filename": "tga_verify.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "external exe: unresolved; managed reimpl: MIT (SkiaSharp/NLayer) + clean-room",
-      "license_evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "managed reimplementation in UWUVCI.Core (DOC-TOO-0007); external exe has no pinned source/digest"
-    },
-    {
-      "id": "tool-wiiurpxtool",
-      "filename": "wiiurpxtool.exe",
-      "exact_version": "v1.3",
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86",
-        "x64"
-      ],
-      "canonical_upstream": "https://github.com/0CBH0/wiiurpxtool",
-      "immutable_url": "https://github.com/0CBH0/wiiurpxtool/releases/download/v1.3/wiiurpxtool.zip",
-      "sha256": "e7eaea05bf50945a4a7466d9af4f577ad7d28ec3d1483777007aec6c5a9623b3",
-      "license": "GPL-3.0-only",
-      "license_evidence_url": "https://api.github.com/licenses/gpl-3.0",
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": false,
-      "blocked_reason": null
-    },
-    {
-      "id": "tool-ini-creator",
-      "filename": "INICreator.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
-    },
-    {
       "id": "data-blank-ini",
       "filename": "blank.ini",
       "exact_version": null,
@@ -170,69 +43,6 @@
       "invocation_contract_version": null,
       "blocked": true,
       "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
-    },
-    {
-      "id": "tool-freeimage",
-      "filename": "FreeImage.dll",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no pinned immutable source or digest recorded"
-    },
-    {
-      "id": "tool-buildpcepkg",
-      "filename": "BuildPcePkg.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no established source or license"
-    },
-    {
-      "id": "tool-buildturbocdpcepkg",
-      "filename": "BuildTurboCdPcePkg.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "unresolved",
-      "license_evidence_url": null,
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "no established source or license"
     },
     {
       "id": "data-goomba-gba",
@@ -501,27 +311,6 @@
       "blocked_reason": "sha256 + immutable_url pinned (NicoAICP/UWUVCI-Tools); license/redistribution still unresolved"
     },
     {
-      "id": "tool-tga2png",
-      "filename": "tga2png.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "external exe: unresolved; managed reimpl: MIT (SkiaSharp/NLayer) + clean-room",
-      "license_evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "managed reimplementation in UWUVCI.Core (DOC-TOO-0007); external exe has no pinned source/digest"
-    },
-    {
       "id": "data-icon-tex-tga",
       "filename": "iconTex.tga",
       "exact_version": null,
@@ -667,69 +456,6 @@
       "invocation_contract_version": null,
       "blocked": false,
       "blocked_reason": null
-    },
-    {
-      "id": "tool-sox",
-      "filename": "sox.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "external exe: unresolved; managed reimpl: MIT (SkiaSharp/NLayer) + clean-room",
-      "license_evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "managed reimplementation in UWUVCI.Core (DOC-TOO-0007); external exe has no pinned source/digest"
-    },
-    {
-      "id": "tool-jpg2tga",
-      "filename": "jpg2tga.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "external exe: unresolved; managed reimpl: MIT (SkiaSharp/NLayer) + clean-room",
-      "license_evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "managed reimplementation in UWUVCI.Core (DOC-TOO-0007); external exe has no pinned source/digest"
-    },
-    {
-      "id": "tool-bmp2tga",
-      "filename": "bmp2tga.exe",
-      "exact_version": null,
-      "platforms": [
-        "win32"
-      ],
-      "architecture": [
-        "x86"
-      ],
-      "canonical_upstream": null,
-      "immutable_url": null,
-      "sha256": null,
-      "license": "external exe: unresolved; managed reimpl: MIT (SkiaSharp/NLayer) + clean-room",
-      "license_evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "signature": null,
-      "archive_members": [],
-      "invocation_contract_version": null,
-      "blocked": true,
-      "blocked_reason": "managed reimplementation in UWUVCI.Core (DOC-TOO-0007); external exe has no pinned source/digest"
     },
     {
       "id": "tool-converttonkit",

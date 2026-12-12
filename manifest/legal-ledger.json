@@ -4,49 +4,7 @@
   "rule": "An artifact is distributable only when license is resolved AND license_evidence_url is present. unresolved / unknown blocks distribution.",
   "entries": [
     {
-      "id": "tool-n64-converter",
-      "license": "unresolved (external exe); managed reimplementation exists",
-      "redistribution": "blocked",
-      "evidence_url": "https://docs.rs/n64romconvert",
-      "notes": "external exe unresolved; managed reimplementation in UWUVCI.Core (DOC-TOO-0008)"
-    },
-    {
-      "id": "tool-png2tga",
-      "license": "unresolved (external exe); managed reimplementation exists",
-      "redistribution": "blocked",
-      "evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "notes": "external exe unresolved; managed reimplementation in UWUVCI.Core (DOC-TOO-0007)"
-    },
-    {
       "id": "tool-psb",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
-    },
-    {
-      "id": "tool-retroinject",
-      "license": "unresolved (external exe); managed reimplementation exists",
-      "redistribution": "blocked",
-      "evidence_url": "https://github.com/Morilli/Retroinject_C",
-      "notes": "external exe is (S)NESInject (original, closed source); Morilli/Retroinject_C is source-available but license:null; managed reimplementation in UWUVCI.Core (RetroInject.cs) byte-parity-verified vs reference exe (SNES+NES) 2026-12-11"
-    },
-    {
-      "id": "tool-tga-verify",
-      "license": "unresolved (external exe); managed reimplementation exists",
-      "redistribution": "blocked",
-      "evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "notes": "external exe unresolved; managed reimplementation in UWUVCI.Core (DOC-TOO-0007)"
-    },
-    {
-      "id": "tool-wiiurpxtool",
-      "license": "GPL-3.0-only",
-      "redistribution": "external-spawn",
-      "evidence_url": "https://api.github.com/licenses/gpl-3.0",
-      "notes": "0CBH0/wiiurpxtool (C++) GPLv3; prebuilt v1.3 Windows exe sha256 e7eaea05bf50945a4a7466d9af4f577ad7d28ec3d1483777007aec6c5a9623b3. Cross-platform Linux/macOS native build still required in M4."
-    },
-    {
-      "id": "tool-ini-creator",
       "license": "unresolved",
       "redistribution": "blocked",
       "evidence_url": null,
@@ -58,27 +16,6 @@
       "redistribution": "blocked",
       "evidence_url": "https://raw.githubusercontent.com/NicoAICP/UWUVCI-Tools/cd578d6e99f8ec5bbed2191767921792eba09854/blank.ini",
       "notes": "pinned sha256 e3b0c442.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
-    },
-    {
-      "id": "tool-freeimage",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
-    },
-    {
-      "id": "tool-buildpcepkg",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
-    },
-    {
-      "id": "tool-buildturbocdpcepkg",
-      "license": "unresolved",
-      "redistribution": "blocked",
-      "evidence_url": null,
-      "notes": "no pinned immutable source, digest, or license evidence recorded"
     },
     {
       "id": "data-goomba-gba",
@@ -165,13 +102,6 @@
       "notes": "pinned sha256 c493e489.. from NicoAICP/UWUVCI-Tools@cd578d6; license unresolved"
     },
     {
-      "id": "tool-tga2png",
-      "license": "unresolved (external exe); managed reimplementation exists",
-      "redistribution": "blocked",
-      "evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "notes": "external exe unresolved; managed reimplementation in UWUVCI.Core (DOC-TOO-0007)"
-    },
-    {
       "id": "data-icon-tex-tga",
       "license": "unresolved",
       "redistribution": "blocked",
@@ -219,27 +149,6 @@
       "redistribution": "allowed",
       "evidence_url": "https://github.com/Nanook/NKit",
       "notes": "pinned from NicoAICP/UWUVCI-Tools@cd578d6; sha256 4d099575.."
-    },
-    {
-      "id": "tool-sox",
-      "license": "unresolved (external exe); managed reimplementation exists",
-      "redistribution": "blocked",
-      "evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "notes": "external exe unresolved; managed reimplementation in UWUVCI.Core (DOC-TOO-0007)"
-    },
-    {
-      "id": "tool-jpg2tga",
-      "license": "unresolved (external exe); managed reimplementation exists",
-      "redistribution": "blocked",
-      "evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "notes": "external exe unresolved; managed reimplementation in UWUVCI.Core (DOC-TOO-0007)"
-    },
-    {
-      "id": "tool-bmp2tga",
-      "license": "unresolved (external exe); managed reimplementation exists",
-      "redistribution": "blocked",
-      "evidence_url": "https://github.com/mono/SkiaSharp/blob/main/LICENSE.md",
-      "notes": "external exe unresolved; managed reimplementation in UWUVCI.Core (DOC-TOO-0007)"
     },
     {
       "id": "tool-converttonkit",
